@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<title>AquaFunded search audit: SEM and SEO</title>
-<meta name="description" content="AquaFunded paid search (Google Ads) audit and organic search (SEO) analysis, prepared 28 Nov 2026.">
-<script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-view','hub');</script>
+<title>AquaFunded search audit: sign in</title>
+<meta name="description" content="Private report. Sign in to view.">
+<script>document.documentElement.className+=' js';document.documentElement.setAttribute('data-view','hub');document.documentElement.setAttribute('data-auth','locked');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -251,6 +251,25 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 56px;font-size:13px;color:va
 @media (prefers-reduced-motion:reduce){#view-hub .gw{transition:none}}
 @media print{.js .view{display:flex!important}.js[data-view="hub"] footer{display:block}}
 
+
+/* secure shell: login first, content decrypted after sign-in */
+html[data-auth="locked"] .topbar,html[data-auth="locked"] #app,html[data-auth="locked"] .skip{display:none}
+html[data-auth="open"] #login{display:none}
+#login{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 20px}
+.login-card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;padding:32px}
+.login-brand{display:flex;align-items:center;gap:10px}
+.login-card h1{margin:6px 0 0;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.login-card p{margin:0;color:var(--text-secondary);font-size:15px;line-height:1.55}
+.login-card form{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.login-card label{font-size:14px;font-weight:600;margin-top:8px}
+.login-card input{width:100%;min-height:48px;padding:0 18px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--bg-surface);color:var(--text-primary);font:inherit;font-size:16px}
+.login-card input:focus-visible{outline:3px solid var(--accent-primary);outline-offset:2px;border-color:var(--accent-primary)}
+.login-card .err{margin:8px 0 0;padding:10px 14px;border-radius:12px;background:#fff7e6;border:1px solid var(--accent-promo);color:var(--text-primary);font-size:14px;line-height:1.45}
+.login-card .btn{margin-top:14px;width:100%;min-height:48px;font-size:15px;cursor:pointer}
+.login-card .btn[disabled]{opacity:.6;cursor:not-allowed}
+.signout{margin-left:4px;min-height:36px;padding:0 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:transparent;color:var(--text-primary);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.signout:hover{border-color:var(--bg-selected)}
+
 </style>
 </head>
 <body>
@@ -264,610 +283,849 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 56px;font-size:13px;color:va
     </a>
     <a class="link" href="#sem" data-nav="sem">SEM audit</a>
     <a class="link" href="#seo" data-nav="seo">SEO analysis</a>
+    <button class="signout" id="signout" type="button">Sign out</button>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
-<section class="view hub" id="view-hub" aria-labelledby="title">
-  <div class="hero" id="top">
-    <span class="pill">Prepared 28 Nov 2026</span>
-    <h1 id="title">Search audit: paid and organic</h1>
-    <p>Two analyses of AquaFunded's presence in search. Pick one to open the full findings and plan. All items are drafts; nothing has been changed in any account or on the site.</p>
-  </div>
-  <div class="gateways" id="audits">
-    <article class="card gw" aria-labelledby="h-sem">
-      <span class="pill nav" style="align-self:flex-start">SEM · Google Ads</span>
-      <h2 id="h-sem">Paid search audit</h2>
-      <p class="meta">1 Jul to 30 Sep 2026 · Google Ads exports and screenshots</p>
-      <p class="sum">The account spent $221.5k at a reported $20.09 per conversion, but ten competing purchase events mean no efficiency figure can be trusted yet. Measurement comes first, then structure.</p>
-      <div class="mini">
-        <div class="stat"><div class="l">Spend</div><div class="v">$221.5k</div><div class="s">11,025 conversions</div></div>
-        <div class="stat sel"><div class="l">September CPA</div><div class="v">$29.47</div><div class="s">Up 94% on August</div></div>
-        <div class="stat"><div class="l">Purchase events</div><div class="v">10</div><div class="s">One should be primary</div></div>
-      </div>
-      <div class="actions">
-        <a class="btn" href="#sem">Open the SEM audit</a>
-        <a class="textlink" href="#sem-roadmap">Jump to the roadmap</a>
-      </div>
-    </article>
-    <article class="card gw" aria-labelledby="h-seo">
-      <span class="pill nav" style="align-self:flex-start">SEO · Organic</span>
-      <h2 id="h-seo">Organic search analysis</h2>
-      <p class="meta">3 months to 25 Nov 2026 · Search Console, Semrush, PageSpeed Insights</p>
-      <p class="sum">Organic search runs on the brand name. Reach in the US and UK is thin, AI engines barely mention the brand, video is absent, and mobile fails Core Web Vitals.</p>
-      <div class="mini">
-        <div class="stat"><div class="l">Organic clicks</div><div class="v">425K</div><div class="s">1.82M impressions</div></div>
-        <div class="stat sel"><div class="l">Brand share</div><div class="v">57%</div><div class="s">Two brand spellings</div></div>
-        <div class="stat"><div class="l">AI visibility</div><div class="v">25</div><div class="s">82 mentions</div></div>
-      </div>
-      <div class="actions">
-        <a class="btn" href="#seo">Open the SEO analysis</a>
-        <a class="textlink" href="#seo-attack-plan">Jump to the attack plan</a>
-      </div>
-    </article>
+<section id="login" aria-labelledby="login-title">
+  <div class="card login-card">
+    <div class="login-brand">
+      <span class="wordmark">AquaFunded</span>
+      <span class="pill nav">Search audit</span>
+    </div>
+    <h1 id="login-title">Sign in to view the audit</h1>
+    <p>This report is private. Enter the login and password you were given.</p>
+    <form id="login-form" novalidate>
+      <label for="login-user">Login</label>
+      <input id="login-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+      <p class="err" id="login-error" role="alert" aria-live="assertive" hidden></p>
+      <button class="btn" id="login-submit" type="submit">Sign in</button>
+    </form>
+    <noscript><p class="err">JavaScript is required to open this report.</p></noscript>
   </div>
 </section>
 
-<div class="pane view" id="sem">
-  <section class="hero" id="sem-top" aria-labelledby="sem-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Audit hub</a><span aria-hidden="true">/</span><span>SEM: Google Ads</span></nav>
-    <span class="pill">1 Jul to 30 Sep 2026</span>
-    <h1 id="sem-title">SEM audit: Google Ads and 90-day roadmap</h1>
-    <p>The account spent $221.5k at a reported $20.09 per conversion, but the conversion setup behind that number cannot be trusted yet. This report covers what the audit found and a four-phase plan to fix it. All items are drafts; nothing is changed in the account.</p>
-  </section>
-<nav class="subnav" aria-label="In this audit"><a href="#sem-snapshot">Snapshot</a><a href="#sem-findings">Findings</a><a href="#sem-recommendations">Recommendations</a><a href="#sem-open-items">Open items</a><a href="#sem-roadmap">Roadmap</a></nav>
+<div id="app"></div>
 
-
-  <section class="card" id="sem-snapshot" aria-labelledby="sem-h-snapshot">
-    <h2 id="sem-h-snapshot">Snapshot: September broke and the data behind every figure is inconsistent</h2>
-    <p class="lead">Prepared 28 Nov 2026 from account overview exports and screenshots. All figures are account-level.</p>
-    <div class="stats">
-      <div class="stat"><div class="l">Spend</div><div class="v">$221.5k</div><div class="s">1 Jul to 30 Sep 2026</div></div>
-      <div class="stat"><div class="l">Clicks and impressions</div><div class="v">751k / 20.8M</div><div class="s">CTR 3.61%, CPM $10.65</div></div>
-      <div class="stat"><div class="l">Primary conversions</div><div class="v">11,025</div><div class="s">$20.09 per conversion</div></div>
-      <div class="stat sel"><div class="l">September CPA</div><div class="v">$29.47</div><div class="s">Up 94% on August ($15.22); July was $20.35 <span class="pill warn">Watch</span></div></div>
-      <div class="stat"><div class="l">Campaigns with spend</div><div class="v">50</div><div class="s">Of 252 in the account</div></div>
-      <div class="stat"><div class="l">Held by paused campaigns</div><div class="v">53%</div><div class="s">$118.0k across 33 campaigns now paused</div></div>
-    </div>
-    <div class="chips" role="list" aria-label="Spend by campaign type">
-      <span class="t">Spend by type</span>
-      <span class="pill" role="listitem">PMax 59% · $130.8k</span>
-      <span class="pill" role="listitem">Search 29% · $63.8k</span>
-      <span class="pill" role="listitem">Demand Gen 10% · $21.3k</span>
-      <span class="pill" role="listitem">Display 3% · $5.7k</span>
-    </div>
-    <ul class="b">
-      <li><strong>September broke.</strong> CPA rose 94% over August because conversions halved (4,516 to 2,229) while spend fell only 4%. 19 Sep shows zero spend and zero clicks, unexplained.</li>
-      <li><strong>Two active campaigns carry the inefficiency.</strong> UK PMax ($21.1k at $82.55 CPA) and UK/UAE Search Comp ($14.1k at $51.13) hold 34% of active spend at 4.1x and 2.5x the account CPA, against a $30 tCPA or 2.5x to 2.8x tROAS in their own names.</li>
-      <li><strong>A Display campaign shows a $3.84 CPA</strong> on 1,479 conversions at $0.02 CPC (paused now). That is a contamination signal, not a result.</li>
-      <li><strong>Mobile is cheap clicks, not cheap customers.</strong> Smartphones take 78% of spend at $0.24 CPC and a 1.3% conversion rate; desktop converts at 8.5% but at a $29.40 CPA. Neither comparison holds until the conversion data is clean.</li>
-      <li><strong>Search visibility is low.</strong> Impression share is 13.5% against FundedNext at 33.2%, GOAT Funded Trader at 21.7% and The5ers at 17.9%.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="sem-findings" aria-labelledby="sem-h-f1">
-    <h2 id="sem-h-f1">Finding 1: ten purchase events compete, and none can be cross-checked</h2>
-    <p class="lead">Ten purchase-type actions log 66.8k "all conversions" against 11.6k on the single primary action, so any view built on All conversions overstates results about 5.8x, and the recorded values disagree by up to 5.8x.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Conversion actions table, scrollable">
-      <table class="t">
-        <caption>Conversion actions, 1 Jul to 30 Sep 2026</caption>
-        <thead><tr><th scope="col">Conversion action</th><th scope="col">Source</th><th scope="col">Role</th><th scope="col" class="n">All conv.</th><th scope="col" class="n">All conv. value</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary);white-space:normal">[V] Purchase + Value (Feb 2025)</th><td>Site</td><td><span class="pill nav">Primary</span></td><td class="n">11,557.76</td><td class="n">$752.1k</td><td><span class="pill">Active</span></td></tr>
-          <tr><td>New Customer Purchase (Triple Whale)</td><td>Click import</td><td>Secondary</td><td class="n">15,391.54</td><td class="n">$4.36M</td><td><span class="pill">Active</span></td></tr>
-          <tr><td>LDX Purchase</td><td>Site</td><td>Secondary</td><td class="n">10,734.43</td><td class="n">$251.3k</td><td><span class="pill">Pending</span></td></tr>
-          <tr><td>Purchase (Triple Whale)</td><td>Click import</td><td>Secondary</td><td class="n">10,663.57</td><td class="n">$3.63M</td><td><span class="pill">Active</span></td></tr>
-          <tr><td>[V] Enhanced Purchases</td><td>Site</td><td>Secondary</td><td class="n">7,494.11</td><td class="n">$212.8k</td><td><span class="pill">Active</span></td></tr>
-          <tr><td>Purchase (Thank You Page)</td><td>Site</td><td>Secondary</td><td class="n">4,914.00</td><td class="n">$3</td><td><span class="pill warn">Misconfigured</span></td></tr>
-          <tr><td>Purchase &lt;&gt; Vysta</td><td>Site</td><td>Secondary</td><td class="n">3,833.02</td><td class="n">$3</td><td><span class="pill">Active</span></td></tr>
-          <tr><td>AquaFunded (web) purchase</td><td>GA4 import</td><td>Secondary</td><td class="n">2,193.17</td><td class="n">$66.4k</td><td><span class="pill">Pending</span></td></tr>
-          <tr><td>Hyros Purchase</td><td>Click import</td><td>Secondary</td><td class="n">0</td><td class="n">$0</td><td><span class="pill warn">Misconfigured</span></td></tr>
-          <tr><td>Return Customer Purchase (Triple Whale)</td><td>Click import</td><td>Secondary</td><td class="n">0</td><td class="n">$0</td><td><span class="pill">Active</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="b">
-      <li><strong>One order can be counted several ways.</strong> Web tags, a thank-you-page tag, GA4, Vysta, LDX and three attribution tools all report purchases. Whether they share a transaction ID for deduplication is unverified.</li>
-      <li><strong>The numbers contradict each other.</strong> New Customer Purchase (15.4k) exceeds total Purchase (10.7k) from the same Triple Whale source; a subset cannot be larger than the whole.</li>
-      <li><strong>Values are unusable at face value.</strong> The Triple Whale actions carry 4.8x to 5.8x the primary's value on similar counts, while Thank You Page and Vysta log $3 across thousands of conversions. The primary's value drives every tROAS bid in the account, so it needs a source-of-truth check against orders.</li>
-      <li><strong>Reporting is exposed.</strong> The campaign column menu includes a Hyros Purchase column and a custom ROAS real column; Hyros is misconfigured at 0, so any ROAS built on it is unreliable.</li>
-    </ul>
-  </section>
-
-  <section class="card" aria-labelledby="sem-h-f2">
-    <h2 id="sem-h-f2">Finding 2: the Lead goal is empty and the search terms report shows no conversions</h2>
-    <p class="lead">The account runs two default goals, and only one of them works: Purchase has one primary action across all 252 campaigns, while Converted lead is attached to 217 campaigns with zero primary actions and a Misconfigured status.</p>
-    <ul class="b">
-      <li><strong>Intended design is not what is configured.</strong> The target is one primary (purchase) and one secondary (sign-up). Today the sign-up is not represented by any working action, and 217 campaigns point at a goal that optimises toward nothing.</li>
-      <li><strong>Four actions are flagged.</strong> Thank You Page and Hyros are Misconfigured; LDX and the GA4 purchase are stuck on Pending conversions. Each is a tag, import or verification fault to trace, not a setting to toggle.</li>
-      <li><strong>The search terms report shows 0 conversions on every row.</strong> The 100 queries listed cost $26.0k, including brand queries (aquafunded at $1.2k, aquafutures at $0.8k), against 11,025 conversions at campaign level. Both cannot be true, so this export is not yet a basis for judging waste.</li>
-      <li><strong>No negative keywords are proposed here.</strong> That needs a campaign-level search terms export with a corrected conversion column and a relevance review, so intentional competitor targeting is not blocked by mistake.</li>
-    </ul>
-  </section>
-
-  <section class="card" aria-labelledby="sem-h-f3">
-    <h2 id="sem-h-f3">Finding 3: ad approval is uneven and the copy sits on Google's claims line</h2>
-    <p class="lead">The account has at least one Demand Gen ad showing as disapproved and a Search campaign flagged for attention, while the top Search ad serves as eligible with profit-split wording in it. Which ads are blocked, and why, is not yet documented.</p>
-    <ul class="b">
-      <li><strong>Evidence conflicts with the working theory.</strong> The note that only the claim-free ad is approved does not match the top-ad card: the UK/UAE Search ad (22,256 impressions, 202 clicks, 0.91% CTR) is eligible and says "Keep 100% Off The Profit", "Earn Up To 100% Profit Split" and "Rated 9.4/10 From 5K+ Verified Reviews". Either that ad is under a limited status or approvals vary by ad and market.</li>
-      <li><strong>The policy exposure is real.</strong> <a href="https://support.google.com/adspolicy/answer/2464998" rel="noopener">Google's financial products policy</a> allows CFD and forex-type products only in select locations and with account approval. <a href="https://support.google.com/adspolicy/answer/10357241?hl=en-AU" rel="noopener">Its misrepresentation rules</a> prohibit guaranteed or unrealistic returns and downplaying risk. How Google classifies a prop firm per market is unconfirmed here.</li>
-      <li><strong>Copy risks to review.</strong> "100% profit", "Real Rewards", "Restriction Free" and the review score all need substantiation or softer wording, and "Keep 100% Off The Profit" reads as a typo.</li>
-      <li><strong>Relevance is weak.</strong> The same generic copy runs in the competitor ("Ftmo Comp") ad group, and the landing path is a promotional "/Prop-Firm/Sale" page.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="sem-recommendations" aria-labelledby="sem-h-rec">
-    <h2 id="sem-h-rec">Recommendations: fix measurement first, then judge campaigns</h2>
-    <p class="lead">Every efficiency conclusion above depends on measurement. All items are drafts; nothing is changed in the account.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Recommendations table, scrollable">
-      <table class="t wide">
-        <thead><tr><th scope="col">When</th><th scope="col">Recommendation</th><th scope="col">Evidence</th><th scope="col">Check before applying</th></tr></thead>
-        <tbody>
-          <tr><td><span class="pill nav">Now</span></td><td>Switch the account to monthly invoicing before 15 Dec 2026, or it will be suspended</td><td>Payment banner on the account</td><td>Billing permissions; payment profile owner</td></tr>
-          <tr><td><span class="pill nav">Now</span></td><td>Make one code-based purchase event the only primary: dataLayer event with transaction ID, real order value, currency, and Enhanced Conversions</td><td>Ten purchase actions, up to 5.8x value gaps</td><td>Reconcile one week of primary conversions and value against the order system</td></tr>
-          <tr><td><span class="pill nav">Now</span></td><td>Keep every other purchase action out of bidding and out of reports. Retire duplicates only once confirmed removable</td><td>66.8k all conversions vs 11.6k primary</td><td>Whether each action is editable, who owns each import, and no campaign or custom column relies on it</td></tr>
-          <tr><td><span class="pill">Week 2</span></td><td>Give the Lead goal one working sign-up action as Secondary, or detach the goal from the 217 campaigns. Trace Thank You Page, Hyros, LDX and GA4 faults</td><td>0 primary actions; 4 flagged actions</td><td>Which sign-up event is real and fires once</td></tr>
-          <tr><td><span class="pill">Week 2</span></td><td>Restate Q3 CPA and ROAS on the clean primary, then review UK PMax ($82.55) and UK/UAE Search Comp ($51.13) first</td><td>34% of active spend at 2.5x to 4.1x account CPA</td><td>Conversion lag; whether targets still fit after the restatement</td></tr>
-          <tr><td><span class="pill">Week 2</span></td><td>Pull an all-ads policy status export, confirm financial-product certification per target country, and draft compliant copy against a claim-free control</td><td>Disapproved Demand Gen ad, flagged Search campaign, claims in live copy</td><td>Current Policy Manager wording; local rules for UK and UAE</td></tr>
-          <tr><td><span class="pill">Week 3</span></td><td>Explain September and 19 Sep from change history, billing events and tag health</td><td>CPA up 94%; one zero-spend day</td><td>Change history for bid-strategy switches; names show serial tROAS-to-tCPA moves</td></tr>
-          <tr><td><span class="pill">Week 3</span></td><td>Export search terms by campaign with the corrected conversion column, then review for waste</td><td>0 conversions on all rows</td><td>Intentional competitor targeting, so nothing is blocked in error</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note" style="margin-top:0">Unscored for now: Google's suggested new customer acquisition goal, which only makes sense after the primary event and customer data are clean.</p>
-  </section>
-
-  <section class="card" id="sem-open-items" aria-labelledby="sem-h-open">
-    <h2 id="sem-h-open">Open items and contradictions</h2>
-    <p class="lead">This audit rests on overview exports and screenshots for 1 Jul to 30 Sep 2026, all account-level, so campaign-level conclusions stay provisional.</p>
-    <h3 style="margin-top:0">Still needed</h3>
-    <ul class="b">
-      <li>All-ads status and policy export, plus Policy Manager screenshots</li>
-      <li>Change history for the quarter, billing events and the 19 Sep gap</li>
-      <li>GTM container or tag notes, and an order-system export to reconcile purchases and values</li>
-      <li>CPA and ROAS targets, and the target geography per campaign</li>
-      <li>Search terms by campaign, with the corrected conversion column</li>
-    </ul>
-    <h3>Contradictions to resolve</h3>
-    <ul class="b">
-      <li>Search terms report: 0 conversions on every row vs 11,025 at campaign level</li>
-      <li>New Customer Purchase (15.4k) above total Purchase (10.7k) from one source</li>
-      <li>An eligible top ad carrying profit-split claims vs the working theory that only claim-free ads are approved</li>
-      <li>Daily clicks in the time series sum to about 713.5k vs 751k in the headline and device totals</li>
-    </ul>
-    <h3>Sources</h3>
-    <ul class="b">
-      <li><a href="https://support.google.com/adspolicy/answer/2464998" rel="noopener">Google Ads: Financial products and services</a></li>
-      <li><a href="https://support.google.com/adspolicy/answer/10357241?hl=en-AU" rel="noopener">Google Ads: Misrepresentation update on financial claims</a></li>
-      <li><a href="https://www.which.co.uk/news/2021/07/google-tightens-rules-to-stamp-out-scam-ads" rel="noopener">Which?: Google tightens rules on financial ads (UK)</a></li>
-    </ul>
-    <p class="note">Policy pages were read as search excerpts, so confirm the current wording in Policy Manager.</p>
-  </section>
-
-  <section class="card" id="sem-roadmap" aria-labelledby="sem-h-road">
-    <h2 id="sem-h-road">Roadmap: four phases, each locked behind a gate</h2>
-    <p class="lead">A 90-day plan that fixes measurement first, rebuilds the account on clean data, then scales toward funded-trader value instead of the cheapest purchase. It assumes revenue comes from challenge and instant-funding purchases, with repeat purchases and funded-trader activity as the value layers; confirm that model before committing budget.</p>
-    <p class="lead" style="margin-bottom:8px">Start with phase 1 (highlighted). Each later phase opens only when the gate before it is met, so structure and scale are never built on unverified conversions.</p>
-    <ol class="phases">
-      <li>
-        <div class="ph sel"><span class="pill warn">Start here</span><div class="n">1 Stabilise</div><div class="w">Week 1</div><div class="d">One purchase event, billing fixed, changes frozen</div></div>
-        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 1</b>Primary matches order system (agreed tolerance)</div></div>
-      </li>
-      <li>
-        <div class="ph"><span class="pill">Phase 2</span><div class="n">2 Clean baseline</div><div class="w">Weeks 2 to 4</div><div class="d">Lead goal repaired, baseline restated, policy status mapped</div></div>
-        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 2</b>Clean data for a full lag window; every ad has a known status</div></div>
-      </li>
-      <li>
-        <div class="ph"><span class="pill">Phase 3</span><div class="n">3 Rebuild</div><div class="w">Weeks 5 to 8</div><div class="d">Brand defence back, lean structure, value bidding</div></div>
-        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 3</b>CPA and ROAS near plan across two stable cycles</div></div>
-      </li>
-      <li>
-        <div class="ph"><span class="pill">Phase 4</span><div class="n">4 Scale</div><div class="w">Weeks 9 to 12</div><div class="d">CRM value imported, audiences, tests, markets by tier</div></div>
-        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 4</b>Marginal CPA holds as spend steps up; payback acceptable</div></div>
-      </li>
-    </ol>
-
-    <h3 style="margin-top:34px">Phase detail</h3>
-    <p class="lead">Timing assumes a start on 30 Nov 2026 and is not tied to calendar dates beyond the billing deadline.</p>
-
-    <div class="pb">
-      <div class="hd"><span class="pill nav">1</span><b>Stabilise</b><span class="wk">Week 1</span></div>
-      <div class="row"><div class="k">Actions</div><div>Switch to monthly invoicing. Specify one code-based purchase event (dataLayer, transaction ID, real value, currency, Enhanced Conversions). Keep all other purchase actions secondary. Freeze new campaigns and bid-strategy switches.</div></div>
-      <div class="row"><div class="k">Output</div><div>Billing confirmed; event spec; change freeze.</div></div>
-      <div class="row"><div class="k">Exit gate</div><div>Invoicing switched; one week of primary conversions and value reconciled to the order system within an agreed tolerance.</div></div>
-    </div>
-    <div class="pb">
-      <div class="hd"><span class="pill">2</span><b>Clean baseline</b><span class="wk">Weeks 2 to 4</span></div>
-      <div class="row"><div class="k">Actions</div><div>Repair or detach the Lead goal; trace the four flagged actions. Restate Q3 CPA and ROAS on the primary. Explain September and 19 Sep. Find why three enabled Search campaigns, two of them brand, served nothing. Pull the all-ads policy export and confirm financial-product certification per market. Export search terms by campaign.</div></div>
-      <div class="row"><div class="k">Output</div><div>Restated baseline; policy status matrix; compliant copy library; term review.</div></div>
-      <div class="row"><div class="k">Exit gate</div><div>At least one full conversion-lag window of clean data; every live ad has a known status and a market-eligibility answer.</div></div>
-    </div>
-    <div class="pb">
-      <div class="hd"><span class="pill">3</span><b>Rebuild</b><span class="wk">Weeks 5 to 8</span></div>
-      <div class="row"><div class="k">Actions</div><div>Restore brand defence. Consolidate the 252-campaign sprawl into a lean structure by product (forex, futures), market tier and intent. Rework UK PMax and UK/UAE Search Comp on clean CPA. Move bidding to value on the clean primary, one strategy change at a time. Test compliant copy, with competitor ad groups getting specific wording.</div></div>
-      <div class="row"><div class="k">Output</div><div>New structure; live creative tests; applied term review.</div></div>
-      <div class="row"><div class="k">Exit gate</div><div>Clean CPA and ROAS at or near plan, or explained, across two stable cycles; no disapprovals in the core ad set.</div></div>
-    </div>
-    <div class="pb">
-      <div class="hd"><span class="pill">4</span><b>Scale</b><span class="wk">Weeks 9 to 12</span></div>
-      <div class="row"><div class="k">Actions</div><div>Import down-funnel value (repeat purchases, funded-trader activity) from the CRM. Build Customer Match lists and PMax audience signals from converters. Add the new customer acquisition goal. Re-test Demand Gen and YouTube with a ring-fenced budget and view-through reported apart. Test the purchase flow on mobile. Expand markets by tier.</div></div>
-      <div class="row"><div class="k">Output</div><div>Value-based bidding live; budget moved into proven segments.</div></div>
-      <div class="row"><div class="k">Exit gate</div><div>Marginal CPA and ROAS hold as spend steps up; payback is acceptable on a cohort basis.</div></div>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="sem-h-kpi">
-    <h2 id="sem-h-kpi">Funnel and KPI framework: optimise for value per customer, not cheapest purchase</h2>
-    <p class="lead">A higher CPA that brings repeat buyers and funded traders beats cheap one-off purchases. Report in four groups: traffic, acquisition, financial and quality.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="KPI framework table, scrollable">
-      <table class="t">
-        <thead><tr><th scope="col">Stage</th><th scope="col">Signal</th><th scope="col">KPI</th><th scope="col">Source</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Demand</th><td>Impressions, brand searches</td><td>Search impression share (13.5% in Q3), branded search volume</td><td>Google Ads</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Consideration</th><td>Landing page views, checkout starts</td><td>Cost per engaged session, checkout start rate</td><td>GA4</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Purchase</th><td>The single primary event</td><td>CPA and ROAS on clean value</td><td>Google Ads, reconciled to orders</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Customer quality</th><td>New vs repeat buyer, challenge progression</td><td>New-customer CPA, repeat share</td><td>Order system, CRM</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Value</th><td>Funded-trader activity, repeat purchase value</td><td>Value per customer, payback by cohort</td><td>CRM import</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Hygiene</th><td>Primary vs order count, ad status</td><td>Reconciliation gap, share of ads eligible</td><td>Orders, Policy Manager</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="sem-h-bud">
-    <h2 id="sem-h-bud">Budget direction: capture and defence first</h2>
-    <p class="lead">Spend should move away from broad, low-signal inventory, but each move below is a hypothesis to confirm on clean data, not a rule.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Budget direction table, scrollable">
-      <table class="t">
-        <thead><tr><th scope="col">Bucket</th><th scope="col">Q3 share of spend</th><th scope="col">Direction</th><th scope="col">Condition</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Search (brand, high-intent, competitor)</th><td>29%</td><td><span class="pill nav">Up, brand first</span></td><td>Brand campaigns serving again; competitor ad groups carry specific, compliant copy</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Performance Max</th><td>59%</td><td><span class="pill">Hold or down</span></td><td>Consolidate; only segments that beat plan on the clean primary; UK reworked first</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Demand Gen and YouTube</th><td>10%, all now paused</td><td><span class="pill warn">Off, then test</span></td><td>A quality signal beyond view-through and clicks; ring-fenced test budget</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Display</th><td>3%, paused</td><td><span class="pill warn">Off</span></td><td>Conversion data trusted; $3.84 CPA explained</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Test reserve</th><td>None</td><td><span class="pill nav">New, small</span></td><td>Copy, structure and landing page tests each have a named question</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note" style="margin-top:0">Three enabled Search campaigns, two of them brand, spent $0 in Q3. The worldwide brand campaign among them spent $3.1k in the prior quarter, while about $2.2k went on brand queries (aquafunded, aquafutures, aqua futures) in campaigns the export does not identify.</p>
-  </section>
-
-  <section class="card" aria-labelledby="sem-h-risk">
-    <h2 id="sem-h-risk">Risks and dependencies</h2>
-    <ul class="b">
-      <li><strong>Suspension.</strong> The payment change is due 15 Dec 2026; missing it stops all spend, so it comes before any optimisation.</li>
-      <li><strong>Policy.</strong> Forex and CFD-type products are restricted by market, and profit-split or guarantee-style wording can trigger disapprovals. Confirm classification and certification per country before scaling or rewriting copy.</li>
-      <li><strong>Wrong value signal.</strong> If the primary's value does not match real orders, every tROAS bid optimises toward the wrong number. Reconciliation is the first gate for that reason.</li>
-      <li><strong>Learning resets.</strong> Campaign names show repeated switches between tROAS and tCPA. Freeze changes and move one strategy at a time once Phase 3 opens.</li>
-      <li><strong>Dependencies.</strong> The dataLayer event needs developer time, the CRM import needs customer data access, and decisions need agreed CPA and ROAS targets. Any of them can delay a gate.</li>
-      <li><strong>Seasonality.</strong> Phases 2 and 3 run through the December holidays, so read results against a conversion-lag window rather than week to week.</li>
-    </ul>
-  </section>
-
-  <section class="card" aria-labelledby="sem-h-week">
-    <h2 id="sem-h-week">First seven days</h2>
-    <p class="lead" style="margin-bottom:0">Tick items off as they are done. Ticks are not saved when the page is closed.</p>
-    <ul class="checks">
-      <li><label><input type="checkbox"><span>Switch the account to monthly invoicing (deadline 15 Dec 2026)</span></label></li>
-      <li><label><input type="checkbox"><span>Confirm the business model and the CPA and ROAS targets</span></label></li>
-      <li><label><input type="checkbox"><span>Freeze new campaigns and bid-strategy switches until the Phase 2 gate</span></label></li>
-      <li><label><input type="checkbox"><span>Get GTM access and agree the dataLayer purchase event spec with the developer</span></label></li>
-      <li><label><input type="checkbox"><span>Export one week of orders to reconcile against the primary conversion</span></label></li>
-      <li><label><input type="checkbox"><span>Export all-ads status and policy details, plus Policy Manager screenshots</span></label></li>
-      <li><label><input type="checkbox"><span>Export the change history for July to September</span></label></li>
-    </ul>
-  </section>
-  <section class="card" aria-labelledby="sem-meet-h">
-    <h2 id="sem-meet-h">Where the two audits meet</h2>
-    <p class="lead">The same issues show up in paid and organic search, so some fixes pay off twice.</p>
-    <div class="twocol">
-      <div class="mini-card"><h3>One clean tracking setup</h3><p>The Ads audit found ten purchase events, and mobile INP is 361 ms. Duplicate tags are a likely contributor to both, so consolidating them helps measurement and speed.</p></div>
-      <div class="mini-card"><h3>Phones carry the traffic</h3><p>96% of Ads clicks were on smartphones, and mobile fails Core Web Vitals. Paid spend lands on the slowest experience.</p></div>
-      <div class="mini-card"><h3>US and UK reach</h3><p>Both markets are paid targets, yet organically they show 547.6k impressions with a 2.7% and 5.6% click-through rate.</p></div>
-      <div class="mini-card"><h3>Brand coverage</h3><p>Brand queries are 57% of organic clicks, while enabled brand campaigns spent $0 in Q3 and about $2.2k went on brand queries in campaigns the export does not identify.</p></div>
-    </div>
-  </section>
-  <nav class="pager" aria-label="Other audits"><a class="textlink" href="#top">Back to the audit hub</a><a class="textlink" href="#seo">Next: SEO organic analysis</a></nav>
-
-</div>
-
-<div class="pane view" id="seo">
-  <section class="hero" id="seo-top" aria-labelledby="seo-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Audit hub</a><span aria-hidden="true">/</span><span>SEO: organic search</span></nav>
-    <span class="pill">3 months to 25 Nov 2026</span>
-    <h1 id="seo-title">SEO analysis: strong on brand, thin on reach, absent on video</h1>
-    <p>Organic search runs on the brand name. This analysis covers what Search Console, Semrush and PageSpeed Insights show, then an attack plan for each headline indicator, three plays that feed the search and AI engines, and topic ideas for community content.</p>
-  </section>
-<nav class="subnav" aria-label="In this analysis"><a href="#seo-snapshot">Snapshot</a><a href="#seo-findings">Findings</a><a href="#seo-ai">AI visibility</a><a href="#seo-speed">Site speed</a><a href="#seo-attack-plan">Attack plan</a><a href="#seo-plays">Plays</a><a href="#seo-topics">Topics</a></nav>
-
-
-  <section class="card" id="seo-snapshot" aria-labelledby="seo-h-snap">
-    <h2 id="seo-h-snap">Snapshot</h2>
-    <p class="lead">Four indicators frame the analysis. Windows differ across sources, so read them by theme.</p>
-    <div class="stats four">
-      <div class="stat"><div class="l">Organic clicks</div><div class="v">425K</div><div class="s">From 1.82M impressions, average position 11.4</div></div>
-      <div class="stat sel"><div class="l">Brand share</div><div class="v">57%</div><div class="s">Of clicks, from two brand spellings</div></div>
-      <div class="stat"><div class="l">AI search visibility</div><div class="v">25</div><div class="s">82 mentions in four engines</div></div>
-      <div class="stat"><div class="l">Mobile Core Web Vitals</div><div class="v">Failed</div><div class="s">INP 361 ms against 200 ms good</div></div>
-    </div>
-    <p class="note" style="margin-top:0">Also from Semrush (desktop, all countries, estimates): Authority Score 42 rated very good, 4.2K referring domains, 35.1K backlinks, 6.1K organic keywords (up 2%) and 74.9K organic traffic (up 13%).</p>
-  </section>
-
-  <section class="card" id="seo-findings" aria-labelledby="seo-h-find">
-    <h2 id="seo-h-find">Findings from Search Console</h2>
-    <p class="lead">Search demand is almost all brand, reach in the US and UK is thin, and rich results are close to absent.</p>
-
-    <div class="scroll" tabindex="0" role="region" aria-label="Top queries table, scrollable">
-      <table class="t">
-        <caption>Top queries by clicks, 3 months to 25 Nov 2026</caption>
-        <thead><tr><th scope="col">Query</th><th scope="col" class="n">Clicks</th><th scope="col" class="n">Impressions</th><th scope="col" class="n">CTR</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aqua funded</th><td class="n">153,559</td><td class="n">194,034</td><td class="n">79.1%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded</th><td class="n">90,456</td><td class="n">132,598</td><td class="n">68.2%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded login</th><td class="n">6,334</td><td class="n">7,409</td><td class="n">85.5%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aqua funded login</th><td class="n">5,411</td><td class="n">6,244</td><td class="n">86.7%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aqua funded 1 dollar account</th><td class="n">3,937</td><td class="n">4,618</td><td class="n">85.3%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">1 dollar funded account</th><td class="n">3,797</td><td class="n">9,938</td><td class="n">38.2%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded sign up</th><td class="n">3,612</td><td class="n">4,663</td><td class="n">77.5%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded 1 dollar account rules</th><td class="n">3,377</td><td class="n">4,477</td><td class="n">75.4%</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="scroll" tabindex="0" role="region" aria-label="Clicks by country table, scrollable">
-      <table class="t">
-        <caption>Clicks by country</caption>
-        <thead><tr><th scope="col">Country</th><th scope="col" class="n">Clicks</th><th scope="col" class="n">Impressions</th><th scope="col" class="n">CTR</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">India</th><td class="n">193,004</td><td class="n">421,819</td><td class="n">45.8%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Nigeria</th><td class="n">37,746</td><td class="n">109,378</td><td class="n">34.5%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Pakistan</th><td class="n">35,453</td><td class="n">84,396</td><td class="n">42.0%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">South Africa</th><td class="n">16,817</td><td class="n">58,618</td><td class="n">28.7%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Indonesia</th><td class="n">12,690</td><td class="n">48,802</td><td class="n">26.0%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Somalia</th><td class="n">12,329</td><td class="n">18,489</td><td class="n">66.7%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">United States</th><td class="n">10,188</td><td class="n">371,013</td><td class="n"><span class="pill warn">2.7%</span></td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">United Kingdom</th><td class="n">9,961</td><td class="n">176,539</td><td class="n"><span class="pill warn">5.6%</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="scroll" tabindex="0" role="region" aria-label="Search appearance table, scrollable">
-      <table class="t">
-        <caption>Search appearance</caption>
-        <thead><tr><th scope="col">Appearance</th><th scope="col" class="n">Clicks</th><th scope="col" class="n">Impressions</th><th scope="col" class="n">CTR</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Product snippets</th><td class="n">3,531</td><td class="n">17,635</td><td class="n">20.0%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Translated results</th><td class="n">793</td><td class="n">29,776</td><td class="n">2.7%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Review snippet</th><td class="n">1</td><td class="n">96</td><td class="n">1.0%</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Videos</th><td class="n">0</td><td class="n">19</td><td class="n">0%</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <ul class="b">
-      <li><strong>Demand is almost all brand.</strong> The top eight queries hold 64% of clicks, and seven of them carry the brand name, including login, sign-up and $1 account rules. "1 dollar funded account" is the only other term.</li>
-      <li><strong>The US and UK are barely visible.</strong> They show 547.6k impressions, 30% of the total, but only 20.1k clicks. India leads clicks with Nigeria and Pakistan.</li>
-      <li><strong>Rich results are close to absent.</strong> Review snippets drew 1 click on 96 impressions, and videos drew 0 on 19. Translated results show 29.8k impressions but only 793 clicks, which points to a localisation gap.</li>
-      <li><strong>Clicks have drifted lower</strong> since the late-August peak on the Search Console chart; confirm with a period comparison.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="seo-ai" aria-labelledby="seo-h-ai">
-    <h2 id="seo-h-ai">AI search visibility and authority (Semrush)</h2>
-    <p class="lead">Authority is there, breadth is not. Link authority is rated very good, but the footprint barely grew and the AI engines mention the brand rarely.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="AI engines table, scrollable">
-      <table class="t">
-        <caption>AI search by engine, desktop, all countries, 28 Nov 2026</caption>
-        <thead><tr><th scope="col">Engine</th><th scope="col" class="n">Mentions</th><th scope="col" class="n">Cited pages</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">ChatGPT</th><td class="n">23</td><td class="n">85</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Google AI Overviews</th><td class="n">25</td><td class="n">46</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Google AI Mode</th><td class="n">24</td><td class="n">30</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Gemini</th><td class="n"><span class="pill warn">10</span></td><td class="n">33</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Total</th><td class="n"><strong>82</strong></td><td class="n"><strong>168</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="b">
-      <li><strong>AI visibility is 25</strong> with 82 mentions. Cited pages total 168 unique pages, less than the sum across engines because engines cite some of the same pages.</li>
-      <li><strong>Organic keywords grew only 2%</strong> to 6.1K, while organic traffic is up 13%. Growth is coming from existing terms, not a wider footprint.</li>
-      <li><strong>Semrush shows desktop only</strong> here and its traffic figure is a model estimate, so use Search Console for actual clicks.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="seo-speed" aria-labelledby="seo-h-speed">
-    <h2 id="seo-h-speed">Site speed (PageSpeed Insights, real users)</h2>
-    <p class="lead">Mobile fails Core Web Vitals on interaction speed while desktop passes, and phones carry most of the paid traffic.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Site speed table, scrollable">
-      <table class="t">
-        <caption>Home page, field data, 28 days to 27 Nov 2026</caption>
-        <thead><tr><th scope="col">Metric</th><th scope="col" class="n">Mobile</th><th scope="col" class="n">Desktop</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Largest Contentful Paint (LCP)</th><td class="n">2.7 s</td><td class="n">1.8 s</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Interaction to Next Paint (INP)</th><td class="n"><span class="pill warn">361 ms</span></td><td class="n">136 ms</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Cumulative Layout Shift (CLS)</th><td class="n">0.01</td><td class="n">0.01</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">First Contentful Paint (FCP)</th><td class="n">2.2 s</td><td class="n">1.5 s</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Time to First Byte (TTFB)</th><td class="n">0.9 s</td><td class="n">0.5 s</td></tr>
-          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Page loads with good INP</th><td class="n">47%</td><td class="n">86%</td></tr>
-          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Core Web Vitals</th><td class="n"><span class="pill warn">Failed</span></td><td class="n"><span class="pill">Passed</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="b">
-      <li><strong>INP is the failing metric.</strong> Google treats up to 200 ms as good; mobile sits at 361 ms. The whole site shows the same pattern: mobile fails (LCP 2.5 s, INP 347 ms) and desktop passes.</li>
-      <li><strong>It matters for paid traffic.</strong> 96% of Google Ads clicks in the audit were on smartphones.</li>
-      <li><strong>Not captured:</strong> the lab score and the list of suggested fixes. Add the Opportunities and Diagnostics section to turn the plan below into specific technical tasks.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="seo-attack-plan" aria-labelledby="seo-h-attack">
-    <h2 id="seo-h-attack">Attack plan, indicator by indicator</h2>
-    <p class="lead">One plan for each headline indicator, with the gap it closes and how to track it.</p>
-    <div class="plans">
-      <div class="ap">
-        <div class="g">Grow non-brand clicks</div>
-        <div class="w">Indicator: organic clicks. US and UK show 547.6k impressions but only 20.1k clicks.</div>
-        <ul>
-          <li>Export queries by country for the US and UK; target terms ranking 5 to 15.</li>
-          <li>Rewrite titles and descriptions on those pages.</li>
-          <li>Publish rules, payout and comparison pages.</li>
-        </ul>
-        <div class="t">Track: non-brand clicks, US and UK CTR</div>
-      </div>
-      <div class="ap sel">
-        <div class="g">Dilute brand dependence</div>
-        <div class="w">Indicator: brand share. The top eight queries hold 64% of clicks.</div>
-        <ul>
-          <li>Build a help hub for login, sign-up and $1 account queries.</li>
-          <li>Add content clusters on rules, models and trust.</li>
-          <li>Keep brand ads and the organic listing aligned.</li>
-        </ul>
-        <div class="t">Track: brand share falls as non-brand grows, not as brand clicks shrink</div>
-      </div>
-      <div class="ap">
-        <div class="g">Win mentions in AI engines</div>
-        <div class="w">Indicator: AI visibility. Gemini lags at 10 mentions; keywords grew 2%.</div>
-        <ul>
-          <li>Question-and-answer pages that engines can cite.</li>
-          <li>YouTube explainers and reviews.</li>
-          <li>Disclosed answers on Reddit and Quora; Medium syndication.</li>
-        </ul>
-        <div class="t">Track: mentions, cited pages, sentiment</div>
-      </div>
-      <div class="ap">
-        <div class="g">Pass mobile INP</div>
-        <div class="w">Indicator: Core Web Vitals. INP is 361 ms; 96% of Ads clicks are mobile.</div>
-        <ul>
-          <li>Cut duplicate tracking tags; the Ads audit found ten purchase events.</li>
-          <li>Defer heavy scripts and split long tasks.</li>
-          <li>Then improve server response (TTFB 0.9 s) and image loading.</li>
-        </ul>
-        <div class="t">Track: INP under 200 ms at the 75th percentile</div>
-      </div>
-    </div>
-    <p class="note">The INP moves are the usual causes, not confirmed ones. Confirm with the PageSpeed diagnostics and a tag audit.</p>
-  </section>
-
-  <section class="card" id="seo-plays" aria-labelledby="seo-h-plays">
-    <h2 id="seo-h-plays">Three plays that feed the engines</h2>
-    <p class="lead">Video is the biggest gap, community mentions are the cheapest signal, and content breadth is what ties both together.</p>
-    <div class="cols3">
-      <div class="mini-card">
-        <h3>1. YouTube channel</h3>
-        <ul>
-          <li>Explainers on what people already search: $1 account rules, how a challenge works, login help.</li>
-          <li>Keyword-led titles; each video links to its matching site page.</li>
-          <li>Invite funded traders to record honest reviews, with guidelines and consent.</li>
-          <li>Give affiliates and creators tracked links and a claims sheet, and collect UGC through one form.</li>
-        </ul>
-      </div>
-      <div class="mini-card">
-        <h3>2. Content for more engines</h3>
-        <ul>
-          <li>Publish crawlable pages on rules, payouts and comparisons, in clear question-and-answer form.</li>
-          <li>Localise for India, Nigeria and Pakistan, where translated results get 29.8k impressions but 793 clicks.</li>
-          <li>Find non-brand US and UK queries first by exporting queries by country.</li>
-          <li>Add review and video markup only where the content is genuine.</li>
-        </ul>
-      </div>
-      <div class="mini-card">
-        <h3>3. Reddit, Quora and Medium</h3>
-        <ul>
-          <li>The goal is brand mentions, not link equity: most links are nofollow, but AI engines cite these sites.</li>
-          <li>Use real team and trader accounts, disclosed. Answer questions on rules and payouts; never script reviews.</li>
-          <li>Syndicate Medium explainers with a canonical link back to the site.</li>
-          <li>Citation share swings, so spread across platforms rather than betting on one.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3>Why community platforms</h3>
-    <ul class="b">
-      <li>One 30-million-source study found <a href="https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138" rel="noopener">Reddit was the most-cited source across ChatGPT, Google AI Mode, Gemini, Perplexity and AI Overviews</a>.</li>
-      <li>The share is volatile. <a href="https://www.semrush.com/blog/most-cited-domains-ai/" rel="noopener">Semrush saw ChatGPT cite Reddit in close to 60% of prompt responses in early August 2025, then drop to around 10% by mid-September</a>.</li>
-      <li>Links from these sites rarely pass ranking value: <a href="https://www.hostinger.com/in/tutorials/reddit-seo-guide" rel="noopener">most Reddit backlinks are marked nofollow</a>. The value is traffic, mentions and ranking answers.</li>
-      <li>YouTube pairs well with this. In an <a href="https://contently.com/2026/04/29/top-sources-llms-cite/" rel="noopener">Ahrefs study of 75K brands</a>, YouTube mentions showed the strongest correlation with AI visibility.</li>
-    </ul>
-
-    <h3>First 90 days and guardrails</h3>
-    <ul class="b">
-      <li><strong>Weeks 1 to 2:</strong> set up the channel, publish the first explainers, and start the mobile INP fix.</li>
-      <li><strong>Weeks 3 to 6:</strong> record reviews, sign the first affiliates, and start community answers.</li>
-      <li><strong>Weeks 7 to 12:</strong> add UGC and Medium syndication, and put effort behind the winners.</li>
-      <li><strong>Track:</strong> video impressions in Search Console; AI mentions and cited pages in Semrush; brand sentiment; referral traffic; mobile INP.</li>
-      <li><strong>Guardrail:</strong> no guaranteed-profit, risk-free or income claims anywhere. Disclose paid and affiliate content, and check Google, YouTube and each platform's rules before boosting anything.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="seo-topics" aria-labelledby="seo-h-topics">
-    <h2 id="seo-h-topics">Content topics for the community</h2>
-    <p class="lead">Six clusters, each tied to something already visible in the data. Every piece can become a site page, a YouTube video and a community answer.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Content topics table, scrollable">
-      <table class="t wide">
-        <thead><tr><th scope="col">Cluster</th><th scope="col">Topic ideas</th><th scope="col">Why now</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="color:var(--text-primary)">1. Rules in plain language</th><td>How the $1 account works; drawdown and consistency rules explained; what ends an account; common rule breaches</td><td>"$1 account" and "rules" queries already bring thousands of clicks</td></tr>
-          <tr><th scope="row" style="color:var(--text-primary)">2. Choosing the right model</th><td>Instant vs One Step vs Two Step; Standard vs Pro vs Flex; picking an account size; what each add-on means</td><td>A buyer comparing models is close to purchase</td></tr>
-          <tr><th scope="row" style="color:var(--text-primary)">3. Account help</th><td>Sign-up and verification walkthrough; the payout process step by step; platform setup</td><td>Login and sign-up queries show existing-user demand, and a help hub strengthens the brand results</td></tr>
-          <tr><th scope="row" style="color:var(--text-primary)">4. Trader education</th><td>Position sizing on a funded account; managing drawdown; building a trading plan and journal; psychology after a loss</td><td>Useful whether or not they buy, and clear Q and A pages are citable by AI engines</td></tr>
-          <tr><th scope="row" style="color:var(--text-primary)">5. Trust content</th><td>What prop trading is and is not; how to spot a prop firm scam; what to check before buying any challenge; honest trader stories with risk disclosure</td><td>Prop-firm communities are sceptical, and community answers shape who gets recommended</td></tr>
-          <tr><th scope="row" style="color:var(--text-primary)">6. Markets and futures</th><td>Localised guides for India, Nigeria, Pakistan and South Africa (sessions, payments, language); how a futures prop firm works</td><td>India is 45% of clicks, and translated results get few clicks</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>Start with five pieces</h3>
-    <ul class="b">
-      <li>The $1 account rules, explained</li>
-      <li>Instant vs One Step vs Two Step</li>
-      <li>The payout process, step by step</li>
-      <li>Drawdown and risk management for funded accounts</li>
-      <li>How to spot a prop firm scam</li>
-    </ul>
-    <p class="note">Keep content educational with a risk disclosure, check every rule and payout detail against AquaFunded's current terms before publishing, and keep competitor comparisons factual and sourced.</p>
-  </section>
-
-  <section class="card" id="seo-open-items" aria-labelledby="seo-h-open">
-    <h2 id="seo-h-open">Open items</h2>
-    <ul class="b">
-      <li>PageSpeed lab score and the Opportunities and Diagnostics list, to make the speed work specific</li>
-      <li>Search Console queries by country for the US and UK, to find non-brand terms to target</li>
-      <li>A period comparison in Search Console to confirm the trend since the late-August peak</li>
-      <li>Semrush figures for mobile and for specific countries, since this view was desktop and all countries</li>
-    </ul>
-  </section>
-  <section class="card" aria-labelledby="seo-meet-h">
-    <h2 id="seo-meet-h">Where the two audits meet</h2>
-    <p class="lead">The same issues show up in paid and organic search, so some fixes pay off twice.</p>
-    <div class="twocol">
-      <div class="mini-card"><h3>One clean tracking setup</h3><p>The Ads audit found ten purchase events, and mobile INP is 361 ms. Duplicate tags are a likely contributor to both, so consolidating them helps measurement and speed.</p></div>
-      <div class="mini-card"><h3>Phones carry the traffic</h3><p>96% of Ads clicks were on smartphones, and mobile fails Core Web Vitals. Paid spend lands on the slowest experience.</p></div>
-      <div class="mini-card"><h3>US and UK reach</h3><p>Both markets are paid targets, yet organically they show 547.6k impressions with a 2.7% and 5.6% click-through rate.</p></div>
-      <div class="mini-card"><h3>Brand coverage</h3><p>Brand queries are 57% of organic clicks, while enabled brand campaigns spent $0 in Q3 and about $2.2k went on brand queries in campaigns the export does not identify.</p></div>
-    </div>
-  </section>
-  <nav class="pager" aria-label="Other audits"><a class="textlink" href="#top">Back to the audit hub</a><a class="textlink" href="#sem">SEM: Google Ads audit and roadmap</a></nav>
-
-</div>
-</main>
-
-<footer>
-  Prepared 28 Nov 2026 from account exports and screenshots. Google Ads window: 1 Jul to 30 Sep 2026. Search Console: 3 months to 25 Nov 2026. Semrush figures are estimates; PageSpeed figures are real-user data for the 28 days to 27 Nov 2026. All items are drafts.
-</footer>
+<script type="text/plain" id="payload">
+i0G7ZDxp3jRDaiPLkbYRroG9eFWzxB/DWqOU9LZtJ2kb+XYuI9EnzU2O8LyAMwt0w4XGKmw4x7JGtUCVMrY1weOzx6IjLEMqV6dO
+8fhNJXe7ZZm9VnUWjeEMvHTw3lt7IpaeIKeenKcIQJNf/WBdW0nfRDg9ig7BzPGwMrurv94sM1HMWqPGRAUWMQ8jf22Jnns5XDFY
+XqCgUOz5Xi2x8iyNybLuSMn+zEHDADuh6Vz38NFVGaz/1tJIuQ0/Xgv24xcNoMyCk/Dvx0thhKjo8EvJ9DqKCzZl3TOqKgco00Is
+qcxb/Wqyt5C3idixGWEVIhN5Gt07keI4VT3ToAXN+st0L2ZhdHN6OOSW3cblW3wRBCHNmjzdsWR7cl6t2M1+DvkShbZGr3AlyYd7
+Ue2DzBhhkG8/N+eIzdkg58cDNp54ubTeQTm8UKH1RrrXevFnJr77GDI1KceZKeie9mjWNzLeK1hKvlU6QvMX6qQuQbxEeNGoDdIs
+q+5/dOXUSQ2yeOIy+tsebjBwq3EoCaDGEszy3MI512PG9yR2uojjHO73P8O1vQueSZVehTcs+ndGepou7sxNZsXkt/hl8KUuCgKT
+7zLSxMJxrK9GHBzxVzXImmkK7CNkwDLI+lNVa5ihy8PQhZhjl72SVN7hwXFmT5/n7Fqf9+lknAcw3Zi9dN5xut9rXvzqs7RjXAkU
+0ITUr/dRPpKsiX0oXHg+K/guVU1Zjn/QTn5iYujb/hNeSC3msXLuswMjlI8FvCcjCDqPEn2bRgzcoSL9fY5uah2uriPGpWpUw78u
+9KXbxARB+m3ilwyIsW20/8817TR+2GGTzZWd/ZK0/ezMs3GIxmEwKJc7ieGCMt96Br5lGMm1PV/1pw9soVeIm2had8NuouRFQGJq
+zPX3ey2m+lqiMF6eQee6h0a4AFP+LbgJLpA4AbcXlE+Xj4jAQETg5Bf1WfPZhEg7MN9c8S1y6RMEV8gXJ0pAqVUvPovlzC3yH5PP
+osuxTdb8eYw776P5mzQFPx9VeH3eev538AG8WyVJ5t0+mm3CnQOuJQTVutMa91VEQkQdrTDctik+ScNd6WV0LoFMbnnCDkPVb0ON
+IBGMwg4yiB+2tw9JKuVDSxWkB5THUjA4WFhb24Yfv6mql3qQWC8k5z4QdPy4uF+wJTIQt5K4IjA7jvY+aY2takPFwtDwKVy2tORU
+AUERBr7Otmdp1aCPGgC9b+8hLVWYUNWWa6Do/3ww0mfap1Avda5a/BgD6fNAF4f4Y6s3iWGaOeHytzoCbq++1YphXxI7wqn1/pUv
+jM26Vv7Euu45jHXwMH+UXi4eaGNdoSL3RTqVG0aPA2VAw9BLFgJOuoPX0b9X2oHl92FfaH4/J+CooNW0VIWLUJu3qfpvo8f+qo9r
+8rfkP0B013lben+1MvHBzEuSjixrSYF9i3/IvN3xUYJlF+jSYHLSCKxjp1CWXe82YIMZ7hDlTTPOLOeryvY0pXlHeEuOjs2y4zsV
+aipph6m10uAQn+wabTy9mf/hy9RtKcCD7pVtmXpvJekX8I6j22dK7vKdUnjKCAryIkyy7gjSin0M8fgyBFPNxpmH4BHXFDYXn8r7
+tkshUkH42DLzOTWlSMds/BLCjrxU3s8h2aDhmUoUdgLnmUfRKRIyQiP3Gy4ZFD9X0hAZ6T7kkeG50V4O2/1Se7Ijvotq85HfqbKn
+OUPNdAhYdzof4GERNEHBiVDTZtAroyf0Zlu7klFVB88qOW+amMX3WcV45Gza3P0mNVpW7mO7cQ5pqZfD3+zobjdE5jm+iApX/h7d
+iXeUbmMkr+vaukP+VXbr3skk9P8FoOoFLActBg09Zt2iIAJjQlVU9QrnUTC4VkoO8it6dWi/ovs8d15y9Jwvsif5bJsjLhFhYbwX
+I47hDaxNkilMetToBq65Ym6e/TrlNgoXvROFcsfMpY6DoazSoFY/Qs2PldtH1tWrkdmLV0rzhtXTFFrBc0Ba45cZ3B9KM13ekf6S
+Qtm7wrbbpG0495JsAoCxvLhfH25cDyzoPjdqPlP/6BK0htfc963Q30okbbG11/HLZyE3lpfwKalYlvsouvmuaLUAMAN64fpKH9OH
+xzqUPUGRXDFU4r0zCYXNsBfRl7EcazIMIcTbuhLXuAqsMbebG7DGmyR833I7C3pxRxhMjckybNG9lsW1pgAec6N5xBIN7GB7B7cK
+4NFZCJtuxYPA8X8B0ACpke2Qk/g0CNOtZ/UcPswulZ/7XN9+v0epfnnZv/Xw+93f5YoYnaRtFuzJajDp+zIBKzykc7LGrDXgqlNQ
+l5CfVWvE3sYLtpW5j/rP5EaiUrrJv/ccxWQKYvXfY/+FmzS2OwTp0RZhottM2k29TpsIfiaR+TAG4mamFE4PwXPQpYEJFH5I6zgG
+ic0PueTvjnEYPBJG/bW9HaG8kkLIdc79XfB+Acn1imF/ZfyuUM//qjPT2nUYkT7SXINAABuf1ZhatOu9hzOwYHwtg7lbedplEgvv
+N1k4cs++O3qBIUpjV+5ggwql/vLmqiDJmMAJTsK8ZWL9uiBBjMeNqKBVULBKkjVcBMzIndxhLvPpLOgJMfaqc3dhr0gKUsOd8ymk
+o8gO744R0Ss6MrYFK2QMz/qZ9oU26kzEDBL/0rPLjRMVNYkndhyeYe1wMjXJVjabE3zK8pwC1IiJ1sKasSe3DusXeCsCdmQ7jfBj
+MNH3vRfBhoV+efdtxkfC32cB5hSrqvsjUss8yInO9Xr9H6lHUciPO0f6VfoSNp8+qtOJF+uu61XzY8UJuePWu1Fti1uMg2ABPAkU
++/3IkvqotJeWApcBNOgrQ0zr3HrVNqQc0eClD63yYi6Xu7yDQ2GQP2a2LjTVoVgLTlUIZ4LZXt7RsLyU4MYj3/56MMY0lgW5mvAU
+isc+sU4bPmUin49ZHyck/52Xy6MwckCvWxH6BiatVhH58BiwFjZElruRKbU24VMUu9ON33vnmNNcRKD/P600PWTjWEEk+OowhnhF
+pjGl2s1tE3fGdGLbtududg0rT3rRqC6VM7Plp2BlK+/QQaZ0teumWVdElgk3DCgDK+VVoq8fMCgYmza4Zxt/dgg7Ep2vx2a+p6d+
+2LmJ9Qi48eSvSRSp8b5Iw6pRLjXR7OQJrT9gnWtHT8RHyGaNoLjiyioGWJNTucjJKj9O9W1t8rMT8hXyms1ZdbLAUEFevCNIwbIO
+U3gmbvXUe0xBAU/iKM50ek9EMunMuXY0ChSyEBy1+gUJ7AZjZBU+NR7OQ83zWp4nCbja6Uc0bAhlgalR+Z1jk4aw07lgTThIbpbR
+8rVvPy5D3Zn25SFIWXMgc53IoevnAZgTYcsT5wz1oMEBagGf+Xr1CFhfot/TAU0M0aXFXywg4FTRRA8b5kjSpxSOWV5pkCDl1dvL
+kkKx1J7JyhY1lhSbIBcopwWX0gfw4Z82d8iJ1iNIDqONc7TXKWoYpquw5OpFgpGktwLJa+HcPFuR4LbpBSFwKF9cKFY+ZPwnACl2
+q4zX5GkfidlHPxR35cdq5Qlf/7a4meMAGkoEzaHGv19y+Jge/HzB/yF32TjIVUNAT7kjWVE+JNe9znCUkYdiCUSpAoBSbuHuGvI7
+J+D09Xu4HzOeOmV25OztWl5Xv5H6D7jCxG23b0idB9Mhlr8KYKROyaOtM/pLIg+ruEFPmp7CstCMs0VkHK/OnCUrgqrPYtGqh/bh
+hg7B6o22qLpOHuOtAstBtX6qE3BhlCmgPhh5xS7or9gW+8LcpKpY/1S6DeS8hYBZh2P4+/0mCxbRtCMmQgWWObfhNIE4NrtzqDt+
+GRvXy/oMNiK1gXczz6oaWcaFVvWF4hzJc/8xcenpijYYQqmoQrM24iZSy5Z962XiqMhD9ggCKHICbOnO+5NKgEtN4JUPdW00S1NV
+qQyMlFkvNz731zIJ/8E/lKsJndcR1ZfgaAiS7lTWIdJjJZFBjphJ2oWIkmH+s9h0SiguJk7ZvDfYTmiL6FbjvkxqWzdj/VyiDJrW
+B/WF/C75usiLSeGBVepXVt0FnhAscdUZycl8+Uw9IGBz8c7BR4dJChCr3gd388Z17n4fVQqyQ84SZlqPB2YCl5MNb0vXw0PG8Fa2
+tmkGyety47s89nhvV6BMfJJocfOzmWmv1gn86gt2nNL0a51jTsCzN/MYcFJL0+fmvJ9UdbpApHn8263xVgeub6Cyix0+7WIxw/aa
+g/uo51x5+l16zOTwmKT+2z5jWtpAeUEQ0VbtGLq33F90impl+OLuzxZveShIPUruBoF5xCY0DdTFBsz+gO8q68aWncuDa2dWAFk8
+FIfqzVZDdWe9WeWS2SASmH6hInBbFQdP7ThfP0mVc4m6ydBPLJXV3LyW9+2Hz7Eh+Y7Ew7jqA7T6KfQnx7ZIcZbnEZcWpmSpv9FD
+t+/I1K9kV9WUImqCn+RzK/nerQ03vwQ1QIyZDrrs0bs6SRvW7jOR7gxbscTwb+/3zoIq2GF20gBQ/NTufv242QVzCemfEokovkT2
+mfvY9vUV2OM4/FxkcguQlOXXKfXMB4eG1Nnjag4/bDOWL2YAatmKqYBSWc+9uWKnsXGeGD7a0/PopOUjQi4S8Q6uxLPC1GwECIS3
+xJOAwyVVyzGzrdYurr/cYV0oOu62Dx3UMsX7wKTV07KTk0n0dcvOSvpp128enXYzWGrVNjGlrZLw8CaeJwkXuncoy9ao4Dcg0W5v
+XIJUhVuQcj/dvlb5qEfK4J+RsZQgNreQhtuJdooCTYgNsA1DYocWXgdvJFrUwgEXtGhXh/Bl9oEsfIxt4essdCpLBu0mS32JKLIb
+LNX1LbZeYesRRC+r+s2UmfWMCDvc6nZDOatnLhidp3qf5LqlLdHn6hDO3hVbE+EA0VefoQq36WU7l+BW9P8aXbUdr1fRXDPXzzPD
+H98fRLkOhxfL+Kf21+epax/3mJHyhXUPeNnwiNx7NGOblansRQuTDQ/iHOWMEkamKqoLqpnS734Jfyun7R5JKr7Wm9oHsjFzgw3n
+n93ICupj6wRA2o5N0sX3g7aE3WtLriYx1qG57WQhRD3lUd5WXB9iLLfE+UI6OyhndDvTMR8xYRNAd4QrQtnh8XwShLvDOSAecilE
+/PTwJhuQKRvFQk679GXa2SAcrHe15WECCUxUOjS/ZL7uyBY0ifq7SEt6gQYCq0P0MyZGRJYk072sP6xlFMld1DCEskJfxHwjpRVa
+5XKqnQ+4JKo3DT5dG8i6CL1ZcrS6dtLNUpiUQ6heHgstrPKWQxpMtdsZ/1mBsGb74xsmSQrhAbS336AIiV+OdwYZYKsngKORp78u
+VTVilF8uowc0hUAY0Xg2iXLNUOY08WKHqdN8Vh/i7l7qSEMo7JTZkufIYXK/NMfZdZya3VCCSr4wvksgV/HSfjS4jIunJ4PFdmzH
+PwPEJwpMKQACgw51rSr8Ylc83WhTwW8xaVk2OMGflEd/jVS4sFyn4Pf+CGDtsl0lXsFRGI6M3TFUtwwcbgrU2v6H/Ff8PFiSdNrW
+OtjmVHFa2r88RAv8sbdg/pMkEK+fOPUi+tzagKaKyXhX4W6G/A4rEyZ6G8WKPTV95CXzNs7GTUEVG4xCIa/eGupes9ZPK7wAcLkb
+CRW5VETAfxtFYP7ahQ1ynKfLJC3zxYjCSH09yu96u+8HFAJq2RApY/NfaYP2YbRS7O4/neNQlewNGZLEDw4Rz+Jtrmjz2ZUICOFX
+8wRLilmGRWHaIbMWMV0EztctT6PQVJk9oMJiM+IFCUP6R6sMyQyW6qH+M1Kd8n/tdEnUrk8inC4gPevB2aJy3RF+KKpcQJlsBXJ4
+326qfteXnwWWeZUGyiSQ+sct5/XfVpI0e8doYrvEd6vbVsW8Fkub/WYHxTwK/LhVflG2BEoxJ33NHSJpAbFXV0NU+NzwCbqXJapF
+uhl5DYDUhWvc6zlf9LadxZGgLCfXey7GNjJ206qJxEtYdIIrX6jIP4KvGFmrPmBpkRN7YF8xjp4lLBVOFFURh16Z+RJkVoyqyMVR
+utLEEwbx4bEmva3Y2L5/7rPRoyM2KyJkzP7Rwa6KsAdE7zHRzP8e7bLLjwnFTGcy85A9tsJ65s1GXFD0F0laSPE+NlIWgrqjTwZV
+P8fMBXKj/67m3+b1wYgn9kztyPDhdzj22JA7FZix9RaCwxy194m6yZhgpIgLhogMYebq8pBlLHT8FvuMqctpCdRS2VSoD9vE5nRq
+ndKeZTmFEIF4bklZVFFabDbcGDcvotJHa+ueVbseJkYRPPSojRKHaoMofpArsF3Vlyg9HrntAVtI7Kh8pEnpDMcYIivnHk0UU9t7
+uIOxaQhfbrVzFH0cUTn3hk3EG2bxng5sSwLSUQkt9uxPDehC2f2ad5P0CI2xzCb/EiG2G5KBnmHLGqGwAFH9/icwBLSk4FRm13h2
+jnb+hVZc0aMwrjoZRgsVdgvO6HGF4zegYIGLebDCB+rnHs3rSbupi2QpNm9Fgjfm8ueAKfZQx4WAsPTLsrNssE+r3HxjE5xoaNnz
+WLZBqAm+JswzK+gfX+H9wwxIENEpbbLL6t7B/8GSe5RZLv4lWVivIfwQlQ3vWLxIM788Jvi3eqtxRGV5083OwyZUZ2mxCbRrAZNb
+XUc7uEzcM499mcUQIGQ4buIkXMJrF4QMBhvD1EooQndhkJOfCPtSXMeDsix/xv506wRNXqpNRofb20ljnnMVGoyEqoYYIQhjXbLB
+JXaG0X7SUn0fITqbZ/nOs5tv+0CF4T8dUR3/D3JV9m03uefk87vY7G7zqETSSHk1swOXYYOh6IoeJzgvrr7tmlUFGa/IrsUUfGo5
+mTDmSPUijHJGaNrHcLZmZ+Mr7nuFNcB0QfXECK8Gic/3pkIis7Xbcw2VhL9TLnXDMLDOWRvN8wqruBRbxyRnhz9c4pL8pqEgJP+k
+Hz1U6Qcw8RNUcHWONTsVYU0XRCaNYjFS1OoN7Jn0MRc77BsBfzCoJuUL/6nbkljY7VcJPEhjkPTLo5WmvK6jCGGFqlAT6OGxEDIQ
+8LGblzfee08XA+gQezzD2bwcSjCBjgmXr7OCCEjXx+kKnZoKhn7OIrvNQUNh7TIsuCQ9xNBe5g1ftuyHTBV0/Ur2+MBOVJAT6e6X
+UyVc/s8E46iJh+P156SQlbXEK/wPQLFihvcqM+vOdcmOYJB6TDvpyeFbjssoCe+7pBwXTXkMk0ZPWeOP4Q6lX8CD54RWrj4MdXrv
+7QgPEPa10+GJyT9mPbQAKCu170rhjUTKs6KDHOk/7P8jshmZZ4Rae3OEU+huQYO5wgxEo2L1PDizKcMkSa19X+iJu1qDv6MWVnfZ
+z4PqaKXMuDplTPMFu6VWgdaJ2/Ocp7CGYidqpjNYXNjdOq/NIF/72OFnQNNcihQSdKyNQifW4D2WCb711nkEyRaX7KdSAxxlYm6o
+huoBcV3lmwtCkmHQgxswew1WYg1GTBTWiKjgeKF3gZCimc6WnoHGE0awos95eaW3rERpxOb+5AawpP93IY2RNVvuT5CfnK3eFV/+
+hHiDcM/HoFgRwiQcJCDCLJQ+eIAcLevOPntNj/Fn1NdLV1siofX1NkkMuYDHIEC308mHfiF2TDMBOOXAS4xBYv40pfDWRLBCwBfx
+FBgfNYD7gJxcVfkMry5faoHgcQYkt6VDekA8RKBe98HYJDHTYhiXcrY0xQ+1qmb3B8pm80xYrsgd22M5TgeqnVTvvjVg0VYqsuHa
+SGhIXjCvrmtLm65wHMB1CKD3iH9FoOCcUdYqaf0vmXjgtPgPyD8PFw4we8xWhC29/qhViERo1BZIeRjb3xqUYQKKAN9Edc1YfKzk
+CQebEqx+uSwSmw/wF5FZTa/4FR8xMQI9zMefTjwlGLRGzTpQna9+UhQPVmwNvgMgRaXpbs5w/XDZoUurhscYSbRle7/g+A2psVtd
+ghd149oHyitivHEsG1TA8hlfQTkXQEryM6Mei3ZfvdTomxTmuUeptYQOD4dWrpJ/1Eykcqbo87Kn0IqssvnPzV2sMaSwTNqI9SM8
+6Hl1DNdceiOvvDNg8VZWGYIxbP0gp5VwcfCUwknitHsvP5G0ZJkduU8Jhi20yWLbcKPGPJi4rgnSbhOd9pZv+ZpAmFCl7kOPPcpQ
+GNvQhDDIOa+CauHGgNLn5Qy2GfdjpXJ1Aayw3yhwCyile6Uf1V1doig6a4Z74WQdnlDc23r7tkizmKRBArnlpUoz2YFj7KYnO4NC
+zPfOYbySBKA+lYFxjQg8oFFMbNUbS6KTGrLTCemfFSX3VA8/NYYawR1yXIdwyMj1+7wF5yz7NMknOvjnnb1vBJwVOBr/dwL+liL6
+AhuSc1ZChhs7I81QBg6w3cllvUrG2utUAGdueADTCvn7uP1KKSfAC14ga3UM/lsZL343FYCv4sv3DTrPqZ/aWSWtECtayaFcx2Fz
+FtcV7RRpMNXG0t2HgMnWFPSM7oNVo9rZZCDmv5qaVvp2XcB1IE61/sHQzZP3MDnEaXCHshBQL5SK6HNyTn8rO3wYndSjXsWLEbAW
+wpSbgMOM161DzRaNm45YlGqNe1PzwFMlwO8oWBciyNMvweibkPdjLzy0o9xHFx2qlMdd+qYXjubmvlXtG4JUkCqO5BM0UgwMApiS
+/zp8OrvmY1o+impsIoR+fuEc1Kf7XCRXMwDI9JZ+MbfLhYn8JTbTRTc4ScsPRy3GsAcyLB9smh9aiPZfDdOKpdBTotbRJEHkoq1K
+SCOu5EBND2fB8HrF2Sh+Fz9gyzIhZR3q4tBeY2iHNWHxIDGLIiznWdNZjG5/e/+WgS0GvCHWO89SSgXIp1aQ3BbriGUqFFww2FY7
+rxlcdclYRe0WLwnZsE5RpfRA19NMjHGgL3rknTXH9dlv0TzwcjYN3p+CJMfLFbOV2j0qr1uwwww1mHcf+3Q3tvEBh9eNDD98u0hK
+alVGa+ZyEZh06VaeYztJhgccKQZoPbcdSF2r6qImSU6z/T6erVukUhIB+MgxYf7rMFTO/ed832SwQKBZSxc/7WtqVwMnETSsLrkL
+TIaIghXRyriPbL1Zz+1Z9kGtxd3mTH6+oNW7oqyG2MQsbKDe1Jiayu3E3+dKEbKf2u4l5hPfXZ8WNEBz/mwvmceXFzyhELXt93ML
+kq/DaI6WcJh2/lkIWX+ffQnWULooJzA8R2Bhug1VnxSgNtPmRytfhFwvar9u3ajS7kd9ejb6aeDTdxgTU9e3AkGetlQq4JB06bkT
+cBov7h5WSMRbe09Wyg0UKN2pssvH4kygW2tGVGFdf4WuCAmJmbAJWXP0eiqpuYG4Ve8nE1M4rwl9yQ3+ZZKjXkGe/M9S+mihtHsB
+UM15fx43n/RAJY9UYh01IujikJXjV4695qF2GSxqbMPuEPxtFAspCYzjbwxHS9JZ7amM8gyCqfb31n13cLHAjPlnRatY8t8oeyvg
+19SmrpBrQmZdnUP67G6h/+vRg25/65mPQMr46fMAh6IvKwqvQmJatl8Hw+IMXBj+JrB5B9YcpzFH4D8vyVieGOw/mCFksWNH9PwE
+Fl5giHl+Usqy5ZEYpRQHSTME6RJB42XTJEKvm9I7Cqs2q/xeyjeHcjHi+b9B5c/QgbrQl7u/v7/QMCtCCSCdcWZAfw8sQPeo2xS+
+d3KG+NuUyutYpPGIIJgFos5HCJVMV2XYLLBqG6FsUUqCk3OIDa+txgZRyAKcZcTYPkn6DJ5oxvt1xdTEqT4KjHT6JOaJpBEcyjQ2
+W/9u0kthYK31xIFqGoQL8BisUEGWIMqUx3j2nsP03Ol+Gg+BBOe6EdPH9/TI43n2S9VsL+/iGRc9Vf8kvFSvyOQErOF9VDyiBSD7
+SLLutdC5w58VrRqbc6C3Ef6czxjddFl6o9D6PMo8z2Y2nkQRaoPZ9Yf9FETfV2t8R7oHiK/gGjV7RxaIyCkxTe6vLNEs/pWY6SsY
+46cwRlaYGHYSh0ZS8F5kSUbLPpvylTazfNOuN1TLdrE1CayVWHWwg2Boa/U0Hw/2ACEvGbeOOqO/c9a5nMXB+QEd+LlLxiznURGV
+u2iEzRxZSRm72oiD4pNUDAweOpYk0zXz7G4ABpcnOJPMDgI6e8aVaeXd1WJqAewfjuRCQOT3QmEwzKcn6mbb/piggu4sQKHNASQq
+NUL/lpYtPqR57AKhwjROPM8fd7uWbT0UcXLDdTIoNk7SCr0mIs6R/zxhcjfaued9yekLfSi/VC0EgGS0+K6eYPIXsKJcjyUeNQh8
+370HA93tuzqHtzL/EZgkTHZDfyUET5Mnw5bJyMyjJQzN7fB98xXEastww7f+lKe3IhRj7QuYfJ/k0gsF/tQ/AsE7sgJhysEVNNyP
+n9waN2erbEtVa5+zXZAHYgiMJP6e9z0xSYzvK9kNN7QW1prOvd79A5bJrn7D4t9JRsAW4AIdmvSKJP0TdQgI/VFvJhDkNoy1vEaF
+XEAsbCOJAzbNL3HY+hWSFGKH6ZL9kn5Q8K2HhkwiAR7UPuGejKZ8HpRJiAEsZITnxP3/ukMdhZ0r3dZeLm8Gty/hr8/0mxOVE9J7
+aUG50JTuEADW6Rr1pKxLYyJv7/ge/shd8PRw59k3VpGiUZtsS1cIap6arLFvPshWAwkhXtakd5ORbqf/7snXtJmv6JCm5ejbswfW
+Nga38h6I7mPRRB3C3YdGh1dVkPWqTlSwFzBofvE+9fbJsTjiGwEbD72DdnsCVLALva2KwOQqzPgH3OCBJdqPgGkgb6ut8TvSp7Rr
+OGObbMq9/BOqlv+AisbttTmDSAIQlazi0gSwRhLidH3pp+JB/Mk0XL6SdLONaoYRoC7jq4YbC2Aweq/GEMrzB4Bjp9JzAl9PGP7z
+0fHLIEiBjAEw0JdeqGYZQpOegneMhc4eWGH30f1i2f+JGu+Re6U54aLl/Dtt/PdfOT6ospTL2Fh4m6335gB9fODD52CL0J+u8zvY
+W9qQA1P+TxlBlSzXtZnb3s0WQxmR1CHQyH7g1YqtI77smCEPWKHMKDwiu61XRHu8OD+1QW8KaaAycWWxcWjgoa38ELK+O5wbn7WO
+V9L5f7iWOGa/f7WSDVbKjvFgy7pux+pVZDTeJzUqUnSF41cqh7klgoHRwnJHebHadr1jXevTHYmIcFJWD3jwgFbdqyCdGHJ8J/DC
+0WBrRL9NswqLX86OgUUwTZafc8EM1IxZW7MGW/dDQZk/bUR/IVlckvf3NIyRcCQCmxfWd4ruGK2rxiXqSmeISBclAxXWHm3v+ATe
+JOefq95KQ3WRrZ/kskSYDt8EBYCMTYTWAkCn++Nn/0uLCbdehasCwYQleRSays+hp3vRRZ6ZBzLuWbJBDJ5SMsCBtgmbbbDFJ4SY
+RsnW71dKFlU0fU1I9+34ohofzRwP3xjLUHXF7cjEBx5lhjV/nPZi/Lm1o9n9Cw44gOaLyyAxxMcADInP+0BX5Z6GtupY/Li3ab7W
+MbhD/reOpwRHHz6sgiTXXAddcf85YfNo28LR2F2+ZUkHa1q4IPjrGFHk1TJeQLBIR+zz57nSk1oTVmxAn8Y7zHgPBCCgYGfH8C/q
+UvFAIavVkayxy5NK/AaE+T8c7vvBeug68U7SmjJLPxzPgjTtE4WDMBam7oSrcMF2vMugffOfUobf6G2cwcdTFelCSZkVm2Xop+5T
+ODHlew0dyEYPozGd4axJrsnQljmP1fWvz9o4TWjijW4UsYFCV2Uc+r0687B/0k5r1za05H2DEYsRwD947WCSOpEPn1wB1vbdvrh2
+qAOIyMqQPV0Kc/MSlPxcQFtLoRP3ZcJHXOTpp8ABu9WdtejIBJyM02O2RwvukFRFf2CSr2503G84Hln/IKuTKGAVdHCFkQj365vj
+LvBuhjUzf3RVedar0x+gmeSKsm5A8Qop8OlCEyDnOds9XTAgYmK5SQRIxxYKazztzPKHFQfNPH6vjgViaXvVFvLnwYpA/+qHAKG/
+v7yCtU6ptUa9SdBlemFIlIc4bav2XMGRr4G2fd0dYZxpO/l7MgsV/PS5BHq600SJmT9hptd+eiVwjrMqF1jXFW6TDJzBbQKYWoff
+hD/73j9L7uEYK7+aAkgov0OLXQu9E6kpRCHjnBv1BrzcGvOOT7mNYeCmGZgh/PbjwBSdGd1hXQ+Yz56S7NGNWJ10LlejCdX1cG/J
+u295Oplk6d5z7+6uzfCRU4DY6/9PiZ6KFRNzfQGOwbmSF7TBoaUSPJ35DmKfI+N6t0luLO2LW3Yc4KnOFfOqzX39iYhXorxYleuD
+hHBCSJxEE9RfsKMwRbG11MAGebi4jujhXHZuVr2WLVLme+b3ZaBeZH/iXPIjQbEX27BrI5vaMxNUKoVHnjQQhAwOuKy+Gy44tuW4
+DhOSn8+g9A5knai3G4rXBBHNrXTkz/Z3HQOvQP14n4qeFHO7qkKzBYY6fO56MupQc4zl/GN4zXdWdj0+UFw/TWZTbCchGAHX1cut
+bBCXsl9VwUTkJjUFNigCVKPMVuO5nxyvrvov+RP2myY2c7VHaP8oYFxIUNPY2UM6ODWd2nrjHARnd4a0Zs3bXWwv4oZ48fy3vqgD
+Zd/yewZ42DH+vaBdc8v05QrihdHghrCx60nuiC83X/cmFxJcEn6JIkHZC/ly8PGWceh51WgxdpcalWkkFTtJVn41F51YRcC0bZD9
+cVml7gi19xC3FY4wS+NSSDvTTEgWHL13H4/Qd81mbAsusR1+P+5WXDjyBei5X1D4orCt8k0iH8zbNdhMYtu0Nu+eLksm0D4Mas+O
+WpOv5rYMX03rlhIxtL9fBu2KZMYWlxV98Oxd6KjjOs8mJfjyPGBbjthac6n5Zt3AtwG3AnGtHiD3RFFmNVotXt8m6qud8MDlfcHS
+Op0oWK4TYPFcbF+iqCHB0hHRxxzUMI4oik2B9whYmAxdXzb7tqF1ecWtpDwpgafrfn114hM1/ZNqQgfOMNAQZvWN4+RPuQKu7VPo
+ldvbNbum+FxdKJT6mKX6sl3MojomHaiWqgUVrITRUZGEeWotzMqt2VOkYUaC41c9WS56OYgPNCJtAIIqtC+rGPZ1dHs1QsieU5Ix
+xpODqoUgXZxmOr7qGfT7acMBqdNc3Zw2zygv/Sx5T2KNNggxa7OaIs4z81i/p4C1Tcdd7x54K8QBBjv9mCKQMR4y34pc9c+hsjaV
+N7RjoAZ/ogWI1Ig8SAe46qFnHED4bMSOGN/8QMenzlUGV6O7GRBWEWkNncd7Zt0PYyWNCCcWuT7htN/gkegzL1gimVcwJtNA6A6v
+3Zt+Ga73IUIjyNHJlEKCDMR+QyI+iVrM4amT0u5COO1WVAq0MK/P1BDYImrhtd8wHYf1WtaTJPzVI4HkTufV3JDUJZCvnbzipQCM
+4JZrwXKjkuuMI9SrRIvkAA1PBh0PArBGSqVSKZMPAdLlx7VNCAR9+1rJ0XOkq8vAmKdbE1Oj/oFy4zGrficfT/U4ql+0y1ZKXCp+
+TohqUAjtyn09V0T4MSDQJ8o7mh16os43/5Mv/K/VVTY72zhYZoxYtziRzDg0/d3hOfh/D+nd0zYrW6ykaFTIzCsdmc9wgVx7Yn30
+ux3eXWk/UrfcVorSOviTA1Tm4VgiANwryQs1eeiqpItwDzZQZ7V9G1jPjjjsWj7lEmEoA7Ejezs+QtL+BhVhI+OFBcW8KCm2sMWc
+EefMvmFwgGQ+FGB2I6AylXq8W1ToYS4DM1QNAy27DZE5TNRviGadppCSFoQQtt1mANMPKskLjlUsrKgtoZgV7af62Jf/gYrBLPUP
+zBzGaasOhlgPQkFMe6Y1Sy7sz1ZeOCEJ2abC4M39ex4vYURtyK1lgoDdjNSve4IGXcOJxSPZdPcBW5xgZYuBgo3Da51g6i4d6MVA
+4ehtcygKs6ASFIt427TMAUG3829NuADFOmn3s8kC0G8Hq21hLWMnFYH4wX4qR4//fl7wfNxeKlVuw3he5nKb11B9LxQF6eNoOdb1
+fQxHnYxbZU/aeztRLcqK1Cksx6PUVVOuAPnxxoKfH5JWkOf8LeA6C7tfaoCHBsUoioWsH6YFmbo5hi3Pik2Sw9DUNeBJBoA+hN6e
+HLTHk9ipHcoYqtYXHdhZprFMwzcKiL1SDeYfX5Ntsb390eYKuniwTC5lMQGNKx3M70doCYV+YJL53z72ZANFCJozSL+bDwxRTSLW
+t1XwKgAP2m0apaBqjfm7twnSyDDx3pUssrptZf5KAAE3e07+BYlHBVF/oDmRNje2kJxhgBkH7n61KMnZvz+uo1SBniZgwLDg3cE9
+filtqFJGa2LiA7OoW/LVmcsef8CDka+sdS7OQwVLDnk20pOSzltMhI/GCWsbEumxFzcTNw9k2J0AgNPgxGasOjh12CALYR4Ktt3I
+bUO1FmpNLJ7VDCk9H2y4KvLS4EpcfujOcNB/8eALAgjHZPboqnRNMH9zgTkYmyzYgp69ZjI4XZiAiM8bLhGNjPEXCEFR8IxcFKDj
+XjRVYwaX+VKdQ3Y/n+dnXi+AGwOyLMu2EMmG7hSLxQYD6sWCJ1B5cEHRvxhs+i/WkAOEohGHL/FN5jmqOuW3Isoo+cPgPm1DDxb1
+PwQ4e0BnKPmDlXd20CUrJcfWM1LEEWRXOQoaKxDpFy0A/TQnb9vYDE9O5QQm3QX3jw8JDriZa1JIsA4vOMq+xU0HdevbIDj8ktEQ
+665WjZWY96YAeqM/YY8zQ5uTQAc5nCuXv3nmRzx3YwveBGHdMn1wZxzZU0RMAsR2YCGXrBEFWS6/PTpqCZ5Srf7Lx2lDCGRt3ZAH
+9UIUCnUEEa7FnqDDVY8zGiJw6j0zcSeupgma71QdosBfDL6xHKazBFfMw1LmM16IPAb8ldQqLS603v2XV5iCASQPPn9WRRHwR7np
+jdxOJTBY1zhbf3N7hXp9lFtAu0A3Vw/k9NirQAfNf5La3XiF94nYxGFmGelZULUy4CNlsjrlWTN9f4XSq6z1CvEeqSWQUPoYP9DY
+D4Zr+369KdfrTa8beFNWdG57EP7xNLumxkAH3kv5azg95m5hGJ6T7EQlgfY0vsBPKk2Ex4DyKTjxvNZmR+kpIE5/cSTyiO0jhDzr
+N263bAm8HlaNZprIC1vRN2TLmo9vt7TXwACGSOCwxbAxs1XJjQa1Ht7D3IOyLb3DGhL/G0ch6xRiuiLhQ+7OoP0l6kfFJNlXAxxS
+07QMGs0ZHSggRuCtP8frD7L1PUf/AKVsM2YJIlqPJG133+oXjJFqKCFvJ8PzAQugpemHr2870TYRq15vuSWm498j37Sp/cLA2ICS
+hKS7DgtymW/WeAdiNdOkaUopx8j25/um9/77CmVStrcXF8o9Zd1QR/M6VN9Sw4Rx4guKQ2MB37bSRNtoEBU6XxlsD7M+9/YpMDaZ
+2FaNzyWWqiNhra2nkvGctabnRiogVs2nK/Vpd49dNOai/YK7gOFpvp5YWD9O+Emjsy9/Zyrk+gBX/aGYJ3D88v2kRyIOydHJZ1Ak
+ifhcRmGlk4Zr/fkyKR9fCb8k5znB9GWoSRk7HKtYd139S6pyFQBRHcCmiXJ3aiQXIs2+3wuDHDIL0T0juNGyS4uhOyvD1btlax1P
+RNaUoeATs5leQre6JW6BObA5WgxRY1La7z9Iq5vCt/Ijep1BFVW5AbvFLGXJHjCi4OdUDyasZ9BmzT8QwVwNCWgkl+X9GI/fU6TG
+2JHmG2F9r+NTeGp6mKTRsq6lAZu/ZaqE+07hV3UEzPhgECKkke0ActkjftYcwf7I9p5baEw86Brsp1GJksCbLgcezBTh7POJ6ybh
+lEwqsdEAxXNZM2kNX12CjXZ5bmbTmzDRHtn9Xhr3LNxCZwW0CsMnEzpHkwWhlNwyaN0Zg6H4GpK6WEtOjDHQkhB4S1m3U4J0xFl1
+OmWKp7OJm+EM2lOqprKmh7jfzYc+QAfTXpPKvObxVBTu9tvBs3L8r91kQjL0EIPhWjl/Ks60PV69yzKuokC00frU30RBcgvXom/J
+txxgBL2znbqzaufMvoyhaso+WBy3eEO7XgWWQZkyH1fiegjJpziHbDw9iBVCfmhjWmRxeSjaYExUuyGuTHlXrVSyD+80p7kpjJ3W
+nzqFACBZJ5vPveIT7FFEGp6rp9hiVZc+IKPLDN1lvEjHDaXS/kZHTvgnOAfRyt6BXyqB3StCYelHis/sfG5gRxZ0SpiaW1x+MH+0
+zXUWM1lMg3F2yHDO+5zMJtsUayDR0EctvmhPxgJyD919lzA+z5FQnPFiE3vcSiWxRF+pDtNX1tTgGIqoADDei4WEZ05YzEmv5q5A
+sXQfNAqtLisehyrEkBmXtrfK98vWdvcKEtXu3wCGfV/qkbZE9DZJHEZL8M7r9ZOe0HW8qUUCskkm5HZV2qElFKR22vrFuFrWjxwb
+rJNxH3mIHrOPGz3q+Hzf2iEsaVc2dKYZO0JZVtbMEWYQA+RXnlNCQSGMUD6Vb8nwysKhyOFxgSgdbPy7qrwmYS9AnJfDxj8gtKIz
+NPb39iLY8rrCnOdZy4JyFOeWcvzwngjwCQoU7zRMd8PWw5APVc8/bgDwiDjgPtU7mgfTR98goPXLJOiJ510f6gwLKeJGXmrVMIJe
+gu9wVRAWk5z/Y4Fybg6iuGpcR18cw3SdAjEQDqQLCWbZxiW+IhnLnuO+WKApx40vknLM65fnemDP8jmoe+5830wOXa9dFYVwBY2D
+dTbAqqBr0AaWBDyW2aLiYTHkq6ukHabUCvPsHNCcqDAtpdgzTs7nCsnsqjnar0912FnDyw45bM3tNNdR8rIZa/nElyRQFs443eSA
+mDj2IUZe93mT9JcZXitmfWuaWeDpGnckJCyLBw5CL2yjB4H8FAvuFsYbRydmycCaFKLoiD3y7zwyeJ2/D/cjAORgvz7nzYJJDX3X
+CjRm9q9PCp8WfKUj2s5fgDubxQqINWHIDcfWgG0WTycnuuRKONVdPSK4VIhUWG4cf59KQ+awSo7fZt3Zc2Thyaw6GZ70+8zwvLiE
+UjdBWH6e8zlXk5JGrHPLkT7QfGLdCqt3GtkJyhszQCKdVG/I2J9mHvymhWLmbt9aSgF56tdmwYf3B8ImwHRNUnUuwAIk07HhwfZY
+IhZujhV3orV8lK53Y1z9tR6kUZg+Xll8ckMvDHKb8e1PxdGSSWOfDfXUyGA4BkURbxrgQncFem5WaEu0bRm0JOgQ6PndRsuiCfcJ
+jOkPGxyxWoMAxerTjpcw0jFyaVsTuC8FClbUa0U2TJ5Rhsri5FdLZwS0AdiRYHTqbo2W8qdmX+UY0Y3iqjBqTfWuPQ4IzZSiXeET
+/K7DJFdXt9tv1LcsNkPhMksbON5OokgzByE7DKCJs0UKq1MQXhT2zB6CfYvL/ZlT3ODaZiEv5NxC2T3HxthLFM80sY+4JIXFAm65
+L2qw06ypI5LtjNgdsPQNO54b0WaS1exuKTeVQffoAf4zp1KXUMFbmn+9TcAzDv/iITv3jgJT0QoJK6k4Lx2mM+FmRy7i6VsNgaW0
+aI5IXHLTU0hCby0TxWxEKiAJ0HMTodrthzVxsmuC8FkzVK+1QV08lRYruG3q1OxBIsRUjhTz9SNaPzKmVALU5oSc/5Pcz7/2Vs1P
+DtO+mo3kMunbR5+7bwQ+dW0Q+h08n8yAjpIetcMjv0TS6jsTpt351487NeieZktmcohqZbr4MWwv62qIcGuGFyGsCQUhYrrGGwDE
+ClqoV1O1IgWS2Zo63+/81G1a7vOYjtoVcLtUTi2bQCbOo2DfCSRXsWvWUQEnd2nVuZHmVTAdE5oZzeNkZTunZSN2IkrKvVC2nHJy
+4d8L7FCKIlU/dIqukVJPen9E/t73iPP9agR5dZrCbjQw/ImcoGmq5y/e2SkYp7nL8hYc68tA2TR9yRwTYvJn98khMSB9d9ySo1SG
+qlQMLF87zfxPT00ZuejZUl3mf2zPfH5mmk8IucjEZlm+Ssk/facVhizcbhy8xWH5uiQNTnEdAv+84q11xe82DlgrJLyo2H8OR7pk
+10GK3mRy4ARpy9ALFh7nvvXoUKpMtVZ9CkWeQqWudairq2YVd81AcPJY3RmFj3wQwYFn0e75XiV5hYBJrQD/XO6r/uERkltmi1On
+r0wZ6ehhtmdoJBOH44J0H5IAkvW83u38zZy5OX7rTZNqcTwbliaqL0EwZElG5MXuWOEpcZTltCYsKGwrF4HgMG/Es452NpFW9qw0
+yAGQyxibuJrUJQ9PCDp3D5szB8K4UbgAQahwrBe+Ue6wdk4NYpRri8IAS0BoC3XVyAKNi5GSGy5dOi9+Ajkrps4KIF91MYLDyEXd
+9jX0nN0h4Z+daPg1+C4PTmSUtc0bLkNkK4EgseM0fnuyKFeEDoZ5yEoqAJLMrHQA0dcMK+XeHNkbpxSQ7ty4kwgO/bEBLS3W+ImA
+L+9KuplBo9B2e0XW4YVEtTkbDBZS/byF6nqdW/7LNL7nX77OX1Acd+SGm+YosVE36p4gFeGOVPVpcaT4ifSbrpWiQZwRO3KoYdcS
+2AYV1rO7xo/49kkHy/AIXtmshgL2ce+g6Gs350dxqNnajE/gz8Blz914fnA5kugI9W3/pWGwPc9wVw9DKl27YcRb5PX+u7cQl/FT
+Pnre9EjP2VHvOZNNhsqRmLWSlhTO8PkCakJi60XvYvHoWNBv/B/egw/1y+wl6xfMuXjdY9AuZ3rgoSjOxhSt1UX8C3/ay3yqlCnG
+jCezDeoVt3H1xWVYc3sjORkTxY0gRPFOj4g2H9Si5WRvP4//rZRGiQkq/9BhGcpULF5QPJj+Yuu/eZtc7CFJnEtAHYh5b3CyxC6z
+k6h2zsj159f+0v612fZq5paHtjMao0rMd4FGSdmYZgwX65sFA0ALx7xDpKFZa73/oW5r9DBaXWAoPjXtY1D+sxBz5ymetgyWaiwJ
+JnVlUEKpbiiAmkIrShdbkLxGBDjnZ6Ixq/8GskVPriuV2x4tJ+tz7L/zkkM8VDCDOZBXF5nohVxSNpTHrkPXT+ttJNT2NbCS3Jcf
+5GQf265WLL/btKbMm9BwZ8LH2MtDAnvXuqzMXM35Sg7RSvHmBZqVvUQ2y+tkQmzo+e3nxH6fWUiLMQ5DlKWUkqxYXIw+UKXqtegA
+UvEgUUmnNREKOlzas8wQobXrVfYzIxQjFtpE9oE0c4El0lOzNpP2fIiD/UqBWxFnBrHg7iXpJl0htpV1Jo9edeyol8PixzTyzaZq
+7+JADfLNSwwFBaoiTK8BXWlfA+77akwMW9f1Z+qzq3KmaV4WrgxUrYTL/S9qJhDVvT5fUvdAc378ovySERPF3yDqAfPXuKeue6h5
+VMmsh4Aot/jBofGcu0/Xw6cO46U0c2bm18AZ3QXkiVpsU4Zvo7tjy7Yt6qt9ODw7HQl/iXHhw1Aby8n7f2dMeFDTUVAK+R12j+Kd
+rJuH6u0KnbyE9PHzMh58ZzzoEtK8EAOeXe9Z89L03tV5zMEpOkcwqa1i05LJERdPkaJoxytli7A/CuR+SDSklgOf9abzFO09uokT
+YUscnc2GWELnw3EZPw4rXJ6TfZ59r9HnrqKSWlHnVU9fHxliTsdx+6iojCLhNS0pt5LTvS+eFyLEJ6xhgTQo04Lp89zCCE5kgHCD
+dYsYeQ4UGPKJnf/Aar8X65DfzBklMjpOplUvlMGGMeJ/UHHrjo7yKnBxfXPJtjyg8BIhEQUXMz2cDoJb5IgOeR2hFHGea+USfALH
++6oHjji1llko6sQ0tq1ouCUOacQyIwvWEbWZtZ7PfJgmU2JzQ30BPE4XbVBg5IpddsxagtMVa3A2czna5I5tAXB8V6a8Wn1TSbWz
+euiaragYeVaQiwi7EaYzFuxq/8pGU8X52nAUXvwt9v9/yxYXQ3gT+DJMKeaNRKppUJpFWmLQKijvjTKDCgGvhlVd7Ec+H/f/pqkw
+keQ1p7maq1JwoHt/9Ph+Nx/HjVsIJwLiJwOa4WF1mFQCFP55WFt5hIa4XNGohecYh530VsbXTZ3cd38ViZJhfdXyXpbGe5esFEV5
+f4KXpVGNZN/AUbo18P+hrdgUYeMUBb3BqzCHsz9spuNmkMLq0mq7tP2ia7OFXKz0s+J0HXyGrCRv6N4e9I2YEtGvbE/TdVNuXoy2
+APqdKjR8KK43pnUVegX3eecUvqZyT/zkXGUAdQC1zerHdmpxDJ30kRbdcnhmyej+5TDG6VnB89ggvc5xRjCnT9qM2eZgVJ/0L7fu
+eQR6pAtxV/e4KABRIloh0a7cmKutc8ZOwoWVhxFWfyuRAozHJa/HMtEy+2RxaDweOvtbs69FpXnehBAiKzFq6XqHsuLpS6BIg6Bp
+kRxSPWFKMNjlOinoVU0mOlQlSm6Y6daXJRFVHj8v2PIJSxW5ED0nbBafDuDihWT/tGqX92pGYkqKrAUlBumXYekLTAfO3a76ZJqJ
+X75dEd72O/NFcCPCkEAwlha6Nxt64heUfp6gcGT9jn7QHIKiKijhNoGg82nEHrwNEh8U3Y4hkIbC77KnFL3f0wCVR84XCLO26sSk
+V7fBlp4eCYxB7HF1BB9/6d+7RxwYdGlOKs0w5D4jGpEy+rJRaHbesJIZdeCbguzNBy+a686C9rDZt9SCnZqCYBJdlAKELfLkQIZZ
+zeHvjlct8jVI91s6luJL4Pd2pbBfM+ep38u02GdEzV/hr7EF9xI8ezOtUpZJ4iP6Yr+flRSOwcvsITBFCBwIrccXw80tFWBu7x3g
+gUxsxMe49Nnezam3DCYZOB/xm4ml6M/H9eVqax/+qO7vra0gAPr3KBXafJH3aJJ3C5gWZNRbo8tDSkJbQD/YpQwh1/CugT0MTW02
+EuE9s6b2TXjpM26iQ/wcrMtv/vx5RLeak6fDFLyfG43hiSI+M/8pdFGeQ4e+LuZx5D+1w7ZvXF62YXdQEG46s/mwgQsF+1QcQUoH
+NXxepHjYAMKJETYSnGnXxu70NUQcZbeklz5jwbZi+32tE2VMVgAlfHn7ThdlItNj/7BoIoGq4/JAM3j/cWWH91KSKjCU/0K4v0Cu
+npxkzhWXgiSJzH1VWan90CgFTn0sl2MHTTmVQZ/+Kh1ylGIgNQzxBpQxjqtTLZVN+HBeT8rj1J3SbjnEmC771D4gzJLRsMBrB0le
+KyOQJ/pZOwU7k7ByYGZUx6H3oJRy8d1d78wUaZrJEh8SzB5hfABMXImrGnmEDYodj4v+I1X/mKDAEiajBhy3IGk7eh++Rj1bSOHu
+IRxOky85K5ZyKVo6TSYRjVpWqR1+ZvQdXjYb5kGqeE+IDN37maChET8jZfgFI3XKh9UoqAz/R2Fr/bYVMRyQ6mSr3RLIcggwmleW
+iWA0iopIqLuapr3YAP2DXUKF+9kxaKVquLbQjUfHkgNqa2EjyTbviSpAnakfYlnBpbMl0wGe2tCxh2+dPfReX1c/L/qL9CmC0b/T
+juVXz5bFnhFdYKOnDX9GNzienMcrzmzxVOmoS4ceKbssmNGClwOBRBnESs1ezdF/btvq6+Zo6GG7xVYpAtnfzOL5lviKjdvwGBtm
++PECxRrYn4MkufOjAO/Bo6XgMTODOhRbSYp4EpZ+ROXqix3AYppQuMGFHwai7j+jrI6pxzqNYVOGbgvyG0JzpEkAQVh+upzfZVdq
+Rqo+3rX9CzllIyfFreGBd5/JHVaAEG2NajJYHTBJE/nJ/YIbtm17R0qUCXSj4/ASYNQkDxhdx1+Yn/agV6Ko+ajxMTNZh2aYwVGR
+PSL92ceQdpv3s/zMGAFUUGj+sUL74FsQf9O2R6pDxUMZ00GgmXtORrXdt73ALlZPNFc/0yjSRGjj5ZvHJffU6oCp4hJWZydSWUzk
+kqhlfkzvRKGZuGE00zXP+eyGMojU2zRocFqxEwg04MWiIyUSNtM5LavIWR+NgWBe4SudHzslKNjsjlu/T4RMuovu0daTMS/uc9qq
+L0I18gUoULuq3cka1/BUFJCjzKbQkPAmeCeWjiht9owCowZYUg+AQeQEGEycJ3EpUPA2v+i6zZp+l4K301dhoGvFkeind2jFO+7r
+6yrmySQlBpnFuZ/Hdl+IgolWOzfx93W+/3MCTnirs60Eo3meddr0Ru1D9rsOrfMkpAG9Ac9s/1DcnDQd3AtBEZd5nWDQhYzCwPKG
+gkmV0NVdCHjwxtEhNCQadSfrjFMpUBwtgMXV0ieDtqknp0AZI20S8NNYMzoYx8hV+KM7oMwjlVzXrsjZ+hbrvXpADqizlYCJisfX
+ozDhUvNuBr0PWbqB3aoqjPcvNVUxQZ+IozjSVTtAVCtuXdGRCNpMi2ekXFcMFcd0FDOtCSwoVpzqeUvRI1mKDnfOLGXnjUn2RCWD
+7uLSPu/DoU86tajsGGa+vQnXQNdUHKZHabIPmX2saDwY2b1v+JhLsAhF5M8VXTmbhqBgcqdgGwzI2eQ0htxlm8e4sT8uY8dIRKrQ
+dy5zxbrg2lqajMrqs3ISVeSOWmIAWMXFt5JOIXdufNZVfrH4dlrxnKk9DxFh38QE7N0siQDrB9DaE87s1Neefj1onwtyqw+L+b/l
+302YzK1p7s4JGepXdNu4QH6GuzeHBSRdg5ldx6gKPNTlGchJeU9DQ/XqeRXGIDljxnpEao3i7fH0F/mmVt18wkGBReC2MzaRh5+/
++PhFiRkng+5A4I5SpoNWP8mZNFoAZXwvrlUYNMpUGSOYAMQNSd6akdVW+9uiI4BRY6aI7jeVd6BcDMEpeHvw7jIekBmQS7JB3Gxg
+tGi5sW85xoUdqRexrfGOP9tRk6Pdrwf7ab6QEpRPaPm0YfrpneOw51ZkUTv98XX5GILMZ1bfRFfhgsMMi9AQS5C4GfDsG70p7pIL
+gx7Z/7HUVI4U90vvOd4f5vPvsrwwrqK38nlrQieLHSBI2SUnKK1Lh3R3w6aOpG79dADgh8M9Gkasxd5LBZl3tcY/Hl2ORAuETrKF
+Jbypi/2k4Ss394x1f6qNo9Wp7FMKBhKRDpaWblGuMJCMewV8BTKhj9MHAgfXK/0QsRbS0vWuBA6AY64gjM9ujjHQInkRuYMFaihL
+zsT79aw/mqxfHluccvVUQWzBH0yOfSO3WtXu0r6VEqhSk54NOUbL7IlxWnDmHqnsUqjJRT/kWoe24uaIFVGd6oQ5D9QUsIeAOCiz
+uBabBybq/hiYIIcGJtNKrBgPAmqai7yINrim3e9kgX2pkG6+L6U74rrBhntTAhA3kRE3KAE8BAI9MA/ZZ4mTGLyxRh3BGCOA6eEg
+xsyIql9y1H2s+JAzZyPyqyVw92EEbH3Jod1GRrwUq2gvx0ZJxd+fYIYa7LUq6UcwbNdV5rnJCenW5aUWmouSxbkLtzIoavPGIij8
+DAoIBSpumt1xjjoNG7NOR855uelvOYhh52IXEbG7zaypEjvRyPQFd4SYeveYbCiFhlkZvA7TfTMyjumxe6M8EWAzRSeCl+K1JBUe
+DjW6/vwlqmWbdfP0ZkgsisAq3YyFaAIx82fUstNnJWvXsR47hVyFjimetj7oxZG9JsaTkXdLNQv7o8DijpI7NQBfJqnt+u8h6cgo
+UJFJ+iYGAHwMddo+lPRm50mobwvLEMeevabtl+jJgaOIWE2o9TqoWfTe1AoAQpXHkfEIPjWFBDzA8eOtAdUi9N5hqx+MYcpqXg6q
+WAb0lKdjcNyqEmJdLZhMUvNVPDGIEArAswZOBApL+dAZxo3qpPv7Z4W5QF51pS8GSgVsjF55D2wh3M01GOvuigrmhmSfiVhhqeHq
+p3g6lZgy98SxE/Xf+wy66yHGITB2ZncjzienJRWfI8DxwkchJnivgCwlcDgdsIhNx7GKTY8kKUOGRDtBcgZ+lEcAHd6+eJ+D3lOk
+qV85+yH/Ef6DfpSsPQMmA/recFRI7MLSY2RUtD/B2ErY9ly7Q+gwx0wZDXKXSMohDyyKBDrwueX7BPAtpE7kXwvrTH5nLrttS+qH
+nI0bv38it1roQuIWnHZJoV/36/fCiru9m+Pi94hrI6T1DbxwrNG9c3pl8C/H++qTTRPVJVzU0uAxvPR/bCinGN89VjEr210vmqbp
+UwTWEEyH/oK6fyuOIp7908ku3sUEgXGOr7grbSTRuG14F6AYxUzUkGgRzI0E0FfgS9NLeP14i+ia3MQS9c81Ttcm3T7WdlI6cI9S
+GvD/JezXl8+BrUMeoP5J19CSFAEDt4Rzg+rlk8YHclL1U5fh/gCvGVNJBNkGAi/AxThzXSw6Z0fTCSYQrz7PaTrI6hOM9DKjVTql
+MHRjBE/2i8V0dSRoAK8zA05zQrrN5POXdV0wQ4Tr1yY1kw63UOEjgxWxgY3YvGg/qao1A0HcIg+c8ZtpXHiVR2TSLi24t3ce3Q45
+97oC2lVl+B9P/UMRelkj3o9Hh08YajeF1tt0Bn+OyOlkXymuortLDjTvUpfwINs7iJFJwz/EA7kMBWWC/Lu2gJDDRL6bc53oq0L5
+0VNQK8D/f3qeOPM5p2+yfPfSmtWDj7dP8rxpOE8gtSewe+CP3HslEy8F6AVje45mA2E1P9rB4YjMj6kWVxm+y3C3fRM5b5oFhfhN
+LRQl+R8iwL6vu/cw6PmlyEsx3yoqgGa1A+h4iN+shgUKiME4bg3K65/ouPCuHeynKb2FlvRKxDUT0LcjJylDw1uJ+ualvuxHyuL8
+xp+FKjbxNQoRgXOWLzDBifw4yKFfAAVvJ8KN4guKr/n3MfEp7N6HMMLs5HhsN8zf9i5lIpFRURWl7/XmxPW3TzWQrO7wyk/xa4AZ
+03NKJgaO/85UJkBdUinMOVZfHmMfju9mAaJkZOVf+lZYeGS1hWDzb/RXhwfo0QAI+ut/s9Jwrlsl5xFebE96mzQiLIDY30pZ2f6S
+W+WXvK8n9+rqm9+F/4nz9cwbOgWNnN03+SQ0ArNIAolWqAb3wQDp5Nk4Zb7JbZC1YM8sVEv/DBDNEEELuzxYl0xqQgrq26ghBqwg
+hpb+ML4322031jrycgaaag3EsYs6eZxg2TIlHWDtesQBN5oBExLLKr7EaxJm648wXyzg0XtzHMjPb5ZCEoJ3boscQ6CAQr/Q5aVK
+aoLO1RUGliXSDEKAnyfCCJagOR6kgVGTSS3JZqdsu0LA/2C+Fgf/SDK6eO2yuVOeHNgCE3KyrQJV+BVES3l860CbRFAyWI54iFl5
+xgIy4R3IUZsYhtHVpTNX/kcGXjaZrhYp7vPb8GxOsM+sPugLZ1v4fg0JfEBHFAhghKbXhUR/p8dJoegz4/5prC7V6g81vVl1pHH/
+8noIB+b3Fwws4NQAfoZrunOpKbEhYlMBYv0RWnqRRkpz3J9fPyFnx5FOu04mMH0XsGHkkSVBwTg65BH1aDj51vFYbH/SBRuqp+IZ
+Bz+vgmjfEG2xBVUGf9wD4NbIWJnKMQkJlJnqA44HPtHpG7KGo48eHRhFRooSDx1bzMFjj5iKguUdokfZ4kYqMIXIUOzr5Y5AcmcA
+lyCe15XtjMwIuqJdtdhqVOJXS5kopQgEpKgJkDcAHapBMo/9saq8q8kyXSmQ9U54u1dN2ATnvgVrcmcqehlN3HB/rRicvIRdnnX4
+uOIR+9ZSx6mn4wI6LJY4G34WZfjdU42KviPYENTXEvK2JHqDxulfg3tIj12H3wtmCAbRmmACiUleZmOKUvlmsDn6NNiQufR6CqKV
+O9uqB3XFkK+QNP/wJwrPwQ/95wpZX0CvpplIooOPfbKzKnSb5QX6eKwFij0tk6TFj174LOaNdwh57OjqlvtsW0G2jguHEVW/Xkcq
+HwE/YVS6GJPvg27W8R1IAErEE3YeK0PAGr7sGQsmzJFJ3Xw0En7hoC10x4kql5iS9HWrmDy0RNYfv0CIKdaymdklqnliEIRqD5R0
+hGjPe9ogDizzMC18pCkR8pckCVoWOZn7cWLCH5Y8EwUocPzTQ7UY74yKVe7mAPzn094sl3SkL86HhX3G9s7dL8oamajStQAwT0Qx
+kvW9oJdI5V7/InxkLJZkrkO5qTx3JUQjMuotwoGlKDyfnGc9d4au3B09pFt2cfEqgVjeLEy+FO6t5txjKbP9Fxa2nOkDd3uiT78Z
+Q584i8taK3zCxsejU0RQbYpQ9wHy4nM5nLEkPOX9k3n/esqlTGSp142RmvvYTYu52KQjBENkwmoYcgEhmJUMQg2+yWMI8l+OMAb7
+eYy3hEZEZSmJfMs4y7BZhgIbvmg6q3OIfZySeUZClnXCDC+Z/jhenJW49NyULfsEI18mqizNqwB3gEhyYy3PdTGY5lHqPX1MPz9/
+3yXgo40sEE9l2dZfXIR4SSJjo8O0bYLsj/KfwDEpFMEi/t4KwrpzgrNwB4m25Xal7HEUDnLmJ5en4pZbawVLZvrLKsy4tqJuqljj
+szU2SAYGX/fLZvJWsDyQR/Gz7NLAQYmUqFsSyI3Oe4KymmmN7T2zL/o6532ZA9TzLEeqF1q95AjSqYWc/J+Xntfl06PRaqihWaGh
+eeRWs/04JRy+lxHBOYkruGds3btT4+WCY8q2k2AdLJayU2fTR/9VHSECamuumy9YVCXDkITOYNNZsyfUivKj+TKpPtLEE4nMqZdz
+iQWn0MBlc4/RAlzFQRe70To+Wqu3T3T1g5PVybhqtGvjjjH6g8LvUK3deZXjhLTeJ7dhZcZnHz/D8p++hVjQvjj27iqtJXZtK6Aq
++vTX4ebI/yro2En7O55mrquTcnDv4/kDD7KwvQJ9/2uvPbpvYqPkv99goEnvEW4vENqxiTv+40doSkbWpt9SyxQpEL3geYI0Or1X
+ozUS9KnkpDzzWcFV65OqARXyFKpB4XgAWFkSk1blFLcWLNrrJMvqkaA/O5ks+97KQTrvR737QFq2PaNwBmKzrIy2tE6WjuJkplBo
+Nl54HDp83nEFRksqWB6RW8t0eismg/uyCnQeeqtATAw9I/a4YgXf6WeF8qvw7L/Jokxxd+HGZEfrQReEiB46HSgnkm0L3h8bg1SP
+a67oDFLKfKiTfRCwJ4gFTe7hQzZAwYYFjueAXfJ+POA+6gmOp+MST4ePD4CW3f2OqhXWu/qpG5VOGaRzvZevup035YsmE4kSZjaC
+Qlq9ohr6ufcQwOhNgKeLDORwxDMYgG4dlcWJSupp07cshV6OHDKZCYdPHQojojbmydLxIwC/W+P1t6jsJVIDoDRA143hrGIRPODq
+XUmm27pGDDGx0m3P8tWKaSipHt0NXRQYqFuryiZALMkmUXy7V9kXU10spWB2TAhiPlJOplQ9EusNnuKuCFQwMCKMOOL0q5f9UhXw
+WPMumg6NeHmkEIoXH/KkUi7V03x2ubf6S0zOWga/QgGrhGWO0K0FA0bEu3StaKS2LIC4Q9iq9bJvxzi9R7YRZdQtXUam4HQ00jWB
+QQyg6k2LUT/kh5LmcHSl53DiCyG6Z/IX6xIobGtjex3IzonQeEaxgkUvFB2WBfMSl34IFXAkHBl2I5zzVVP8A2B/n+FiDXxDii7j
+jUG8oCVf28Q410qHDAnxzYNE9ZNbChWTBDQYNRewfQ4OtoCxKMJ50SdZI+hyc5jMoMN3uJQF5mXwAC6hvRO8wtN/bI2TWYjLRvyy
+xCNuNExECfq6VUyHSqLl8aHcI1Ww40P143NPcEehOoJH51Sey5CNdeeIRUUpoxh4jtonhYDp2ufGyZv0RszPmfzgmGtGXu8tKp8u
+U71wm3cP8lHDLzgccxO/dpgK4fNdYqzoVnf/DyG+OOMm9xmdLaB6+byAaPR0Liq9odjiyRwu8CZV32e4vhFYSPCuOH7uZU1erwhl
+IWzQFtJbEEThhoIqNJrbAlgCTX7Zb7F67164XgH76h1ZFxlggbQQOd7PK4Qws5XyJ4fkftYEZQuCr2SNAPqHP0k4iUm+6LZJqCCE
+KxAujLqQu2Yg4wZflfD3XxhWvJ1l9Wngpwt9mFAvw6ikzJ0PHdeZI+zlF+DakBUJzku1z1C8RtBI+VfBgsy3IKfihlR3ZHiDkeM+
+FSf/HaLwZHgVEcoUo3NykxfQe8RJtHwiqJQLrLXUOI/2to3L5V5xj4rcdJe6OD80vYXIxLxkpvIuiE6ysKwE7kOErXZtPNFetF1i
+RZwLftx8ZHQEe/dCzDlhkH8JKCrBoltb3SSX52cygcE1xNbpcM13X1cemIirpRUp5fcgAdZJ794x1B7YZqa0La5asPBslNGzJ3bG
+j0ZrQYZh/uSQ/O8LsT0NWyg+unpDSQx9XrnK9790tTTzB/u3mBxFWXDsw8hE7e/cC5HE8mXaekvsWAMPX+hnzfMcoMl1pNAS4mXB
+0PWYvc48t4Us0OVA/x30LiOfgmqVzvAxgcLywiVK+PXSrcsczYSm6WgOCvlMyvg1iMo0GjmDvHchtEsbxQYfAG7d+LjjF5l5Ox/H
+HS6rEwBnEALwg99RST82ZPB2VlIQ6UvHsJLQjahajqVeKSB6GjHZf6ehuNdk+WM/uxmfYoP7XwG3/aW6flp2b1JUGopZcD22Q9Nf
+6a134Q1UJdj0eYDqFAI0nysf+7048JFaxWHJRlsLI/2YzRfo77mGebdcM46YkqqFWMBEtICscK0viPfGzc4nLzGRTQ/KRgUoMP8V
++apahtFOnEfLPb2YIXhUiiaf5zT8vWAoE94rYKexMnbi564TsfLU6Sl7ji5VHXy7M6pnCKBd12VUeO96gvDKqhuHAA4z4WCF0iB1
+qJ5qLyQ9wsRXI3bDjNcU/S9pH+GI0k/xVlJwqXbuvpKdLjhnM8o2MXT1Xmq2hM4dBSfGvq9owqPfEOvMayMy1hYsnIfHKlbbfMDW
+iwEw5ESCbJtvE5arNickNqtWMjxxExZKXrvhEbLj0mGm70WfdyWTeO8se0Eu6JuhoH8CFJSDjoU9MgJoeelAOYaqjHf1R0QyfyQl
+6gl/UUucJY3R75P1mFKudDY5KYO6py6Jnudm/M092LcYyg5cf9MRIzC8QP3/GvtXe0cgZbff+OBKpXFu+ffwDMgHdPNbOHhpxzvy
+sdE2AzhOcLuusYTGN5Yn1DGvQRBE64uGQDUdSSwRtnN+b7nLvVQ2JkPlU9Mc6A9RhsOLSBsnh64h1EsEa44ob1VFk7TmLhEKPiO3
+V6agjNosAPU4DNyu8LjVFefpp6g/qDYj6zRvHWAKmg8sXdDtgzVdfckXDrnuXMLyR0kjW1R5I1CrswjCnTwOjp17ruK3ZJawQlOJ
+VnGwqBFpO7FtnvvobKSKD6wt6RMkDmwUXEOHyOcDezQ+OwsKuMz50t4MKUKl/2K4Qtm+kl7jFUxhLMbkMNk1AFD3JPQOYKb2Dt0Z
+0cJQmOhcpoyQyb/tgCIKx1t330CK9VVFbAv7VzGdfZvT5KKgs+Oc8LGkHUPu5OkE+7CYJL29cuPQryqm8xr2kJb5yECV6y7mtTQW
+FBPMJn9WZemWzuYp4Y8t0Y7zrq49WcuPQF4gcBDyjyZp6YiAkqNKxmn62OswspHPXcCdLkfCDVXKDQH1o+kFfXweFF/Kv++LkoKe
+cT7cKZXbIgOjTmy+XU6f4pqrJiocyC/q1fR4USrQAhvh9x+QfhtEDyfyQiymizm41bjwp7swzIesrX8+qtnGPvHY5N4qhUGok+He
+7ePEWQgln3clYcYyJFbjN1fEOLEvV+CtLgSWINaZ25r/fYuVZTBrtu5Tr+AKMU0yFE8b80TEUfc0bICbHth8QDWVp48VyUCl4sP7
+Oel18APbsirP5DCGzpG7Vtm4GffBwsurBlUN6Ia8swmAVR6d6eZp0UYSNJIiwMMfhqgoeGqggItsHKsIAS7ce0kra3xU7TX/MTOA
+dNQKOXEhZEYH8y0pKYCnNowR58yKQqM07B2/YzxHqPQ4+hOjhQvJx4PQIUNG0COF4rGt2WVGBwW1DzSQ87Jt4GzwJ14Z28qZs3bv
+zdt8/YDenlj96GcOmLdYjTuoovKImh+SWQFdq4FRMQQIhmeBRnbZ0ivqI21sbPUyLswcKlIhmK73faEeIUXDpIvDhpXX50QH1axa
+LLTAJhilIFmb5UDN64/H7OfSZs3L3spBIzPUgwSk0qStQGbqGj18PAcYUO92GInBOd27LVg01jktys9ksqYHn0yNoDnir/VbqKMw
+L5LNoy6oF0dG7YvaGMYJm4bxOT82adoCS49WC84V2MyGVavLfy2N+ZMShu+UhSAPyi+w6k2EOUZuIgcglQROoBwGwMHqvKaLS5nO
+Ihgq4cmvGrZ+Zn50v8nZ1X+Pshz0nm7HUB2faIDLPTRJWoNJyQ3XJ4xcsthvpWtSboR3H1LsrK4qqWu+3egK7LzCgEZr55pgJ5mR
+A+LTkN7xyXLAmz4XguNKpPH7eAvVOndrnYR2C1V6dvSyOVHM8hMTs7Sp6YpBDwhSg03iKfjUGtte0NRPxjW6tBPQvfmDM72Frm1e
+5mFodnVl3d+EfZzA+K7wYU4rCxx0WWeN674GOyAzkS5TTssiCJA2+Rc/EicfFDJBs0PcbM+TXAyqarBHN5BcW+BA7Bn9Nt/1AuWO
+PKWCFBWE73c81B+vZs5kCzc7TecKIJiUc7qbGdzP+kb744sqldCEITdVbYUj+HAQ7J8lz08OMW5qGIJBcR9CCWeiHmgRLesDtQ8J
+hYFhC51OXmYbi5+6B61J9lRHm7Fw+0o+JYHYiZdoxBpRgh30w7vResi3tUsvWoD3sHEOGeQoBpkiNTYl9CnbcNj/0Bi5BhKnpTr9
+v6JEVZGhm4upqVuN08MWT4X+JXx5CxPk4P6zTTXnBUS+07EvwvN42QQb5DnkMyIXQj8TR8oR2GxJBhqkfoTyFn8LOdkEpalrfqvt
+rtE/SJbmH1s5vLalW/Rnp1i2M3QGwtwnVr322AGOmQTPFpSbbEKsj99IThaf5JNM752j4Sl+5GTrW3sJzPpGn33S8T2iKapEW6nm
+M/xvo0EYp22WjcFaLB+QNflWY8CNoTm80MjeFXBTkm17kGKtJAXEGQuU5eeHt+Qj+kxY5QM2fz6aRjlzO2YK1AVFXuaZEWL6cWU7
+ZHqYL1jB48kvgy7Hy10LY8c4KP+mBoUZArzvcBmP4nTqsfoJ71LiZHPx8yQ4s3YhkJWirT0yiW6V+3lSYksEQygKDsp94FHS0eDd
+pPItyzQlwypzRM7j4FSmmcCVbOMALjJg0zzZwyH8ShwloZslbAbMzL6NdgTWKIjyUB9CE1N/EsXhmFxktc1PLHAPTtzGXTU/DmHe
+EaaDaOR2KhsBZ7gyr9oczOkdBH84VJEJ6ukiVJUrQpGZIMzA624gNrT72nAHzxRvQLLrAdzZcDHsMBLcN6c4tei+9iNg5PksgX8f
+IYtrnHqUheMfUo6hFhG+R3Lnp21te5JBabcyMITiqvII/szsxf865cr5kYHYcbF/vaqwzQ7NNBKQuJTIe+WkGCib8uxurRnfQ5zu
+loRJs+6w2ry2b59Zf1JN/twS/NKTpSAoCWKBcTFVRI1RK1gH0Z/jqcUt12KqnalB6LEoMUu4ImM9NJz2hOq0yQZMdnEaqjTMlJn5
+Jl+6Mb06zPyE1s5Mm6leW+Q/if7PyPPdnNjCBPh2v9yJgBQzIWpdJsN1N/gnKPs5+6mMoOnTjOJglldZlGUWFvcJyzUg6baFs90W
+GCZgaWdk1FUmogePV4w2DNbGCYGTMTd7HDgqZu8XXPRvKI6WHmIARgFm0qfkOCg3b0cqjoRN6etqCBbe8psz0eR8CJWWJ9hRvngj
+CV41Mx5qlHTw27oE6CnDRvDPqfZIE6sJrXeaCtHerJfTWW0JxrHcjAOlORCxdKem/EQqKSpoGu8PCuGeigD8jTg5g5Gwt1xby32N
+o0nZPT189jf+2la6bBdj2vPcWVtnYt8sBMmlu/JELBv0Oz0zFyAvbxAXvLtmU3XLUEGW8w36KHbf4/AxwJjUAKR4tHWZSzyiyPt+
+bGZ9aF0fGPiPH9DzP/x5mrfFFvKBInVkERaW5jOCzXr5u05xbOjZ/Yl5o539hreOJnqRi51FRExv0Rkl9FXcpJ9kdYe8GV9WCh1m
+oTjiMv9I5ZDcek6/ADPav13vLLgQR0455PaIi2IxxzlQciLUjNfzDDXhaB2EqL/3UL9vU6oNNJSVTQ/s0a/JuJOD9x33tymbygo/
+Js8BGVcp/EK5spbKEQ1jlbyv8ZmuMxg4ZB8DfpKKVNj+qzSlJFRXYdS2CmizEQmcYSszGpCl4b3u4b+86FVRQwjFZavaR1GFt1PW
+rl0IqjwBQ/aXM1bskWbhM8Bca7xYwoSvPLi6AhGzo7/Fge0TPyK3KkkSdn5u0knTkkS4vc/MvAAtAi1h4S2W08Pmb9oh33KdtKG0
+3+oYVoZyWvkb5VVhfRHUjp4tBZUoy9NcptG7J0JVbf6yKxEeDE0ZEXsFPs+Iuj3Kt6CcXOYeCRPR7MmnDXDGfOGqi/g1Am3jKZCM
+h/4MlVtVgWcNLp2CE89+SQ3FErtNzsKXSeJhqEJ4K0eKh1AFYp8FuTjRIMObrusbKZbYtKbg6q7JUqgVoRcuQcZy5KggypGn8qin
+r55TDcpS/Wm3rGZljKUAo6LdOfpssOaXpYGgwPY65uwa2xUTDK/tpSNfxzzexNcib+9PVMjBI6ItjwPTWzUbnstbTSvlO8DtDJiY
+OtaW2jRwIKRPFA/lLtZOaJQzGj87X8hTEyEOzVK/bPrcmAA5MaEFkuckKptKkIy2Hjefca8TxdQHrwtCQeH288BRsCLngh4Mx0JS
+XqYfo3221pbwRDeooZSx4vBR1OVIRlaR6L/iJGw0ecWGL35b8Ze8KM0BJt9nGstAtrEeyw9S5yVC4WCxxu21Jlmj0VjM7oK9orYu
+ZdbSZpEWkXtHH/JLPl8OviWBfyrSay3E2S91EfGjmuMGF39hfz39xOSnu/9BI6GcjxaVwd+xhqEpBzACjHOs8LuV4lscGczoY0Bb
+GMo+38dSCbSJOsC7tsJJU2saDYm6orxR8uEgntNGnCns9/QlqB8l87YPeRUZRESOYk3KxKdWEyMIyMjRzKxcDj6Lz1Lsoiogr0hK
+EvqwEs6wyhooZaJoMnBf/puCpOQFXiepWMhCDfD/jZlMJKnOp+ie6DK2p9ReQ4OlljLBeH9zMah4sK57shhMQDlqJn//nR1K9cVQ
+D3oRldnXZl7lr7piPcKklC05qleYQAQjlEHxEHbtoY8ADKlWjCITsAMR2oOxGKXpdT2eovl696fWyGQv7NSZCVIn22QuVSvr7vD5
+bcw5a9bOC7JGT24b2FRlzlqVGHNW98pwx9KBg43sUdP2vQlvvZLu8FwnNYNuRp8f7frlat0zNaw0EXa390ruyRLMHUac8Mb+TJJ/
+pu7kLCcLUmqAagJYJ+EhcejBJR9AsD1gTFtSP9CaEtoFM12MeEscdbhtdF3xmbRn86fjQN7wQZxMFW62gGT6Lq+wcrJdOi69eAiS
+2PKCtJCDfEUHxW0bJx91qHfG+eL2NYtZPzlDW/BO/IWd0PWIuyLGLpgielU8G0ympb67xUY/T5UT1i92EsbkeEQQRL3nz8Vi+nDA
+cXoVwYIBLN+BWxkwqUbqd+2mBNmQaYC8nz9S8crzyutQHrDRd1rQXYLp3zB4vWay6yzZvaIy2bBZyUwtR5DT5x7y4AjTVwpnInqi
+RgswXPbpd5B6Mz36Dxz3FMjGEmkP1lkwAtutO7NUzQbiwtHTGYN0OKCJGPFx7dcNBb87rUvWU1RqbV1qkJyOCDhSST9dGjsoZpfP
+a2nlyv0XMoaVUitnUbe4dCmMyFeQrBAjbQPti8EYNNv7kkPvD2wTu7O89/W0tyILOoiIpxzB9NzS0SNzNqw9Te49mvwj6LPORr4e
++HpZ1ch7fa5s+egD85CJPvq8p2r/8MTrKpgQ0X74wO66aprxchyQ9bOJ6TlyZkSnrSjksP4pChebwkopvImBlujqUYlSSUNU/5bs
+Hfpu54G5ayQivUsbwH9Bm8xmddy/GzIJhQ497nKmzybQi3oQcV3nYzcoRkHohbcOaqUC6j3bz25hEi0Xp65HKO3vSMGiI7gnaXwi
+JMXjpIo1tWzdFmroz9O3H7pbuwTzf2E92+UOI4XpstbSiGCitX9Y2WceGmZplhAHj1/3mc/3jJCaPB0aWosa/wFzIMkHQoW9ibD3
+SlaHI8ojBqYKedWCDdgQP9S5nKtT9JNUQpmrtsUc99GDyyyIPdqFc+E4KgWyWUdvODtJxfpStQrVJhydj8GbYE4s21tDuiEPjWy3
+JdKoNTm8XIVYhyvwbdrCpMH2kSphH2nRH4zhN+EyOOkPoVMK7yPdTaekbrxqWfiAcx47fVeNMIZolWrbLFOe9IFmBEUswCOv54lk
+aOk6B03jZCqC+byETKQxpbN66Dm/cLxWzrELsaxXclhQMwnjYLUi+7ZN5aza0m6+t6BU+Qadn8k4QY1xlypWdXzbGmjh1zAa7p40
+hHZICaoRgWNT7ynw/OQqcmeZxPVEzvcntWVV4hU5U4AFu6jXJJgknD83f+D+fTW7KnUPB5N2Ifu1gA7w1G9wnzNbXB9wrjzXGrRD
+aULKYAQmT4/GzEIBf4mVbhIT6j9BuEYot6rn/xt9Myg1YDoDWSVzunci2TjDxwdn/LIKYzo8LYGdnGIovMvGDV46jiVaiwgP3vKM
+R0i8XCEEqGxm9B8ABVMkjN29x7UI9s+ufVBRjGy+9UMI3/S4eqFaW7DSbXzbHKr4lE06TVC439va8lHaYyUXe4ZWjK1zw4s2bQ/u
+xsJCaHfPuNFWr2ZCmWGjwDZoNasNxw9wm6zAmwJUB2TkzeX9+IkHKHNhewR/KeC08IvRPJZ3oEw+Z7+RB4stjj+HWkzJeDELEcLw
+CgQ8jXBJuB/aMofc952F+MydPCDXvf6+j3bWgctD8uI966rtv4vaCM2EWgJNZ1hVOWdlq39b8OdG+s9aSS5BayBIYH4+5o5wDNaI
+u4pe0sRDzJ0ETjN01zBgJlGXlvBx4nucPdC1wBFz+JkrkI0rWpnfMjhhnzt4FMZybOXTIQ31vjG3pXhCYM60uc4vQMg6i0Vk6OMe
+zeGUiyzLk7KNC/h2BV4PfUkVoqeZ5al1sltsbJ53BF7l0O9z5aShngBkJAS+Q/8KXBI01jzMeFd40aRcjeubbvZ8CO/ZDCwwDfTV
+s/1JuBLXIh1o0P1jE/jukLJ3PWjlAG8/sHPFZ7AU3O1h269Cjv7W500A8+xVBXRW0sXMM6xzWtqrAujkGIMYL4SaPmY27oAKC9Fx
+SHIKf7jjk9uGY1BqhoRkOYlIoSxxhAhRncBvty/b0BvpD+lrbtgWHFMn2LLMas7qemCQPlbJPF42Jaw6yRiXUAxZx8w7qipj4t+f
+dCDxI2ZPVTBkr9HlKipFyRDcxdNQm+wnSbhs7deZ8yaQyELcYpbMYCHJ/mKQYVJS+inwbd7eFY+Hm66mB5iMy06ro3X1oboCGTUU
+1q+ladoLJHSr1ph2/0MF68UPsyZtkVYDWZBgh/QrGhy56A4NY/8GC6yY9RlrdUMYfDOukRAdsX4WQ28mPYD2rWcPs9UuI0KFPOZM
+l8ff543/SNM3g8g+0N+7nK5DYiho5QuVcYxIwd9eXGzMHW07jJqXT1RgLUUxMUNVrccvjhFszFOXF5T+GwsG1fVOF+1ww5oqLabr
+b25mTSpE4Tof7WnXQDo+TrfAa1dJV0E/8BBHT70S1hU+t7VBuwYACZcwKeBzwT//lWgOTvgwwWsdpM2MUxKeC2AcT9/i5LDMbP61
+HCGnM84nP52Hz20CsxZNjjAWnZPV/l3JNhXACkQH9vOJ5T1p3qz9KgFYwKObqQk78zQkMGMzz1rpKj+tIZ4TitFHyXM1pZWLMqZM
+1+li5B85I89AXiPotShb/WKrvybW8WB5vbS1CJfY75IPzBeBDsUnw50xD+Yf+gV6434kRrL4K7vl+ewmbmFA5WirgH6+rzLawTIp
+eViGodzeRh7Qw5eSAOSXZkeUFofK8DYMndP+Pb+GhwweqFv0SI0fHjat48SAjqs/onSKtXTFL4ySxcigz18hO2xXKWymu0VGV5DN
+O8n4Le5nDR4Px1ObzdkeWVaCsjhRWa9WBiIPcUvSWzGcKc7IeHVoKou8pcOTueFw8NRy4qctYxrEl5N5ZNedbrvbDVWX7s9ojrza
+HYQPujwiNTKMizLvYlfH1Qn6pi79inJFWz5gz+D7hfc1gprUjMixCZGuA1lu79MknMJ11v2AiGEjBvq8+Kg/celdyKcwgoFSIzMD
+S1j6vqm1gfmHGMdsXEvlUXpMln/y3HB0R8mYvz+/iGXQvRWmfMDKCqS4X1/KS6J5yTtPufAm2Q/g5kBGgMDplBPWtkF6PeJva+98
+UdJEAXy5ZvdMvgZslox+lFWWUtA0aZquWt8o2xnDeOxIfYq4XGWJR0Dd8HFxshflTFuWdz+2Zx7K3opGP4k0HPG3sy+6R5Kbe7FA
+Fg4tGrDU/w2UuLETjfl1Kdq0s7p6yooHom5Wk1XbICcpZtQ2Ie4NiznBJm0ZQ0rjl5KXPLIZFLCgqrdk2OMQAQWgCo4iNVW6kdU9
+1vos2ZzwF8GAGI/1UBJek0TGhc7IfhiBYAnKsmCRPSnTkxI8ld/dq7Ctxj5O7vPGQ2w8ppDDbGuGqpWO+pJzJB0WqalbJVQsl0EK
+N1/PR2F4D/SA4MghCYbJcH2HHzixxOE6g+LlWW2MpoPa+PZDX+hDtfnLpoE3wwQc+v+4k4zwX5Ngj9klyerNedUCbQT3ChD4q9MS
++mSrZiEb0W7dDdrgM5xUv1wEqDGnihJubACRBRmcHE3OJg6ZiYHNjGS9tA2pEybbk5r2P1c+/piM3D3TDwTxFsHPFR8ayVRYAjUU
+uCM4vh46CNRHfSgg9X78/E1zZZAsZBEZ8h+Or+GFtq4UhRBUEObGzlp9T2X6N2q181mezn3ZtfVVjEtXJl63D8kdDIUh4XbLb/8E
+v5Xo1QHVaCzgx7P4+UGGxWav30eD/tBGl0sIzhL/9mXesMurBp99ai0/kv9XdvQGO1Txm3pM18fUylUtBf1ewCoCyk8UoRP4D+Q1
+cfeVsE0kkxZORD0Wp3O2D1y/7xh36sVjNXmT0sljLAFj58TpFD0zrVJWfWwYh+XAZkNGa0c15ARB4yMRsrG/aAosYomOfRwrn96j
+jXMVEUVXuYopyt1R9YuIMC52GrwgWjQ0maYsj1AoTtSOdU+EY0Q4Yzq8Ixsm3pkvRHVuTWDHJNO2K1FL7FnIAwLjollpympeSsQu
+hj0w6DL07dxrkbXYABioOdj1QglXBYyeecNOAlqwTQjYDP9C/S0EhHb/m//2hgdpIvc2FK1WqhQS/DcCwPAf9Jm4XuSVsPOAcaCW
+zmm/30n8AJHd6ETSVUAGz/DxADPhf28DJI8ATuvvItKXdAknSaOMHv318KpESoq0sz1d/6vcWN4SMvpkqlXdHJDG/mkILG8cCaPh
+QZCf0WxjVh76X7/iOMVv8rGcCYEDPHIam8AHYfFOhRhX2D6wsCwSd/ErTU1zj+WC15sozQHUw0wVx3TyAXMAOojGCqb94lk4NAcf
+XRyPG2y0iv18uBalhor+C286DdA6894e345S0aC6pW6D9o6YGvjpfyphgrrLKkWNvp15Uej7JUb/NvJgGYB2K+lcJXAILXIuu0xK
+aYgIqoqeLSG4h3zwgW2Wm02NVqVkTgkE+6JCf/fSIbCdLBBX/13Ta6cSYTBRnN7FDn19ExtY2CK7nGh/zNlNhRYwAiEnrW6ndmgn
+r737lR6GpcpcpWQZc9K4WG36CDcUH5vr3YeZM1J9BKLp2GLcdzf2DgQOeA8myTQMleQporyBq8kM6+YLN0nXTD0TakkZDw7rfHqE
+tRdFG7u90mA6ljU2DH2d2IBHciQkh+3sXcoL4Yz6ff37enmThPn9UWyDBfqavo/A7hv75cAfx8cYrspiMkmrAEl/yLXI0Hr+FvFx
+pIsgFeI0hpPWhqFxPNXNr0b9FU7bSU/xi3bMcDkb2I/Y1EgS+GgTfY2RXw0y9M9IjuTaGcOEUQGkU6vgDAOPZF5KFYiGCK48b6Dc
+fXKSBEZrUZd7iF1uwKcJUFk2NLqJZtqYRfkWYfm73F32tfnmpCY8mVSWGZJqw5PrqbjT3YsdHpuStLBDFR31erSH7oluymzP8YNq
+i3SluH/Oa1mS3C2K25+idj98gBQu7kZQ6rVoNJJpPlSSa55Bu4gN/iwkcZqyr10Gx24APGEishstP7mN9pU/eUG2cKtG4SvbPfbC
+9QKs+xv8hafB7d4Waidwr0VKl7GDTumjH7wBl4WzNeD+E4oLivwxoqLkTYhDwVKrTbFWlKtA6VWJW+MlM17ZRJaD5sij1z5tvyF+
+6LwG1VWF2HyYDWtCIRr3W6siYIsadYJeLaWQiUd4gwbcWrzvB9ZSLgxkH8OmaBzJufPQGBZfZI9rOp4rXHNsA71S833U+0ETWN/c
+srYYGTz/ntpmeZl1Mbvqa7lwIWiSGvYzAoTQnErqgYVCSiPCyHatR0afd4X8vSqBeIkqzcc1p09avAN3isRcYVC7QiiHXar30Rtn
+0TBtQueHkBHMlx15THFSd+C3yjk/oX0UwPkuMjxPSzMJ5tnv79sbLvDz1/ji7Dw8jxbUfIkdwpehrRSlMr8JL3mXj+fJ3YW8CGwR
+EAmKgAa1tCMDfR4Mx7rdg3+dThEzDLobPVFA1zlNVfcwjWMunJQItBwqFt75+qfXTLHinuGFT1eD7tXFNK5owmg4c5kSmVeXCHGX
+CmBJszYpwS56t/RJ1Lr/UakRHo/gC4U6d8/TfZ+uYI8HFLqhhvzLPjcfIg4rAZ1/Qstp88GbbM2uMq2JlVJMuNyqCnDkHhdPe3Sv
+aj9rxpJzPUGnmwAK7TIwDxs6k+fjAzqpUsMbbU6Om0uc3ioD1Qn14pyO4PekGruVCCfvDOa2Wmtn0HJAecT+z9EH6Zf+ksdD89C8
+Zq1QgH9mLkcKf4RnPAE8tSIjrdWabxKTTa9CJRjQ0kCUye/ezhPEI7aVc4kFjhSo2aadcoS+oVS9cj9aHTnuPzEj5NoXp8kkGfxS
+k1fQEQND6r3pdlRf2iMtnQBzl/DOlrw7gy3BbRJXPjdycgf/vXiUa6T0eviNwdglCg+R//lpQ7ttzpg4I7zHD7aw8dtU72bHB43n
+93f9M+NaZ5EnUt/DXq579EEIWKl5ZYshRoejo5qCdyow1AJQRKAe+4yPU0vzeEDdlF1gWbiRBmGuHSC75Byr0VkShP6obkACh9PT
+7wUmJ34wpmPTgOw8/ZY/W+42Hjo03KsvsvTAz2PxcgotmaRUVrhDYb7VbGnYb5fWFJ17mH7ks75t4cflnvEm5XTqrBGIHPPXh+U/
+BrHPVuPMilSaSSn4MLVCVdeNbG58qiFGShFPZhGCseAAJIOMJ2KSy6V1tOPgmB3AjrcMaCzUOItksUC/vZcKHqYcADxA0+X2yvUh
+/WR+xQ6pfFYrUU4d/VKjFdbrcAIHK7qcxgTmWAwszKxCgtK+yiHUMriuf+LMnSps5uJEPPfRU6DaRWcobw5B6qFuSrwguDttg0ej
+YL0X0jR6dhqkjScWc8kyHJaNSvUVmKrGU7QC5LU3bBcJRYIqo7SLZsbdl6V4WazqAp7RYShkBeH1RRkgBTimBlkXG0oBP8bgGpbZ
+/DhDUuAmW4UKjKE+gVRRY7wMiGgoNKvLeiagDRemG873XDxcVyGmAKQqekpIhfdLUP48wwAtPZQrVeKkbzFBe34RiK7JRUuAcgPS
+J4IaTHOI4HiYBTH3kPJCloKJ1SVsn2PSN9LFb4SKc6gIDdqE5QTL4xkyNV/ZOLd55n8efztuEJaYIxdMkSBRhcaddIfrIJ6DFTex
+oqV1kTirmp1ugBMJFpPAf8yxFCbpu33khW/6Dp178O+LZvsdG6fOxFobeNE6RCliPMeEVcTh9L1KyX+ymR9B++M+Lhw/FCQJbmQJ
+vuvztFbeiPRfTgBBQiZN+jFSBkubnZCZDJ6sflIeYReBDdlzSCc49eIn2J3DBvPLel9PzwDLAKz8MvJWhhHIFs6fssWtNzyRjW7F
+XcZg98URsQ0Lc/Uf22/KeL2xXKSqt3cftpLzOTV5dN3q58GA7GKhWg+q8jFpM6yRw9SOA+4K6iUiZw+8rEovF150/TpymqlT3pdg
+76H11xW7GpExoDCqZCP7K3n297ScHgRYgyadrEDnfLq/sZfNDYlM93Wbgq3rxj17gUEnD4XKftvIZCeGBQviLOVFapL7lZjKCt1J
+Y+IjTVIkiLaZLcNMPY0lztkExYVnpKZGlUUL8uXERFud8DmmFs8ZOMNgQiVZVP2bS3jdyT9OSrqINwHnk41SwsnEHcvowjI2JDgm
+XOnfOUDeo4I1WFXvbjmi8za1VZX4/x0LS4SA2C3WQftB4KExweYCqUC7lLzQ0bI+mOIkYBJ10blPc03VS3KfTSqpCZS9w+o7ZDNr
+BaxT1wJfxmRKJXNo7qHX4JbbrzM309IP6s1YV+rjFCDcPSTvVo1QorUKKV2RDpsuYMXEAru9Uq7t2DoZY43gmRzP2tt6yQZhlyPv
+k5u1QxknJpVyr1MGKIs9ouM3AKLMu5mPTwNaQjQlY6atIypGrvz24RLTaKP8sOicuEsS7h6kUkrlGRuVaAdCu1lqKC+EPbkeTZyc
+dWVxeILI+FWjsj+Dphw/b7eaCEKH8HBiLXMFqRZPRKBj740p6kS2rrCyVJKqwxbDaZd5wQB4VmemNmdyMeziFk2uz9EFJppT0xl8
+6nrg7mCP9qBfikMzYm5Fxc0U8FB+pY37lJfob6tQFypZPNvojMpYoO7Z8I6p02QixBfZNkkIeRrpv+XscbFqz74A/cX3iKUWrrwl
+g2VfQid7tHl7EVvMOy7+OHG9ehN1DKYWRLM1k+vijfdVPWNymXmSNbS1gf5OJaBbauxSfNFV50IGLsBUNKWEiiyO/pdctvbSMJBi
+M6PqyBmqqnfQ+pUZEe1Iuhd3kE+aiyUdYVEu2IrP/9LuV0hwlcIODx81wmfPyLC74qP/uc4xvNt6UqoCCOtK2sqbRkaUw4p9oiO6
+Yw7vPWXjLjYr/Ha7BGKKQ77G3BA4Qy9lr8aynvYhkUwdBPTMEEoLkkdp+WT1YJNPL0m+HVn81Fps0eMcC2Nz5Gl1xUc7wxt0n/qs
+ha5xFGl9A/etFvFvfeqD93wSCQr8YQySXamMnpGi/Q193kiiaR5nECkB4Qjn/T+PVy2EfX/pWnw+z7etjDlm4HrcVIGq2LURUOrW
+nJNJtXfUdnFAesW7o2rWwNceuLmqEgrXRaNtMO7Phs757PVyROn5OIMtczus2BLr4KluE4CETx3hq6o0iMKY+FXQ26INP4Sp5bxA
+RJ3Fv5opAuFSRf9IDmshFxD3bwdD8m6Uc3D/XYv14xQ0RTdUjZXo+zsc2Vfsck0g4Wudl6xr9cABIXIzv4cwBZmZgdbFx1NSPVZp
+295LQRQ2EHoAIqzUizSKFPwW+qU2I4Sc9nZT/diskm7ABEj2Ny9znvswO7UaKhM6qP7Jszr5hsbrcJ6RvxR4KlwYK2WhNDO388Rv
+2aJ6AtckkjQaAs6Bv5VNiCwFQl990bbV11PPGyHhTSbIbM19fCgmTGvFI1+WckvCUzChy83tOcP65/pEn1OclP2Phd3k/iNqnbf3
+CK35tIlg35omxZ5i6jN9F2xWcHniYuRsC0h6CTRSpvzepIHMd8BcsL5+T3yUoSzFadPds3cw/GK8zkgi4CsaqBqIaa0+1ZGgH4GO
+8PutJXwBDXD+0Bfm7hO7oKK+BLNq8DiAu/KpVtMG3v+VHc9RQrLK4arVmgMrgO9va1N5Ox8gF+1Ti8flz2Zrv+mY0XUvXN6qzQCP
+/CRsHrHj0rU4FJOYOe06bqe8RLQzFl5drH7PsB2RUqChylQQgn1HHAQsG8Mvya3WDSR2aanzAYAwbY2nA57H3hPZvEdoGrzAoy+1
+tFSh4OCOEif9UnQLOjBevgWJR89GRYXup23Nk+PuUA8WyRayMbgHBzWZWSpOy+mXB2LFjZnbTvhyHupcMmEg4yMKbM2xc7ow5rWQ
+jjCmTrgy1sXMur7Rn67sY36rtSMw9OY5Q/KMjuwlR+uODBixeCh5Re+KHPPeIh437gogZlKOsjdUIj37huFjdPC27FmUb12Tb1M5
+vIXImerIo/Wv7cNcp4/+Hjh/FjWyuCtOfxLsn08sCnaRd/IkXM7cjF8V2O32LAaaGtMg2BiBM2gYu+EovcrAdHKrL7USMut2P8xz
+HKZLj4P891nOb+85K9eSZi2cia4qz1Tsde4783gK+Z27OPJMjH5Dz3DGKCFDWsUtG8M5/ItmfQPBUvKNWtpyf+SRYyPjm2MmEUW3
+Drn0YB+/jDpIJ1XRbQPY2fLx3yxeHMsqypWC2w/8x+ay1gPezX1SP6r6WXb2/f+huZamz2kBqPghulHxwfkmZHlznUz+bLWOhj+g
+jB0832Z4zC7YsS3bkudZ4WA2MyaooNFfJ+wMnTY72xPMasrYIMW2EGc+psCpAQkmloEGSa1//b9FxgQnSx9VHHgKth4wQtxQ+iu8
+CNQsk2R2W9I2tp6WNm5jJ+P8NuRC/5feDcR1joV06E2vsltXqJp1i+4JBBVqKun8NQixdWZjpRhElCg8zjzld6KnOQn6iZuuTX1Q
+R1CnJ5SInsChT30kx+Z0KC4iUggcOFCJaZKhkSU6nVLv/VpSO+yqWeMfCZC7cNCYYmNNZ7/JkR92CWYZ5EmLUMPczqFcObcENO7V
+3N73E2fPTLyMtuBNKivYy5Vqnu86n9STaucFJHLt4ZzWL3u4iM232+GcwHRY1skLYF0wR7f2k10JEkqKx6I3UdOmZodVpMDkMWVv
+xAoQvG+LV5oGs3J7fijvycSN78To06TXfEZnPCjiwZAgIZnDokQtYrQb59y+OYtLG5MVfE3mH1QExqQJ6+YrVQsZsKGdD1sK8VRL
+Kpdmh1MTY4x5YO3trLxbf++6prxrXQCFEj1dx/aAsOj5bmOi8VQ8PS6BSerOFMvbYXvjxaanEi7Bu5ZmXq12gcJdPTzMQ9e8muEz
+k8FM0mPAc8F4EO8Tpgw7HikDXBRWBpNS9iTwn8OxNErgCNBu/Ev8j163GSjEzEVbgExnXvGtJG3lGlL6wOTkrkmTVcwCP10TRY8n
+CuzrSgtq147fiAoDaVG+COIIX7UO7m464Pq8a2Tekqrar0ze7jaTnDbMrJcbZYCFIFRXmekc9MSPY9fgYPrunFZ72109PFytM6vL
++HiNY7P0Wf0wnE/YODopV02/jduSMXumZtI5iLOSZse8ujoLnKCdXBAIwJgG/cHd7G7MzRpaq8kcAYA3WQnNNavCfzOa5kgkEyN7
+v3Os/FOLgRKjXZVsqkU8lwQDDR632cNRkXR2UtEaXARwCb629CiaivrtjpeFb5r8noKEw5O0FVSQxNjOLp4I0hFRqh0qa3K7vdou
++95j0N++iBeRvNJL55SpmfyMaWeB/WpY7/S7d2YruS2EFdOyxyi5QESrgalzciSWyPqCulHKmKCTB/FidU+L1l/j1uAIv7SbAYEE
+vZXj0yRZMHblzUogwdgmYK253k0yQ9Xkn1ciWb5Q4I4G/6E56P3EBEqQSCAUVeTnXR3sF6G1Jl1iiWKG/gPZ8YWAARPotm4kgkVK
+VHJGGZNtVPWBCr3IkrP6yK4LHBypG548kh+6EFZTOv9o+kHq9CtUtQbMzI+ElPk4/UbCH0IyRR7jQXP/DOi/Fz6Wmo0qNzwDqgr2
+0/ij0Ujp8fAONH5lelOM/eY2Hh/4aUjewnSePI5TpChPt+jqBJGxJ2momvR2rB/QeAODDJU7QScO9+xyyLsSTcKvNomMK2i+ds43
+eTRemvwnliNyF151vB2V4t9GSwpd/K/gXCvxav3vnEj/72fOEDFGRFmT7yA0A3GCIvuED8d2R3rIgjstc7hD7E7POTYDNODa5MU5
+wAQGSxpUe2I/sd5aHdA60GuBIUAawxsl1ohVFaxBaxgPozrs5Hc5pQvDQyfWROSsJcFxZO+/uGKAEn/MTClhdoUJVgPoBN5LJpoQ
+xJRruduXrQWPL6GMmITtFGGblqAJ0Otrk3A3Vv7KpME3vFf4iR9IRit+tOvNeIbBLjGjpBBLKHsxvX/ycNvJzw7EkkTcCNZLStsm
+rOUdQoyOCSf/9lmX0jQTRE5/ao/f3JHCS0bkYwYGmhFE6U3UC40gMgoxuaT3CR5pDtTjVbw7avmgz2yI34grEgcbAkR1bEGi/fis
+KhxThY/WnAgzQqfN01gI4DFcHm3YNoqZfQgXEyeWbUEExtkg7UPS3YUJyBVpXtjP/PWsrQ8LoQNh4pjWymseN/LtYdANW+c13Y9J
+P6HD0ayAXAow5l5ub3WF3GtP8g3+CA7PGpJNu4m0mWlsUbj91GKD8sAOxPNmeHzdck7jBmMLe46w1MXFxi7fI5TtA33lY9zAtaz9
+W60U1w1+6h9f8RLfh6bjMSJ5PcjZy0fX2YoQ18pt515rgre9MDqe+wsL+BvmWwJx5RghY/oapi9W0Gi4cB2zd9v9Z6Fw3G3ybtvc
+qCNdpCqToc/djehKIj7He+mJGml5mY839r9VwoFU7oxKYcfXNjlLLoA/o1e7QKChN+E4RGk6fYwZGk715bbcPSSla3y2j/Jzopgu
+BQFe03M1gkFh/4SCbo7Ig3Tldv/ELNGXLE8x6apwR9xcEe0+IgsuCT4/li1xOKQ9I4/+6sLI8cYqJmws/0LsqblCPzguTEnahNpm
+wF46SKgon3WmaFWyd55PFEofr1U4wfnwfnU36FYHFYIw4dKIZGs28XMcc8B7jnSz1916Ov62WpK+V9+bWaVklldngua9qrH288Qp
+gj/uHsECTRce8ywQHK7YtCqIG3w6NnJqiDN8jw0BhVR1ievo6BYuX93VnSRxoNGzJo4lLaZkStHymy1tp03sEnDU1qfstuanor3O
+h+850EE2j5RWa7ONFAWyHmIYLD5GHTXiX5ZjmfIMw0Crn5ph6pprMpQExQikq+ulCv3bP5PGxZjeR9r5sAVSEmPyTFAw+kwA2EJt
+Y5Mhqz54g4z4RiPofVecRL71zjdO36RgIF2a+uvdn6zreYCyF+eogQKEcTn5pSw2/RsSGY3woYhb8p6ngNIQ9hfLusHnep57ehID
+CmDWhO9WlPT7Iqaj2PvwMhdezy5yhIWC0KCOIoVcYb04V4OCfF0ElpD0t2HDsbhvb6duzBoX0RO9i00+niZlgLu2r5dltlZjb9gv
+r4jgAWZC6m9y83VoO7byfRV6PFPFmMWFaco8ZSCliKaa6HBR2ctPWVuI+1N5DVKU/NWIbDfALAiwJhv60kK7EzZP6BcjHev2QmrY
+rti2wcv8CjHECNe0n1ZPhR0rES7CYroYbt//HrLCMzlGr/8GS2W5cNnWH9vl5VMXoc2v6AyBDvzs1Le54o6JBjnjxtV2O+9jnUQt
+E0yrUmTcJbsnVHMD/WcHAmcX+C6PUwe9WWBJQwoA2YEuLSKZVngh2fDSUWqWIKWp3wAtfvitRd1o6eFuGxi74ZQw1qi/VA+1dX0A
+6r7TCxfN5NC+OHmoIEcW2+B7/g/Wg3YXWFGg6H+fbq4okQcjSMR+nfxs/emkNOHuJlp2I7qCtXE5ad2w6LZYYEwkC6VdBgT87pMf
+yXgtMmz1H9uIZpAvrou3iIUvTaSs+hgXNke+3XQqjhD1L3CPhceXMn7y1F4ZuONh9Vy61DUVMOsZVGg4d4vxTGnKLVadBCBpUbk6
+jdLzxNtdTOYgPZjjoOJbIce6vGFPWOcG5q8PGsMbbTMpXPLYRp3GmREn8vJ6Ey4ppZ+QWzeVdCjEzLY3eA2AmSS/Z+X601S8M44X
+VMsMoXwlgD37RGDh9ypMgL5KunGQUo7E8WnRMuygukOpN2EvbLd6YSK/HLEIc0AoBS8BkEI7lLa7cPUNKWjzw9BTlX6SyM6rYjt3
+iQgZz9cRxEL6fmBnIP4+70iTbULrIShnzSf/r5nNWvPoYSBgLiRjLMZJDcfsTVYDR0zdYNLT7JhYZuKG5xyTxiVfH/cxEC/qidWB
+77h/uyb2WwfxSxdo1YjBBX6wrx75BSEmMz5kjHRk8obUjueUGSil1GbGVm2t1BOTMDNQAFcss01FDsiRW04XJNuHByaiKYLlrfOE
+zFLh5DgcbnFZluStD2sVsByJCj0GBnCRM8Rrdp8xBSL++YSuprtQ/lmQp08ePxt1P7cHI8Vk9uwK9RlB8y4srdETA0XrHyzAvb+K
+BOMs1NFESM31ULOjJnq9PaE+W08uXS7BUwYSnZI5rolhG9LmM5R54BW5g6HVFlDXlz/V4Z85LIwU/Eq18hGdTtjeIn1cj+Q8r8Xw
+uxH+sh7LOgKLkcFry+X0dSUBaMGorGoCkLERnCQV0SK+uKXALf5lC4fZa8GGM4AAvP84HQ9NGZL16FEu7JI9C1YuzoXZ4x7kHvLy
+3uVYsI7JZhORgJVqvae+aqQ8Q2vfyKhCEcnXq9q6rAEwMEeDn8ilZrv9rtVOMQqtFB0IpnMDbzohtiM1LlLH3keJ/BMdTSC0ahPm
+7dl2a7g5CAPGX7SaYnxsnQHxNbnJtqWwIq5TsVwNVIG+/2DrX9qeXaB/n7eoLd1oKyhQFa5XbYFa2hKLKVbBr1AsyOtpo2Fy4Iuf
+kmPj99Dhg+HnIFTDjVhotVJRBuEI3xrDjervucHHMGcFuOnNupVWaY0Ov3WBauDxXe2rZv3/uzJuzNV4FxmYjmASlQaWcn8qwU3K
+X6bo3+drekONiLFTf8XpQtHi0kNwYg8/kN5JVYA8k7Nt2dtBUEzMBniq+ovm0Vz6hLyNzI7znK7SmgAwuhGlJH0nmykqK67t5cqQ
+tFrCfKWWJG8T3HBr4U3zp85B0XxtPP42Va67PQSjcvACPbrjnZg7LZqGpvkvT1x9duzNIoQVh7GTAnlJdpMGMYZuU37v+bsFAgfd
+EXCviO1qv51b1qshle9qaudsfeT+IvaeF4+7kwAKNSzKSg5TLsoPxINleoW/JrvdBhbpPHz2dTwL86S5z6fXFtJJscE+cE3qcW9B
+bp1w2eYAqc1h1dseasrOg85WvVxZ/FNtWuzXebaYpiMAehzSF7iBSpqiQGwTIHeDL3UsYWA7UxcoJjAF1eN/WillnLMsTc0lR+lg
+ZLRq5wL/ZCcYe14GHPtdfjS5bHy6P0lkWAZ3I3JnS0Z9rbC5y/y3mqZXp+JztiU0OxIzzEL9md5/XLfmAlOrSY4p4nAV7xDGUeXH
+XPTs3ic4dMX+wM+TPzu/C9PBrb02pZAhw2KQ7Dc0VJr0wmuFj4mmyyjtp/a0Z57C2+usdV3ACvgLR4K9qpiKgAezkfASZ6R9tet5
+JzotlwyuQtvPw0YfvOHdc1Ggr2D+sOfxwU1Ag8ScdjRGeUW/CWGr+KQI4cVhAm2pEsLr/w/GsXwNnrowCFXFSPh8Kdzk+cM56rBs
+Vd+VUkgKdsiPGHrTYBVIs7+ad33/AikryU3dLtk4lXRNPLDNYlgn7xUC6bdcjiQuC7acpXdFGKZ1RI/H4FbCbGwTqRL2tmriOSVt
+rXoCDg/niNP9an0uabCoGgrUjzJoyEIBDN8Pi0liOtTGF83JU1RGts1YjuvNt4Ls56Qahp+wTMrQ5WXfMeC1zRh5hE8+YuDcE3GL
+iCvYLuwJONgZfZZcsVtoLXX56N802THw5nvk9uTPulGv6RDUfuQm0sC4yvtLIwZ/HWSAKDfoqvNQfdTGXJJXX6LmlK0zZfr0ps23
+dEX5zQgXGdcxM50EqMjwUGejQuuC1/MhuAkaVE0Oa0G+ABdxdfXbphBPmT2qs1m1b6nQVgUczH/Yo5mpD/6Rzx9P4DsC0NXZmGVZ
+SNH8gT2JdUzIcThvTF0TIA4SG1Q5/zzIvpodkiTVyHkT+rQp2Otcm1abgVQciFfZCqMR41kCczwKfhIQQ566NfLN3zRPi6n0MBJs
+BJcGfV0p6fZg5Gi/eWkM8wKlv8zorkhhPYbhP5ZEZUP4wmtmMY6sltDOtF7Vcy7swgFIDaB3IkWeQrl+nxpHgCFv0GgNeC6IPm3X
+bpjIbq8DWT5Qk85FgYQIq/zLQFaZy577XrIEl3V0qXU4zvxsbQn0DN7SEt9qFj9tnZgKXwWR/ZJVq8zbakun8CLcAQ6nrcuMu+HP
+UGa/Hb8PNRwAIC122jynrI3LpreTCF0QDFkCy04QEZiRMdQlaNncYEo0g5y5MEWp/7ni/fUOYKZ3KUgqnRaqoDpC/OkA35HRgNRp
+Fp5oEKkCF9zBpXYCmr0+QC7p69W37CotvczYTPux3XxwV33TZG3XmKSlBZjenlujayo4XMb1rgGzhGFVOOaGPGSd9ZFACREcU4ug
+Nc7V6Ta7RMeh8lQKGzQx4tyrc6bwAHUlmDI/5Ig2dUP+kUVBfxcvJlVxnQizxKObTB4zJAqUjz59estXjlwUN441r29K+pnqAkOI
+Izwn8Zj2ne4qdUNZTz0UMME7W4QTorhCEDZ8fmz8BmZS+EESvBivxnJP0H/UMlM3f6cxeQ2WS8q+FpvvRAjQ21eOJKPPRT94p3j/
+ntEeBw3Gkla+7cnkHAeuK4+LSFedhmeqSydvdG1ld4yQg0+QIefWbdxE34tykM+FYB5WQcsTeZ/hLY92nOnhCWTpn0JBTw4XCZgg
+dQd3RO9u4kDaovzclY2tR+03qb1JbxeGQX0tm+sN914y1SL3lVjwwIMXZGnaXqMQ7F/35Rf+5B+AaHEuSrOUZqVmuVP+wWLgBTen
+1PJDD+vb6s/OhD3nI2FLQW6PhI6I+akQZgSOTNc0K/nyl3yivvBt3lw3W7zpS9Y5YA4alUCNJhaSj7JcVWtrchTfk9XKDvIChFYS
+KN0/SyY5BayEURNfVH534ivbRMa4o0cyUo153kTR9yOmoL7IS5tOdRQPq7X04uLf/wrWatl2WM0i58r1oSGsSGhI3IKad9/YLSpB
+LyoEgtCvnETDzS9gwF36dHo+BsOndZ9IN31hZ5t6tKCxqsIsOPVVtJLqiAScD2hg+njLJkFsH888AtcVnJh2uRlZvqeWqeGDbrE+
+sc5XpvenVgHffReU59y6hBfRGZWshd6HaYaGGQzdG8LSindaqsi4d0ozIc5951A10lTDqbdiRPq+MlazPnlioYlb0x8mP1u1qIl7
+aWB65W51qdiizltquw6PRzTm+CIoRzzHdqcrSLmpN+5tifO1rXhyXQDgPqDDjKPSCGR0D2n+2JRAHnfFKf3kG0XVI3jsFD5n+yDv
+bQA1AWWV+VhBnqscwLCwu5JMvR69QAuqq2vcDI1EMop78lKI9hveiLJ1yPQGaual688+aetWA8UTjqroaLmuFozCmWQWQ8YTNF47
+zDzU0vtiuuKkAl6GwuGIY5n506RsNUJw3PjHg/0+3yQ4/R9qK9gRdBG/8MZ9US5DTKAQ25qbyXUWi4Ei1/Phveti87TCSI6xgbM8
+jDNaYPA9KoN+3OH0dHRz5YkLGMD6lJt8Pqy9GWL2lmtRtv7RWXDrMLChDG5cFZeHeJkKawWg45kv+T8VSNnJCwHAGZjRyam7GFIZ
+eM6vGEfZ2AmDWkYOhHYj5heIj9/YxlF7CTSFSwRN1LOWWZLdCJf3O2enUSvR+OkYLv0DvpnGfEta3a5tOf4V3DVP8t5fQEH7LlRS
+uVt9QQfEW4TJb1AuuVpUd+IgkJppy5hhYAJLUFUWYHeJnL3SUUVWA3CkaOGyvAJaP1U1U/gy+ok88Y5c4SVrwDG2wzINimxX3X8e
+ItEVb0356J6vvNmPsznV5n6VpK+Ye0AAGT1J0P9Cc//C86b56dIK7vFgFKPoCVoZOYQEoavICsJdsej1Arb4K3TYvcoQKwfNWrWy
+6H9BRbMeKLj5CBYDe/awN04j12Mqrs5po07Q8aEUkniC7QmcR6/WFLBWoe9ovd/G+znKhmMIPpYASFJ5wIxz8pMd1QfvxOwTq1YH
+wxn4zkaI+809UQKyBu6NajuRsJXLTj/Q0mFuWdrzaRs6tk/4rZKTGDs1ZQ4tXdInBPOy3LtiMSML1YkGhEChAMYK9wbTB9vGKDj/
+LQOOlAVD4kKXhBFbvLjZTX7Mc10IIA1gqMMokOhr6Hp5MnimETa19+Q4GfXw6QGAnOgFya2tf8adEUSgltKcyrvYCmf98E9tyLS5
+pOUAmg6E6IvLWTUU9WKyk+DmJRzUAp80rswHg5TfMYbyUih0N9Ex7Lng6ClezFaeQqa3Sghib6QsZpDeH1rd0K65LsWzelYPX4aU
+1BFU8BpT5v/aIufH8Bn4QDzAzGetCkfJeW6O0C4RwWRcydm/9lxwVIMNfle+OrGrRA65IxPXBB3UbnM57ozlO5by8/kdylRhit4K
+CJNtcDoAYiciSWlUgT16a/a/IzzA3T1U4xzv2Po3jJ195FXyVj+FLgrlwgML3nrEUKhcGuUUDPB34TCCGKenAExiFDcUUJLgpqJj
+//JCHWHbSIsvE43NcqQU9suFQKf7GSt47s96CzmYi6V0DkRVTF1jgQwqMR0evY9uAA/jLML+LXPKCmdvA0KkHjqjpc516E6MPj5X
+AAlFj+vRcX+EQr81OJyfWujIY0YsL2+8aqEfJM60/blCnTdPlBH+Tzjrk3HsSkvnZpycThsKAxiq2DZ9A0uvvEjMpneNilFKCo8m
+zyhxaNPaZU+VyTOjWS0DlQXiKi6iH/E5V7N6cN+c6olBTl5S6A9hzxUdq12bahhVTmZ0uaDE6JUxRgP8saiSrv0dZ++IcnlkYAm+
+KxMbSNxLWAU8RsTDWikT+axnawRq4eLCIbM4jr9D4dsv5I7MDNRU9jYt5J9OsNpi1CFUuywmmC1Rkxc62XCUTk4P6rQOqYrk0Gc2
+CzLRWttB1dIaczlwcCJKoQp6NDb5k94ucOkyF7FWC+wrPp0nhMrdQfdSfIhjPkXdaZ/65yjx1KIo5j/cW9ypVVIsr/8o66dFEmrG
+uoT2wZfx3fbux9y6EpIMxAkh8+QPnCcrRn4QpjHI3bs6iXqD3uvY+blVwLR2BKbXKMRhlFbejpjSZ5IHRP3a9bT3RD0a8W9/qRVq
+tm+j9D6OEhNHgni3nCICbGztGjFZslYEa4s2JcOj0mAbSakMcqMyCjtBuL3EgtOiNraRqEok0239KaeqORBYSCxNXP034M1INkTp
+LJDAAaVvNUX6gzTsW7+e/ZYYHN2aHYVtczDKXnvmdT3hFayHCP22n+sjfr4k8Ttfj3hkfBV7BRGSOLtng1KVN+4LX4E4pJc2ZG+e
+nLOb87t7Acm/62WUZGN4XGUClGKKBqXoPbEjVW1VAJpl0dWKsvEVertVNH8fQemoNrDZzkVR1C4PoZmKHWESHEz58HtUuYwQezPM
+RHdOk2OJq7+PyWsZLR7N1Wd2/DLmGDLyaUG/hd538nwHpHkAokTKj3p6oE4H6ISV8AA9iQ8ORp+vpxrmXyDshXynPRrg1awbPJma
+sajDI+rMNVJ5YaqikJvg08R9zrqmAgE74QdRoBGhL281xnCicLwqWK7LaqXAgY8ZutZDxs1dh4DH+Hh2+ad7IZCibY1/o7oU1/hB
+DmpGkAWAboIent9r4AqvgIEchuNTRCOsdW1KcTf26v1+ffK8740aFzJ2Sqz/OcOUxMb06lWGkTk+8jO0lFzNQdSb2/cDrrm6OczV
+4rbZ7Zjs5OLkImhsosIDLc01x3IW54SCTo1eN0OFxAlEzwhMmJjVOlU+qiRvbUn6ctdICz0PG2N1VcTs13VloytFGsvY92mu+/JZ
+02YoQEXCAgE66jpXmtDSWL6gxyA67KpgyzOw8Bl6olDz5dTsEkaYH37fGIazxLuGw0aKYs1ovibHEm+2Va8q2Oy7JhTbWe4DXJPY
++recxbF2X1v20uCVOsC098yxORlBBrkvl/744nD21wggkNh3ch8P2zOkn03zALzvlNxWMLEdRDyq2+PUY8EPeYGSy4GyPIfWldNB
+5pKIjA6eXeUslP1CQCXmDmDox8JBDfACJbvO7p0qsY6gD+30U/p16D6IB8tfItbXVIB5dA9tputY5+1wrwVb4zEdfp6jtL3zSjPy
+fyN1zLcvABWWiuE3Hy+jG8T8qxgJi81Gv0Qy9scUChFStXBXdZH/XzXuWICpWacY2YbRQYJkneUDjLaoSjDe+CSc1ZgBP6YBYz3R
+tXS4Ks3FIW+eb7RqkDYjPYkJ/qgiRBNy3rDkNr/6GZ5Eej5OWYG4NUFrsV5M0dDjwxODLUDOR81qHHthEDcw+pnQa3EUCTUcXdPq
+VlK+e/MqqbiR+Lxw6rW5CL4k0fThaHrj+hc2UCYOdYZu6A65h5+k9Yr9wi5Wcag4SdaoLe0LjCVxuIkLiFhtKGcSgsi603ilFRE4
+j3lQuNGkryQpTwTMFDrUVxQywphRpH4p0yz14hOOPGHM5fUwJ83aJMTtR9qdfo1f6Ddb89PogV3AgOIm6a7vzaMPqYvE7iqVsdvc
+dLxNgpwaMpdLQ8LICrTPAK0lTyvSkq0z7SrR0IHZu+Uimwi5R12xRwkTPdFLYZaOkPl5e0dOFhK5CJeHB5HX9Man/ZOJjwXqt8v5
+NH81K1h43Bx9QJEB0kLAq9wHBJmNCLIAFB2wx6DfBGs2oSrlXdArwwBWCh3OE6WefN6l6/nEeWVZoEmOgu7+EZ8UynzXk4DptZ2W
+Wsg28+3y/EAL90ej7noAapq3x/8cqoLF+jW7QRmJRY+ljcRvZlj8UHFqyYhoEmh0s8e1ICsKxRdg7VAgXfSk9I5YtZYHY9i+ul45
+H+mIe8Ot9Roz4Awm1VXB31CCbZaxD4pkVTTzcevLtR7ItHvySEhMiFSifbTm9KYi76GXM0o/2NThItPCNWD0D7n+EpJBew4Mc8kV
+IL6f8qXBgpQ2DbkRxCE2A/q0C8bMQIvB6X1DxeYIZizXErkLVV8e5Z7ef+EVeSloTNwmbTgV/Oj9Tdq76X4GXaYczMbcPCVq6WGo
+4Qawmm+l8aZ/3VlVH6GY8oi+O2eSkmd5GZ0eyH0+auZHoJuhXJMJUvj+GunOWrYPAL/emwWQTRs1jss5heNj6DkQta3iRMi6GU9j
+axfbtC32XsbKuhn5W4QipjQwXw8wE2+cvoC4Uyaz7Yt+VWgwH4mOt/KQDwszk+863ZluMhBK1rGHlMy2DPh18u6co6E26zba9DQ9
+GGO5unsShn6ySgtjtwNOv+GYXkoR2+tjg/tyAV2S7PZvcHJyMHRkJ0bwCp8AU+URqJcTh9tkUo22DD1DUvYg9w88YbpcPtq3HfaJ
+bUc85PjmUD2JrOoWk9qLHGXhjfsFm4s9fUSZnLQ9JiZmFdemmxqN9SDvkVwPhC2ClKtVd1kJZbNiAiBAByLsLYUsnfulBTbUfHP9
+1aDcYONuBbe0c0CdRnwqLD0UP0/0S5PTqi9DLUoX5W3V4aEYhMrELToMYjPPEQI80CPTMfYkKaak4ytapCByixyoiDFEwsYRAXkV
+3tZdbB84VJw9mSuYpQNSuB0XuJKmfmMvLKRCE+M4Io+jM1I0DLl5o2FkfaDp/U28XKVtASFsTB5UiCw9Jezpx//ATMeAxGVjNNro
+xBCaO7bxnHxJcJzl4We+AI87wHVaqgDFRn/xT53qAcfCNxigY4PhnmDvFhySxj59SFhLJAPH9sEwpgN/HsresIjrjwXyz9Tmmixj
+SIT6j4aPyHCNmYUUN7FiFHpGpPzZdPnUcp8u3TWAlSKbnh7pmzwRhimFMCYXgvEvSWc2udUwB8CpL26zT9BbyP969UI1Y+WyPfg4
+eoqGUKn4fwntOg/UuwWstaTljCNnE38Q8uR0ysJsAwCxUQheZuXasq52tQvCQ2qTfbfJtiMiij0QvIe2IUp4qnfER0DL1Wf8vCxc
+jR71esom1P4fOjGARWPMWG4+km1xs6ImR/GDWZrXEmZE6Jt/P1rQABwfiWfwsn7b4h09xVRvrM0ejzzJu7Srv2+PHl7U3YsSV7eD
+As+eQvHcwuJFetNDwW4Huq3tQ32oc5gqVayW9n6RABxUDGNmwqGIAInj/OktEPcb7ndZvdnKjfjecQ4/18yjAq5zbdI7fPsxLCcx
+ADKvTswoS8+qIbFCaq5BjDgBWDMew1tz8HmJ59Vg0lJHE6rpQyUTQgUHhIYTK9e8PRp2RnR4avCBpp4Y843FPa2VoyCr8WegjEqS
+RU/3fZu6P6GK7nSp/DWKYWpl+mxOpPm4uFDnYrG3cZJS+R7QXgzEQ8UK+jms+fcW3yEgZpfZZCe/JZVn/4Jjw3yqMu4AyjMnwtEa
+KFBRYHleOSsqgNTdIQJF5iBMukyc8Il3VCVHgFNXRI6/Cm5dNLINC0L98MVBmxZuNIKpDKYvlLZntZy3M3Qfz/DEFire0siggH3K
+OU+rDd/rhpsdmHASGMaHRgF56eEPsUPgHT/jQQO+CA5+33rKzuTrVe3v88bKMibo0GkMzLHOYqiIGBPAOnXVpXqo1gllqE18B8FF
+7TaQnCe3wCHXfbd8eT07vFSlzi4ukWkNM9nLRyEgax1Lckyzcb+1ftbpFh6icBUmBVJYgTbqei82g5V78Wt0XvBd7PMs3lLNckik
+bSl+E2Yf34SY5xAHkpA90UF5kwxQFLcWq8t7OcjgZXdjzwqnnA+UqD14gXya2bmCDEoa1tK+elmqsfoavsX3+RCjZrK3JFN7MRFu
+jQc5iCp0cZwDw65d6rHnXd3yVGtp0Zq5g4nozN6xPl9rP1/z4n8dpmoRRGNT0hBbrt67C4Q12mI7ln3afM8ImTj+N/7FZtDmxu1j
+IGP4FnzSD/5/PWjKCWuf1fQMJI1MF19doIqvV9nSsj0O0a/Mv3Mz9o0CmPVUfHKr3kIibgs+zYq7Oh5ttlPU05jDLO+T/aqKuSJJ
+d9nCNKRx4G25iO19YXPgZlNf6AYRp1XETSvSRsT9tRaLR+uWM4c4CYc8fpQAIf/AjLTBnCJsAHY4MUCj8ZXhWdfilXFFQSTVJ1P8
+nfI3p/1iUAEqfPP+mqD+vKq8bXY2Jw1eW/5L7zdEAzxsxsKRajqg1dPGHk5SnIl3y9ND48KFRjgV52oEHvWMGdjwvJUPN8HbtQAS
+gpUCXSLhGuQDroF+Vy3nHMSHGYCWH9MYIBp/gOrcWaue0Ym0EbnmoIiskGrGxQpDIdHmbfjIAhVS3aYlLQFCt4yskLkV3R+7oCkH
+iRnsZVTEmQGggaS7KwJoB+Pb2ugOvtzROd3RPSCWYum9i+LP+IpezEdLSL7aXcDtqeDln/BPWjErZmcpXOYGiEEFX9y046m3F8V3
+9DHRZco8UmFCq/8uyAJg3bFkQx0tkT93OI9rMRcUv/JfZt7u8OWEoSavv/sLiI0pmybN4sII8PeUgh791cBtEaIyI+js+w6LOgcs
+8Z0uJ5RbSkegSaVCTsoQx8kk8i1UJ0b2CIHWMjUKCM0Xs9j9wF/puWCRJJNReUzY7/37XFvV4T1qiud8uQ/wn8HK2shkyBfFeq0q
+orga7hbPICqAsYrxqTwtBcoN/xQul3MCJDaIL2abBI8J+lVXlU6fWuJ5muzp0XMe/F9dud6x6ygnvjq1Pz5TmRf3KkjBpjs8ctPv
+0O/6a0BQ4GT+h6yp8CXFucjuBg1dQb/9ld0zB6c7PHGEfCZSgtPM7grfXHB+LHFNStfNIRH/CAathuJtfy9qcUFhWm2BTWI6uNfe
+1wVq+n+SeAzPs3bMmRufcMyA72NucpcyaYOCtfK7QpelhNExFx1pQ+QOghfkFCb67aTw7yvs1vAvi6PQgXHSGm30BrxT7BZtGcsn
+j1q7YbZfGDTBg/aphkKl/JfLRWz9OHRtd2+hsB1i2aYP000egv+dCQTAaE9kiK4bsElLx7pJVSFPYnbXxo7oSrwJN8YLETbyRN/F
+eYWGgAllHgevRkabnaRvgDPuFLie4Dvx/UW+lkVVmYh87MdmB+NpUO+OmYY5Hqhi46AL5K0BBFh+XU7bVl5QEjImZGmkuudBZI5j
+yipOs32L4RzxKxMdQPDVnehWmGISGWMH4x0HxknzeO4ji9XiUuOr15kVoF2axQcuHMRhrK/vmk1ynYZ2h/93iEUZjuqsKYqz7zN9
+ieMHKmU6Fh1S61TTAk8OHAS/0x1QLOQXyRxI6hDbR4xeyKoRWFqwYteYPgVWKX2BJAIZfeySKes0HUsmFvB/VB+nFf1RR2MJ/DuX
+ntr2EXNCXi1nozz4Fvad1EGYilY2F77G6v73/mftiga273Q4WUVCd8DPHEWNyDek0u/uZpsVKr382AFtQqmKq655MaIlHNbZZf8Q
+cQgWEIGgjZqf64VcEt+QxABoZItboIuOGxDoVRcepgTypY8gSuQ1D4AqUt4VgHAz3wdBNaxYrMJ/2jV1LppZkarPF4NgYY2Sdcz9
+J7OX7Tv+5++OSZtELh1B99yt8/e1r8yl6ehX3qAjDhUgDVslAzxWpiFnJGAfUuYw4ALPy6D93yBORVKIafVNfuJwo2JJ+kdvcZV/
+8ROwdGbpLImOGr6TDnx9Z0ogQnOdYBBZ0KlN+AKLs1/no7TXe1ez3KWPwZQ/G25YWjPQdqlhBjYk8FQQBckNpdoM1XKH8p8XtkwO
+S4FAWu8IJbyFKhinZUa0hi+ydVbAf0FGkXcw1TSbgqL+56Dt8M7IpfXraeUXjeQfNyjcg+U7u8zFAVrr+X5RtkvibzZHaTs5ul2z
+2CtWUMVksNQ4LbL7dsG+VSLaKrD1eiFIgkiZvd3L0Z09mu/w5X0eTkYUncUM+3w0Eo+PcMoYlJ6Mx+HfbNlMlEjVCVcRszsXM5Py
+YUUaImqsxAll843jEPzBJNyBI7zj9Hgh0Sg21e88XlmjJMm2pAO/o+3vOQdCAdkSfNBw7u/atLYsDdUMBhdbu3ZKWYH/dx2tiswM
+PCFUeZtIj+wpTCI2TBsQz2Z5+2sjmMeD/JzEG50EhVsMb6r424GAVjBE4EpfMwk2QOOk+QByvfJHBnsi3qid4TKuIZvLu4tY8gFG
+u3FU+lJuXvX9MlwAsT1+7avG1gGAgBSjiKV40Bf/dQSkgLlNac7pdVuVWoKZLDXcSmgeU/xHyksiAPiVhxjWf2uw5cN9icnCst8j
+NPrtgx1D7uq3bm/LO7A32lcdEDERgFH93bU/udvhj8gyxOXzn64bc8NVjBjRKj23M4MwV9R3IfM23O5pLozIkLzHhVUIEmQTrXdt
+4UHB5KZcQOQPKqIYaOr6NA2SV2ccQF5kzNfj2xIM6Y/kocsjzcm0Kk1UOBm3uYhGfp0KmQ0sLXylymjhYjZO8omKlNuWyejPxWrw
+PeM90mCb5qFJKmSSyfpJ4CZ4YtqvJnDV4KTMOxPA2/Sjp7gbJH5Zsx1Gvh2bq2M4QW9wXHFqVr4H8IgIspG564s5a8bG0ND8/YaH
+Jd744SV/cjL+O58s/OSrohQqLg4WFk4Nb6zyYQsbLu67fqsMwIL6pPTM9eqYICBgo/w6LNFkLsvFZqmRgYCdwx15IwnJMds/hvm8
+uMvyERp9UY7c0L9QFGvUmXd6jEtFVQbIhJtgE4xWl+IbaGnvxxCsvKcARF4CVdNZVtCqs/RNiiAlHwtgzhlg5WX4kP9laFCdue26
+82iXVrAdGCv3FTebwT4mAb+dBoWQqIYJwFUNPQN299z+QW2ujY3STGttVYpzgToX+JcBStskuI0O8YeGa2Y449RTvi1xk0ZAnDzZ
+AVMWHtq7+rcPAj1A51alJMQYImW+PIiKHEfa92P1lo6GixOwmeKczGaCgP1+cen2raeBIUo2COBhpllsoyw4lsCEGyvwovzGbEAw
+49K2l9el9/8kZpmM8XLrmJPSRhcb8OkWU9+sD5ewqMvgojO1KnJW32nG7rb4LdrqUG3//LigKVnPrg9oyvKIpIgbepUOYRxmPa4q
+ldJoqrbcgkoDMCo79RnLRfYdhhf7NRTChFWmoxbd7WDPL/IpQ/zQYxOPCzXN/w3nrMB38Kf2u57QKOp7rZRzvgv6f6XmwOf3JJRL
+XkxfmtFPJtVoOQlyFoCin6Sis4UfjT0z0LSYH158L/hkt49lHprW3i4Ktoi+JThmbmssnZ1sA152umjjlIyijkqnAJ69l5wetVK7
+l+6GHNytCB8xkwtGnF3jESt8khvzDvmm0rGV9NqQwvsek067BqfTzVo6zFJoLMr75EWpIaNEl6Ha6ZRn8nbnAY8ylDOeDrW50G0D
+sGl5D/0runjaKTiA8UtIfq9ECkTdyNmq4MqmP47ckQoRmGVAzo7MI8UvHfAA+sPcdwgX5NwFz/fZ/Zkv8ri23S+/SlmgFXtinDnO
+Yav5kVDPi7dYNeGq7skHW5Kc0YdEog/hnrwgy9ToxAdBpR+6bqAt0ISRN/zTPMmsGTlvJY/Ytqw+mriV4yfzfrD4ef+kCkb5VKci
+VPCmaQnBYbNMWvNCDBx47yy+GDFURa0qjLWQ81HKbbA3/5VsshbEWj8uVvZbZUc+1I4qA6z3wN0KAYsSySQF9dr+dSsp/lZqwyht
+DNggu21170/HiGZKa8GYBRVYt47sW7iwDKAPeG39kRA2YWL8lepacepVE6HEvyyZhIyqPsOnUBXl9Ad0d9/uM85YZduKVUYyJNeu
+POLTp0L9sKT8H6KwMCstR3hbBjri8/Nb6kZyeQoa8ZsHxAB3OKQY+PrCvmVog0QdaBg3gqQK38tAV1UPknrGvr4KW4KMCm/m5QWz
+Dt6YzljxIAjPe1WCKQSMs7uPImjvBVcM8Nq1UHWbBL7XPXQsZ3K8t+bJFO7Yao/y/5Ci2wyAV243eUWU9ESnCY/nJXLLbfGxvWMZ
+rEsNVrdIKo0feonv31lwZhpyD7DSXZwjhDkl0ajBuoONaFMnPmTBxLQhU6AxO34l+daxdXeJjKWiGeVRFabFwAd359skFBlev4ib
+GVJAly+VQlb357Q0tLeLn90wmcCJmNukYLS9GJsSSF3C2yTi6qcqZJS9g1qHG9OIsk0E6ufDlgf8hl/7ONCR8zKGtHJ9KfiTohpk
+fwbUd9WXRaeL/vN63XzPK+roGw2Uvi/6zMpdVQkyw+Hi4dQ5fbNgLht4WIVc7e6zN6kEYPtOfSR9JiQHR3/8TAnK+CrnXwuShgRs
+VprmK8dc5dbyw5avKqXVFa3Zn2r7IdidWJW+H+3N7n4ipltC+Vfnu/tyHsONlHNiIeXGEpvlHUgMEuadSwhF1rIcvioWLUhm4eHj
+6Erzj2+yZPXkEfKyHCn4fMPvnY7cAmroEd/G232w6bJRQHI0QqJwPOv6CLfwBRWsVSi+EwzHh/N0b1tQHjBkAf7eZTHpIPVpdool
+lpu0QXVoJuKgzJdLkMdiStU/z0hs61RXLYJa+/omEK1Xl5BAlf6xt/rUkLpm7umihiOexd90mdpdqMtHlr6gtNRlmLjAEVdYscxx
+uMCYIalIyA33HQvyXvX7XixDKtMLNP+bPfsm759y7V+Cpco527n5YAvP74vTJdPrewfmtwMlSA8VrbLksbRusGQXpMuvKk50DnfT
+/9Nsya+BdH4YYFz6Pm1M7GI3UJcYavdnC11lJY+1bP/HQtxzqVn7pngjcMDm9exBuvTqT8CtKBz6m2WgbGHd3UIZsfRP9o7rLt28
+dJhtq5OQDT+evmMLKm4ey2IA7SUqo1wtAuWrSeVmFg8NaFW5yscqojUPklvSdD0llSBE24XRQGZwXi6HL7NLtMzUPPIhhvX6MBW7
+Ktb+7TSs3y2hV5R2Kd2it2BlgcYTexfA9tALIuoRjBTZ2ZLu2Zf5qxNspkxm0Y9EvhBJYPUlGcpWZzJLqIAOd5U9/jLq73juY0/q
+OpMBM4ssT6Zih0z2bBYrDo6oFTS0BX3IKoVopLEJHdoHYe8yy2y2HnIdiozm0Zqz+PV8IySWbUYFvzoMPWaORIoNU9L35SHZhC0E
+RN/17+NdShk7dNCNpeG3plRry3TwjQ6AEBC+eqfd6geUX3Gb+aFKp6mWsBol5YSlwAsVpGlWzQvrdRqeSIEWsZowgSpqDqYLzrCy
+hx8plySytAF0bMaDrAkwkxmMss45RmCOZQNVat9kXkJKi4wiFsC55QHJt6T/N7wlXZfUq/0PAsGkaf+ijIMpjtwG1FshKm7Wv/9s
+p9ohvNjanMMj4QM/X+lB7mzlRsEv/faWW87gTiWK9BfxMuHLlMLFTVxEcrtqueo7B+pGVSETy5oW8VDPK5yOFzdjJl08OQIMkYvu
+5Amk5hLBdXHG0sX1LsEJBDdpADLBKVZpYewtFmrtlIVHQEeB4jSfdXPJhNhuwU1ez5KoPAnfF2JBLtmEPIUwwicIYLw4Vb7VMO3L
+ecRvAgbA6GggQXsiu1xJsaMFkOt6RkC05wBZjrVVa5/T1XqtP/g6DEGe5GGkBEsLwSMXJofUJI7/0gbi1siyMAdMvJ2spBLwxd2z
+REP/S/qEYvQIYltsm/Kyz+fSSs8QjtTWW2QdWEz/bSh14ht17knOezQwaLzhdLCDBxpco+CWCKGYkoENHldWRmR84PCH6pbwKURO
+fUzsBeVMhgUilwmLUk+2AQ4wClGoaHzbGIrDvaQV77XW5kbnz/g5AnLuNagOvKsXWhebVEIMGCehYJuV5JeFNMH2c2VvTDHTXJJm
+yVoky+g4bHJ5fGNnrGEiDQgnnHlEnmTQGfPheVm/Ou6nz9n3n6I/tCivXvFRwik4oW4eNdQfmUEF5Yv86ltW6AZrBNiOi1gAzUSR
+ghoGpaa/xzCTHlSsPSEYgeAobKrbgkZlx/o6H8JiGkw02vCuCrid3Qg0ZbluNHSEMOzCIJ5m4uMa3qfkbgsROQL890tTyv8nbMYv
+n5aORFFh4h6YIMe4xRvCZfCjb+MHdSItTgajsTz6GrOSJo1cBMr+KwAxRJqaO6omBYRWm+BxLj/hOtrihZwQi2UdEGcVE214inYQ
+i+nJUYBYdy+tSgUOn3VzevY0WmhhBzprdu/F8TK3pfNqjQxyyCQ5eWdP2ZezS6SeoLUTcO9WrHZ8RSpqP4R4ya+EOB+iTEsMLBkI
+K+hvQ8Uc1hVLMemjPiqI5loPfFz+lRb0LKmdq79rklKsLMpaakFDM6HgpxLXpE7iNNK3kOsSPM5cPO4TE4bNmxxLwZvgFKCecSVp
+ddqm+Z7Ix1aw91yBOXLLKXJZRTNZvXtahGia2BWIlFNAZ84fVZU7AYZnI+vqJCHmUF/9B2dMAj3WAKcicA0cdt+IraMIEUGCfJSn
+gEv9gcyifRrXRXknuRG4nYyqDK9Slhi0uMKizPz0WvZffjCGl1yP7jbTBAy60oCvFQSSZhxHfg62LeRHwDGwcueqF5DUugIIMVBd
++t/pvnP+g9iNyBIGGXSDJA8kXb8lzjT8OVvi9y0As+bnP3XJl6f0ppbTYEjQWRsnKMxipAK1U3kq9siIyugfqydDD8LBdEOZKVzR
+Pk5ay8gDxVGIOeZl3EulFSXd7yr4bv3mJRCnxQ+/LxeObKEah8EM5YiM4Yv1t+EWo9MCtAwcuRDH5De1AKyfwYrt1+8pdbYAHLLs
+UgRAwZJM7nUlVBqNswwL/7w1cy4+MIXKjy0gcq8lvB1YpzkicG09Hh5hP0MvLfvMIlcxMeIjlEl/o6gILn/O6HpoG8YCMx+5vjC/
+4mQ302nEUZBwlIX2E/9586VTTToYY6itYwUrcLB4OjJ7mzLBA/fUJdJQwLkl2rlThQm05Ex+MDkjx26rNd1wRk/ZjQdFcFx9Lf1j
+ICQyIG65MCKW3BljCzv5cUDqmO7OpBC/RUw5U+sGf9NZittDxrgqGvhvuq/6g5BAIw1zBugEYijwA8bt5Mt951ZgOKpRld6AXyb2
+HVfNfR10HmqrRbUNq90ZYEX/1L4dBSXo9TUIr99pGAw16H0/EJD1beudeLED2QlZM3M9Olj3q43/wWYJ2Es4T9SNOgXPMytkGApo
+iYjzdVA5jYCjDcSindWsnoMf9ogOeCAEzACX/SVahx9r3WGO2oFxoijGnGnbL+CQZSmTOhWEYb9CaPcyE4QD6NTuR5jumEK5a2gB
+xhTLSWQ8s3M5Fji085/ovdPCcD55Xj5DqSlPWCLbbAKAa59u6wkUOTjUYvo3CBYYUA28NaKENQjwN451UXCznBI3AORU7t+d4awQ
+b74swjWG0JD6zK/Isnucfny9EE4vPPyOdeT6RwTZJ8eGvWFfu7LVZ1rPmpw1u0cDqq5vK3eEISbHbLU4YtotkC77UO3D3Tm/IKs8
+sUd4PluJ6Evc85lruXvxtM8I1wxVOhV7diGArEXZizlO8GvsQXd9VXz6doWrbNkOey05vNWRym8xuH7htGSJbUlELG2KoENqYqc7
+8b4ESng8GSw8RLHsOC0qp2aCYN/FviOzVtTyLBhqVm7r82Bvt36cIR97iQDTljw08kZLUcuw9jn0nBCT2/o6q1ThJXkPFszOVMVN
+z+aZbEeopjUm8vm6EisB4mj+Ejb9rxQGFBGFuLdcS59amQMZwzb/3JGE49R3hrDz2geo4sFE34FHOrb2VzEZkTYX5TdOY/b7HZSl
+VWJ/0aO7pdIaUvQgiJ2cJ4GOlIQWZwlTAha9rVT8V/zUUy0ulvx064JdPxFyTKQPn7tQ6WgjpO/YL+qfiSydqQBn+frYaH/i/n5b
+uhZ68xZZSa/a3Up/94uFSsfK3nXXrqF82BZyWtj5g0GHc2X2gz7kUyliyLp47EcFpFDyBEbEVGj/2WgFSCbc7TIpkvNTu3wxA6PA
+ltfMZeJ+r7vkAA2F5tic2UYHPX8WlJwRp+uu+G9iNluzACF/qOOKv6TdHT6R7mtnJQis7YHEQiQ0IKltqTLpVGFkOPjZ26jkVoRp
+pDqK0icLr21zfOLtTW6HdG71hOo09CBDPF1G/ZYAdRFfO+bZAwW0UVj1HTO/DWp1tcEbBvqfYkxxnUlSdFPfMdssj6qAOjGM3eWg
+uSrPYO/tqH84h6mepnicWg0UilW+N59Qt+MZm87BJT2ud7FNevmCP56nVP8SOWmLNxzKM7uDrhUV4oN0X2ALsZcjgupC7vvTRPt4
+/HqQ5qtLbrCikzU8oTWbMQgkbF1A+92r4ej7W9uoUvx0iV/07dlaZdK7xDiNekfAUT6lxok2S2IaHiAC0MAayPWfPb77mea0MXe2
+SYFblPWKAEUTAink4J+xZTLQONNEA4PpqKJrRKF2Nci0qWfls6lTBSc8huL3AsnZ5VL2H7xsjkmAMhpV5UhhesVVK3O6oxzElVIZ
+hMcq8SABT6C/oah9fSPzXm/JkFKz3lXyHBQbPYA59EMUzxwHgPvnj2onZsG5n+a9qvLSYiXcOODfda8KmkQt3rL26bGQtWh63SPM
+g6GNjy08tqJwxUltVmvzuy92sWOShppUp0R8uKxzibIjrd9fLEd5Ye9R86vwmUOwxYsVXmZhYiTi0hzvWWnxzve5xlGQpM6mCOSL
+rFs3/eWQuyJuJ1pSRVu5CY5lG2/plzagFnDne255Q6GJRYIypTo4B/mtIwYbns+hpQA9r9mEq5gz3bJxbBVyx5M7y6NAu/1SWcTg
+MWNnuM1MyiT0y6zn2T4pWs017LUYupGb8Pz4ikoRuGQa5U22W1sLYAFj6bshzgiUc4Ctevbzpc+t+p1EsPT6cERZisJJ0Rl8q3yU
+5sHGqjIUPESyItZNr1rlhWI808z8KMFYf8oIC3eiksx0Ty7I2pz43wytIrCq6N4R0+inuTXt2HwIkjIdoimmR49RIYnictOOHjAR
+YnyzS+GVwYbBB+muem7UubvrPyORaK3CHvKk9L2z1t07oWF6xW9kOQ3aUWweQD9cGsI80/LQwd+rI2xeGqjltqj2fxu488f0ka53
+ExuzhpTLVIMJ2X9vpoAvhBkjiTBTzCLNQHJYQjhlHxY1idckf5uKTdwCs5Tv9D0iclqrueABzJcBZ7/AkFu4hnUM7leezaUUN/Ak
+yOSXRjjtSlzpOx97PCN+8cY6OqDZvvk47mt84RWrVV60M5lMFXOOuaJueG7hJtRpUOB7zsLuZf51nWyt3x/flXp9t5bWhfW3cLA/
+rCv5pzfaVGcragAa7HT7eRXK6xDo01WoyZtt8bVrovNQlTkdT2zCvP8l3QVTiq7hX4UP3H2uL1Qx0zj3Y880vrxm3Gk0CapnpsPy
+OFZrejDxhoRyjTsPQ5rN2p0+rjKX3UNuVoWK46iUu+TW83Ne7F3FvkrjTvgx8yLtVDHjX7/+/uV5FzDANRpNqJ1e/AQ38AhjWCUr
+uoNDdgOmW7xQXAx0EZAOOCvcqnz4nQVvA+4EUpcJSe1df7h+0bOURoGWzI7MpiPZA9WxKViqgidiIjMqQvCD3WUzyua+/paMHw4d
+1+xcum0CGKKC/wIGVQhcXX7SNP8y7DOiuJN+YaC/wm76StnwRC/n/uxfGZgFfi/5znph/PyMcdR5QdhDJQWzMkSPYAaOxbAqmlYQ
+FvyYODQ07Nir/Sj6lWm4nHoG+tAU9eT1SFy6cNlQVVs1FOOKQ9VPzvKI8PlnPCp27pBzEKlIRZBzhS8eXO7aNQ11CnAjO6JsTh8H
+dQXnq7zEEkbfx3pyhtQuJlvj8dr1qC/n0vxcjT/PypF828HSXYPnumeF+x9AK199xiJjU+DTzHmFjmo6ibCxJHBPl95nsQQ5AeNE
+2t6VHJrKbDkUo3bYhL2DItVq4nOzSH9OCDK3agYX9eCbyvlG3Ia3XjwktmTdrNr7kwBqvBhRAY9qYrlXdjWdDSKlVjhmmMLxajI0
+w+sCj4WJvekf1rdjWZhomfHGYLG/vjkaztuMVFRR253WuR+YyKxA9QyRjPU4Yz8qkvpl5iFwSeHAmUPwEu86qh30FJpT9HbPmERG
+nzNjYEJ8PzlFraFK7kkpkPKjVgOnjhITJkRWtPqyeBrSl3keJRcerdewlN/nylwLccgFl3q7HGgC9Jj89y2Ry2unj+/1LsEXNfV5
+UVc/nEJCUXXOgx9BMRBLJs/SpMJkQbrf3u3/v6jxw2ueG7bG3dwxukLw2ZB+FZ7ynX+YOROZYB1CGITgeFhWoyGFN5BxemIdnI7o
+BxEiIbagxTzoeqTnfX/En2KZNs1hWkN0ybeSxGF1ZfyzyZJatxMUffqnnzrMvXdo3oTA7rl8gjIF9eKyKKg684lzK/xab4/6vCKT
+57APX6vYiXzvQQxu+3HAMfRpxlaAvQtI2wwUhwAV+OVanTl99b192ucR67lcGaQUGsKDwPGfIW5SBOKsZLeRBakk7dB03gdOtDvM
+JbrcFuRNd0RS6BB94RtvKrofO0Gc7MNr9O3qRTubIA5rRGprmFh97gT8w5gMUSmn3eyV653dIfPeA1KRLghwiJxkbF/EcsRvwxzs
+80wkR4Ns7i7Fior9WWCy4cq2a/ZrTJjRdxQoNy5yZ89HGHhOR+kl39C2gzwQxZ2c6jOJJvo3HEpRSyQsGmdmqQ96zrAC3BUMNX6W
+k2xzD2yT8D/iLr5/Q3PYf6/bTqaV1j+8j5ayh1KYXDHke3ZL+yrnM8zjRxUajT/zQBl6roTShSFLtfxQ0L7eokec+XwdqA/MyUhW
+uRNZRkSMZZMUN5MsyOuGUIekIV3/b34KV6OilRNoP5siG6Uu3/M/Fh1BHQHyjoC1ENWThxBNHj7quJWmoBEUAu1xUtPskS6ztCHC
+OQcSbko6HMdjIMXGB/e3p/BEQSwxlHpuMcjeKMzufvSV32jwvaia8tgtB1d1E1wN+QIFbpzQ2xIk6/wIHDLHWHqYxa/bloh1FuK5
+B25Cqcchkob0Z+MfEIAYGBjvvZlFBn8oqJs5TSXpx7nwey4BqNih0X5wT/mBA2QXWoIZ/7k17xWpE8fjGVBqA4+yHiUloeJ0zAt6
+NIvX5lp2w4FOsNk1YFSMJsytUkuSvSqLjPs11bHsyI5I+MKEvdEW3V+Qqre/qu5x8TfDkHvk0zrFISrtgz1gMyeU5pVPpaZY6vFL
+xEWsMxEu1p48vy1QcHPh9xiJXbQ4h8wRyxBrK6MOgq/xMah4TBe/TBf/wXF3xHHHlK5PMX+vfcx+ZfYg02LqD8AVkFVT5SfsXvcA
+27kkMz9gNRMH7yT9bbYQOEKsn2MOHvv0KH3lcIRZa4+3NyF74fT9sy0B91X5WIWak+atwIyjvqaDr3JkkRi3S3munoC7P6F3yvBm
+EpQv4+Ark8HC7v9sFyW7UTWTVIodFzIC9OM0ti5ox25tSsJ7NlKB9Pd6XUtEVTTspRvX/c9x/PkyVhNt3pYqqbPhl6sASa3psbrL
+Zh/eLZCkewDim1ERqGfDsISjmANsV7DBuXkL8/GUJ/04xNbYbXYxk8HZX42uPI1mU8LCaoqP5wrsrMax2TCiRvl+rhuu/4ZZTrTf
+dhnBp9A56JWBPTX5Q/Ih5f5NsdNxS47SsP4dBUoj8MF5omRmfeG1i7dJ8kd98IohgdfMRlke1QReeXbJbMKn/QztLgpYM0d+WmOv
+xhigBjJCakLG5dQRoacqykW94UI63Q1+2GNgGIkC4fAYUFyJQUBR/PbB0xl997DHNxEV9m4d1vhR2yDIblkVaEOBZOjwCHISotq5
+Tmsy2l8L3cdhOEzLz16QuruCpc2eb3lsRciw0jSWvz8b+3g8ah55Q0FHwcCDfITLbon7OvMn6hvf4n1BBDH2ksIdxEffNdVHN9XF
+k55OCxADvzS+q5jk5zoiV3vJOu49KSgDyFDJotU/FTNetiGFx2YJ9id6dJAemsN/4FQPtPnNfOGYS3t9f62trXh/BXJ/dERpIg64
+lZOAcdMoUNXc5yZlqKOGErITF5bCyRCXfe5H3bSqGKjkPMFqYwhuzMJmdAcVFQLy+m8P7C5ZF/tumbyGNbtY3FYPZfQ7z8Jk8k4X
+t/0YsGpy/oyJz8snbTI9WatN1uOo/9EJ2Q4gcSaOA1b2GzENQVtzFR3HfqAO9Vxa3G6EQ+Alg05DBwt1nUmtVxKrR38P7adpZv1u
+lYjq864xA37Ikeuq7TfeTxw2G1y7kzlG90xPGsvOxXgosnU5hFHUvCSIoa4jURdLcLIPu8WQY+Z7scTeyFooosPJzDaE+S8uQJTl
+7Q+T17fO23aTaha+36NG9uai3hk+5pELBfwnlbCZ9Pv9hxg+kCkya28ZRvL0NWJiAKSBSjjf/jtCIiE3SK6hH5rw2kMyMUvuuW7J
+z4jEdehkQFREgwzqHdHecOVWdPtqVwBbYGlVotzbsp88SxMLIiWi/361hgREllOkNJPWR8a5Mn3Q/Vw2WE1EPmrsEfEvx+2veM/V
+dDxPlvOWxQcRBRgVPhBmlQ20v2CQW1Z8BSjtw0Lr5GSYGYYG8CjfK7p+Z8mm1vv0ko1bdz2pNZpWE0Caj8PdC0NL3kgII2Uk/jxH
+OtMEAM1huKJLnGEYx4HDPWCbba4fkd296Lr9U14Q0Q6e/xNMpuFBmKkG3Sz1aiKx7CcBq54fQHWs01TroBKR/mpmh9THKucb9Em2
+mC03LgKsEDWQK1P4W4T2WR+K41WsO8H+NjIT6aCF4o49Vi1qAR0rcuWG11E8Qxk5e/zRG6p2H9x0kOjl9P0AvG8DFLp3lg/PfUjr
+myK+kQF3kbFENSocte7XlhD4cKw7m6+AaqGOV5mRNEdWgtpJy8slTCEKd2O49FCllWzBKLJ8zPVTlEvBkmDjYjpSEcJ3Jja8hnAn
+Y/f9Rk16ZeFT4cOYE2pYEtFQIVlKoNUOne628geOssuo/H/vrMwfTVIphfxtEgk/41siF1ZG3DUgA0quctApXcUGnaHQYlCnCgqz
+71jbtTgDqXLXkq2pDQ7vGLQNxLVXaMmBH7FnxUPakqg+QbWBaxWsIOnGK5xnQcXtotn4EhwGC8n2uygSo4RjUomt735rKwrbQsLM
+7+VqSryr8+uqUku3zspGRqJzaWrZil9k6cdPTD1wWqPOfAnWpJrdHjRjh3YNrhJBMBOiL2AL1HcGVVdGixuFyBrXVatkdQzxXI9f
+3On9B+gC/zK0Uxd5AmK2Z4nyGC0H1Uiu1e91pLiBc+MG9QrdOH2JQMZswRpA5M+g0aU/oNZ1acg6gf2uxkaODGSo/yA/0r9B3jwu
+2UT03hI5PyHxyTfugmiFZhnKgErNhs8KI8DjY0H3k9qD6e7LiQ0D2q60a5rMWuVM9KNHff41wkR3mcLjtt55La6KwTrtrV/dl8zv
+8uN+9RtlgvjEf956DWC4makxfz4TavJWskfEJ7yxMaDraObaghB9I/K0lbXoyJZR3bmIxGzQtgm+L8UtLsxvBx4GbZZ4um4/D6lY
+G7x/mCyF6iiRhQrlIyyUzrFW7z9Nz+YMrfnYZ9eUnO0zLTs0uSn4p/6pE4tNGVUvrU2PV4EkUMUaOEl9WzAG30ojN3YhZ8iLWg8E
+8idChb78Jqa8pM7kolSsfTLv3FUW90+NC6JKJmS3PhNmL3u9wkU5goyEq7BOikII/68t5STcGoraloBt92SV1Tu5lG+icIJCFi/i
+qOJ0/+Tuh92xumWy31PQA8YmDno2VyDQ8XwpSiPwBJYDnD8j6SvtzCM3ArAc2AeVuXE201WdnGikbKO1gs9yJBt8ynaqDfrrxHzp
+AeXS8dqSWRhxRJ+DBGlmOp20uRYsVLbcVP82hmK4KqMNDOYFDueozdaw9+TGBXiDriUbiyvB/IbzPd01zDfFOBoRYZFzAs5qQ2hW
+N+1Fp+Emuej28+lGP91H9pJncNRClc2r5B+zSBLmoEaxVrdDiATjGiz/2Ew3myeNMaAn7uSs169eTu4YnkXHKdJjlmhtuWnRfX9v
+VuQ/BJ5iAAmnKWgrsqP59U+zhbHDy0IqUCYkc7GGpZq0Qb3Ew6DXulQRaRKDCaoszOttSQsJScvbclz40zPfaS2q7HOGrEQZs4nY
+E6sfZJL3rQy97GzvCHDPCUCse8xTFP9hz45hXmyTDMBRKyVmABkyyR7Q3c8t+lFXMznDpVNzknzuD+S86QTeyNKR2Qe4Tl07s238
+vDAaXi5/QZIy6OPAbQcUYVRl5YvRpvEEXpxlRCMLZq2Q3gICe8cLo10/TIqGhGndW4RWph0EmV8ZGff6N4hLF7o7s/p9NWoBuh8f
+CWhP55FIkPFuSPSpS6vTt87rnNIQg+IZb4PvRDJW0g7CbjCRo8v74OZpaHHaj0mRNPk7X4JhHg5lvIgouSIEx5ii8sL5Qt3O8NN2
+eohnj2U+sg6yqMbtrvEf2YDAmt80zgk8mEcAsMdZ/E0KSO+djlW3sB8mS9o2pq4YV9yZLlgkkqjp6JFuAiNs2JgGo82+NkItgF/5
+/oCRCDWEBr2eYY17wiyrNGq8ccZdXvVm2BUYpSb/EiTo/j4mFCmKw80TmaVDQAY1z6woP45ed0mq3ibjt2ItphHmUSwGaxNs3Ges
+2BPvuN7EAPkFuJ6u3YJKIs1BX4gTmyZjTXEDjGzFY+9e8gy/rhOO1MmGosFqUtS9ZNwywh+GdpEH5bvHImd45+W7hx/Yk3ukqUbo
+GiTSEZ2gCHZPKG9O7fDLnM9cyGMp6TnnHyak13aL/iB2ecHuK0m29dYw1gMXI3zAt9VbZnx0GAvuTgtlPfuG2jVX+IAqEEI0n8df
+vMcYyhmtgX74uW+xIeyhesr/m/YNgfpgjhhWKx8PayEgOlKBVwC9W4Ao0Cu77ox0e4QYcoXoa0xykUfF+ss2EkpdMtdX/n5y6jMO
+o9MAQ2SA+bYeXGhyrhfpLet/8zvxheYoOW1ZaAmaz4n1rETG+yAdX0ElXFCJL1GBDci+HqmSqCGEyN8w9k8vgewN4cTs5vb4lRz4
+Sn+LB7k0Px/Jxt72oYdi1viuAtEVc7Gic+whEfgVEi2AjdMSNht+CP43COIa2H2JoRZs2tp3YGDlf1ykuo1thcUixpDKfW6/VQTP
+y+VdkRGUWY9qeVBRH03GrTMhUP03qfTuB9DYsSwcA+pcLoMTzur6D8aS+ILgbYYMaf1vqVBNcBj8sk/MlaG4D4M9imLvKrmbkiTw
+nPevq+rmyOnbDlv3hikpkZ4odFHKk8NV3U5tYC5Tog3q3ScSxY1oK6Eh21YNlzqBeGrjnxIOrPjheK32IYkDNwKE0UyDNVJVidZN
+Yw1cklevdadcO04f+F23jKqxW78i0t7bF87pf19GJTZRdYL5p81x3OtCWLH9m/t6JnOUnfn0KeTUVSjdXAH3SEIxgDJkcQNPgEi6
+8fE5Bx8U0hEEBvRnSVx8JMkj8TkLZYV5suz9oXnpsJ97D4dEchVG7h+kQ3pjke3iNSuvxId7EOyDh8o5jZYc69Em6VXBPrD7sIlN
+ookA2vCuHaU9pIYTpjbvfTNzs/K6608fCogmafxQmxAZUsWD38FWcPMcMTDuCoRHvgIUhdEkYJIjz7L16gW5hVQpuClRk2/x+FUS
+tE7AHF1O2igqNtcx2CrEPthzyHVQrLwWfekMYUyEFW2kWa9yVBelwS/8CGXv4n9yC0iOKWew0GO/FoD8kpRiwlIltAvsUGOyxGsE
+OcxiimC+y41oFvqxxEd/IgVANHItRlu3r+YZZ/ekTlpwftTkEVYt3ro+LH8OGQr981VAQStErPuDefTgRUhI7MQgdPAM1/ZzbQta
+AgXHIQ3rc7zAxiunwdmHg+xrJeMyemQYdAlAE9xLHqbJruFLiBxOoWp7cE+3xskdsQhdZF/o2oJIkSdPyNoHrIp3QYeK/SbHOlQk
+x3N9JaGpCzqneCZYs7hirKJWvUaCbPQZuEdgXzwNpoDhQO5WFnyXGeuCxBSGad00/hXGuWVhb4tmgKhuDe3o9SpHdWXgO034WiAH
+XYcfJrc55hKxfQsBK0xoviLCDaRbUI5DvJbAg31DN1sPuw+aIv8lxoqsdmRy4uZi78+h4lb9MT6lB22zeRrIUYF69F77SVtViZNu
+boJ2bZxKgcL3YDLrFwNLY2IRo8P4vQfzhnxJMdOJ2DXMeD0XP4Uu1RZz++4mlf+g4S53RdeDMEBLVZZvDXL8htCB3SE+dTNIlzZm
+APRxe3/D4TCxbNdHQAlQX6sgSYYcyZx4mp/BaTBMw+6eBiJ1fmccVBgd+bLP7WPJ4axITEOP0EjRtdXomp+RPJyJ+7jyPDP0l7MC
+NpAPdUloecEIOv4RnS469PJwZyZ5kC9GYWk+lXXaYNyQVIMfMpLVaahCnsjoUHoI9G/2XrLTacDxuudAE/xPIqtqNZSmI5YSorvd
+CjEc9qB4EJrLgjgRSYeb/p4vcQVs9l9ecZgcAf9JtyjMsJb+F9AzOhq+jzlEJS/ngvml1ctoJdgQsNjSJve7vXMuEbU7J4waE5pD
+0/uJZ87Tjokkr01yIh/UPKAfNgcIHoWnMhjbPIyOEnpAyJrdYq0OZbAvrcIP/dHFrycQiXhVnWq9iShvBaVNxMtnbHUPcUKA207E
+4blmK3a1Fy85EMTdnrNRHjgFB0u1Vn1iA2/z94ReV8Yn7AWxF2bgR9uv8c0FrJhrIo0hO+HtB6xz9kH3I+p25WqQNijdIYLHg0nD
++ZFI5iCup0YCW9Os9oYeyZuMbrdl+2Zs+11KeZbbjbPuGUTriBEfwZx38wPtbdB6VRiaZzU/+65ST3qxLswC4CO/sKIep4uaDwB7
+BBbxn2wFT5vYnDS+PiOsnGsDJ2bqlFj+8kBZEVcuisqnWFQI+jyE/WzDhNX8HvOKniSRI9KRNHU2h3FGF8TcvOEs93t5hehGLgSk
+2M7sDmHgPCAa7lTBCFq5ykNy94gXZ1ZYAHBcQZDL3bQUhAG4F0/vNDvH5D7GuotZg7nnIxITJ6b/Bu1wVPPyFk0UKd4q5+pLYPS4
+AVxyRdjBjHaW2+dkXvcaq2H/gqFY2gnLyZnESPu71cM0zSeAvw8zfyxtU3/wnU7GexdgCW2zV3i8BV87uOyOvwo/eeeE9FDNnCcd
+nLJ5rAKuBFmoF9k5skztERyY5dtYNYU7Ixut50Eg43pVkH5tWbxiE3WryntRymVZvkrMytvoJSrK/AV1sGLqO5ZUyXY8N62V3y9u
+eXVy3CkvjwjC8U2mPUQMurW7DhKwHBBK2Y26GaKgyf/J0iovjhe/2K8bWjxFclPv3o+IarrroTJ7+5ccqW3lwCIWPUZXGnuztbiP
+TR4uVSLQJyO12/uaaq6dcWqbz0S3J2G+KjLvkI3fDSPtX3siMFwYlgANEsMlKxn6JQQYOtzVRNiBRXl9s2jqT03Og3ITnnP7wkIi
+EF6QjoQ72p9otPpm8zmrIODLo2wKdTyNDONDKk2h6DdBwZ/sWJ+Q55LBR6Esz9blE8lPuxB18/3e9AoVMQOUiRsNAM5JtoWDWijB
+0/y26h3vSS/VnOrMGxtEYV9h3YQCxS/+MxMNT5/CeSXYwxAjgsbdlA+dKG3eTpZat3Cs1/Tp4gITELtKAYwC+IIM7+oUs16r/edP
+HiwzAMdABt9HySXx9SMSJD0c/C94uUxccPYtIJCSJNjX6ZT2mHwj0N9GhE2coo10sdCNe4/vNUOj3k1+j8zMVG5yD1YuNdMFhmWE
+gvQyiRAnnHcR8L0UJIxtVjQgHhXmR4thD55C5af3uvNA5jln/5781xYFOxB9EFOPiQ51wYQuKseW9KPof+fKx5nqWSzH9SqqNdaO
+qq08KQHkPBuKkjfqGbRB3NIDTbeRxM+ykab+vRcKVPXdti9NYNQtelwebKaUE1P3qNGRiQDUVNoN1brQzQAyxAnVRx/WbssI10zG
+V/odJKsXe38zbxMe7WbhNeuKsPh73tr2OapDsUH4/fOUJ9iBcfqD+8V+85MP5nIt7AV1qL4cPgJt6Jd6fNZ2fl7rmzUf+AIv58j9
+sp8aaIf1zwTLil9M1XChr4MWWnVISDCLHltcb9FN/3u9Mn9swkh4cHAnGzSTB55OYMgHe3rhj7gPfZjZEJnPH1ZwFghyz1/y9Sb5
+cjEjpO0QxDMYHNAakbokj4e7HSeEXhc51rf4jCP28ld3RJGjmPcplCPN/21OELIGEwMBP9VMfQnnZIc7907NBrEAPQBxU12qAwa4
+pps+q0SKNRRTggQZHi97aDesfrH1OXX1eZxBExlfYga+56N1USZPhbbtZNg4CQ2fORWSdmK8MgjScnlSNrK1lbu2N2JXG7gj8ILR
+SM96AWXLDC7/NYawJxhY6b6ONILdNWGCEO0V9r72oenu38wPhE4d2JZVCRZLn1Fjmhfm3EqIMMX5PuOtUC9bgpThY843CUXdd3qO
+IxA8myDVudStppD5YSNI6r+4bH2/gRVCmubCDS+Mw3lbGyrOcgBhnKUWNMV4QTwr5oxNxdYkz6FogM1caM7IWCR5j+s7b8T+SmA+
+9XxogHoU+UfUhmQSyY5aVdOniEOzWe2b4g5pruogqEiKNiHnZnq6uHlPrPi8xaOdboOQqKVtZpLwfRzAz6eVCG+iopHb6Qhc3R7X
+qs0feMFGJj39FZ4enlSD7dzZ/Jf0NCc9d/b6nLvxAGFM6rFdP3bv42U6nLHVOmoswKTJBX2ZWKlRZEDCvthXgRh8Twq6rz50Fzhx
+rr/rn+P936QF/WUzCeHs/jVIw1gVAOzF3DBOhS0RDnb8kr9wd+IHZm5Dq51Q+6gUP5M4sKWk+XnZ20OGP13CFG8+6PEb1d3AJCFV
+1bAwxQ35c3/78ZF/CLx/PChOfPB4zd4sJ6yOlCyRFfwymFwmRvnn3k6E2yDhcG0POiCCLVbUViVMmGQYUSzSa1aDG+fZGU3NkBus
+F6d3V8ZmYwb5qe8LwKYa/BAgkP6KU1RIBEMAr+ne1ENOwoZ/0sx1H4J2NYdMtn9t4O5eAze7nFaKyFCyFzmxfua9r1j5URMce3eH
+tNWebbhnzGLyfLaIRagdYz3R07sTbxpZ+8E4y+qOCOSkA7WXrM4VlOGvfkulgnxAlOYr+SnVEy95pFg0TsA+qBKiSBoBExE/YIFP
+M8ytwdPxQMX89fTefi0VxhMVSI+a83v9D1MxWJ+dL0OKym2szDOMUESA6tKDoqFKmGHRPkQo8FFy3i9z8YWEVxpFyqUYkgVnpyG4
+3nCVmp6GPZmRJUPglAuY1i7iu7qNgM0SiNddBl0knapEu5iJiLYnu7QLJfaKMdLjc3lNhILKWinKNWWrSY30mX/YeQOVWKO3KpS6
+HyeQPBrd1SZohtwt0Us21LCPATxIsFdY5pLKtigKlMXcMQoJ5iQy/Ms34dTtmiA5iCuuLH3YsdCIG9WZuvlFuA83wHDZ5ojZbp9I
++O9CEmbctneNsxkAJwbc+pVKhGcNjudBNKAWujWY8phovIZN8dHRtWldZJ7qVi5m1a4BDeP0fla5yFgd6S3iE02778RxU/B2is4D
+Q18qNwfBVwgvCFI8xF9lKONrJiGtOQ7bAo0V5Bi54/tTSlNB8/tQBUGydO+SRwtEZtnjpfEJbSEFLswmbHfbJDPHSbOQOJXp90ad
+qo/bMKyAkk3Qmkj3c8WwGzIx8jMZFYZxHb7P1t5hocozlDfbv2wJ8pLQxk77Udw91vaZwHpB2UMFoeCbV3/7BjcuS1mWZQ6DN529
+L4AwmxfOot+vMpNQgehYBykdI8KyLUxaFxQ5UhMoL4sxF7qz52dpF5e6lmLg70rzejqd0eRr+hCdrrFm7Nwf52tMmLBbWhfGEmPo
+abzEBpmF0fdTrxcCFJaZDGPEWhYHFQDchwqHMXz0rBaxWQodqdeLHCmu8dOwFJgHiCSNrGyMiIaM2is+ffufCf1GOkZ0e10e4tbh
+ifz/vuvmyPotciqK2I9QqUOLWLWO8g54cHQKPyR4ymFlL5lN9HKBxfmWeJF4qadJZXjE6zjHAkchrdYz7/Q20Bl1KUrMp46vS6qR
+pgudorTa5kYPlkiVeckNkY1Ql7fec9P8Fwm8wGkafRF/8ZWSCdBX3nGC/yIbKoXWZc5wP8BygbGY3qmB/4sqBbq6JW+WXZfbHicr
+7T4so8OPWsvAZtljEiPV9xkq+jz1UNvnOPXmTnALqW66iiF2yO0Nz8mK2iWLy0LH8RNzTACsMEnRBwgaMRdiQYWnZnvAtYgNOaG8
+xYD58eot3CheTH2U4Zy/zphhTG6nuUrJfLYRT6gRTOBcDQXemNqCPwphU+kr7pr4znHCiGH9Cvp+A6lN4Cqa5P3Gzm8nwkOBdO95
+EpJS71qRMDKOdn03AzRkAWMOgoMoWtd9/3KDyugJKr4EKz0l6LoAqaIexRtf4m1VAabOAuSLcGpsi/izqGSe5Q3ZP4hjb8oFEkmm
+zWEPzetIyKnw+l4bLd5rwv1YOAvqLKPnrsUGpgT9Ei1aoS0cUiDBlGsaJH+1NWfDD2m1991psV7EuoFKzeNAxKLRDdt1vJVcd8oj
+0xRn6PvHse6PoO4fL3IQQXUUMZ8N6K9YmwWTWubiLrH1y0oXVCxwUolB8jNFDF54Pb74SACkHG5gtk79TfP6VIXZ2g7rbbFgc5vo
+63vo9L0yYTUznIhkNt2aVv/DZ8Z3THdh+OQaRXtb2TFzXfHdtlkQ2lG+UQxF5YFEW1TcxmsKHwbQV7wrAfWnVAn7hZGfH/W7Ijrm
+sMxr3c0HNdArZuQAjP0HaUkLpLSu4ZwNG0anH4DZEsIeYmpp1NCqGSFyEqLZTevY+z3sOXdN5P7ugR+/Mv48XShtrwlNYnVTe9+j
+OFN4lyTD0pSXXvfVmoR5HZZd+9qzhjHLsOUH1iaFK5oCweLK+Qm2D4jYigFBB56kDD7cDQoHjUeQZpeTeWvN5krxPDUH2slJ4dHg
+R1eWUjzDw9HYKHHEVr0NWQVufyJj9b6GrTHvJbNzMD5PVwBVnPMSy9dtKmZd11l62A/TxTEI0mvkcmQRP577WUsLpDgHm7v7mSyf
+b1EwXwxs/4LkHevtWLiRc48nkLxlzyhSHWAb1DPENTY3
+</script>
 
 <script>
 (function () {
   var root = document.documentElement;
+  var app = document.getElementById('app');
+  var form = document.getElementById('login-form');
+  var userEl = document.getElementById('login-user');
+  var passEl = document.getElementById('login-pass');
+  var errEl = document.getElementById('login-error');
+  var btn = document.getElementById('login-submit');
+  var PAYLOAD = document.getElementById('payload').textContent.replace(/\s+/g, '');
+  var KEY_NAME = 'af_session_key';
+  var ITER = 250000;
   var titles = {
+    locked: 'AquaFunded search audit: sign in',
     hub: 'AquaFunded search audit: SEM and SEO',
     sem: 'SEM audit: AquaFunded Google Ads audit and roadmap',
     seo: 'SEO analysis: AquaFunded organic search performance'
   };
+
+  function fromB64(s) {
+    var b = atob(s), a = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return a;
+  }
+  function toB64(buf) {
+    var a = new Uint8Array(buf), s = '';
+    for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
+    return btoa(s);
+  }
+  function parts() {
+    var d = fromB64(PAYLOAD);
+    return { salt: d.slice(0, 16), iv: d.slice(16, 28), ct: d.slice(28) };
+  }
+  function deriveKey(user, pass, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(user.trim().toLowerCase() + '\u0000' + pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      });
+  }
+  function unlock(key) {
+    var p = parts();
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: p.iv }, key, p.ct).then(function (pt) {
+      app.innerHTML = new TextDecoder().decode(pt);
+      root.setAttribute('data-auth', 'open');
+      route();
+      return key;
+    });
+  }
+
   function viewFor(h) {
     if (h === 'sem' || h.indexOf('sem-') === 0) return 'sem';
     if (h === 'seo' || h.indexOf('seo-') === 0) return 'seo';
     return 'hub';
   }
   function route() {
+    if (root.getAttribute('data-auth') !== 'open') { document.title = titles.locked; return; }
     var h = decodeURIComponent(location.hash.slice(1));
     var view = viewFor(h);
     root.setAttribute('data-view', view);
@@ -882,6 +1140,61 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 56px;font-size:13px;color:va
     if (target) { target.scrollIntoView(); }
   }
   window.addEventListener('hashchange', route);
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.hidden = false;
+  }
+  function secureOk() {
+    return window.crypto && window.crypto.subtle;
+  }
+
+  if (!secureOk()) {
+    showError('This page needs a secure (https) connection to open. Please use the https address.');
+    btn.disabled = true;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!secureOk()) return;
+    errEl.hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Signing in';
+    var p = parts();
+    deriveKey(userEl.value, passEl.value, p.salt)
+      .then(unlock)
+      .then(function (key) {
+        return crypto.subtle.exportKey('raw', key).then(function (raw) {
+          try { sessionStorage.setItem(KEY_NAME, toB64(raw)); } catch (x) {}
+        });
+      })
+      .then(function () { passEl.value = ''; userEl.value = ''; })
+      .catch(function () {
+        showError('The login or password is incorrect. Check both and try again.');
+        window.setTimeout(function () { btn.disabled = false; btn.textContent = 'Sign in'; passEl.focus(); }, 1000);
+        return;
+      });
+  });
+
+  app.addEventListener('click', function () {});
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.id === 'signout') {
+      try { sessionStorage.removeItem(KEY_NAME); } catch (x) {}
+      history.replaceState(null, '', location.pathname + location.search);
+      location.reload();
+    }
+  });
+
+  if (secureOk()) {
+    var saved = null;
+    try { saved = sessionStorage.getItem(KEY_NAME); } catch (x) {}
+    if (saved) {
+      crypto.subtle.importKey('raw', fromB64(saved), { name: 'AES-GCM' }, true, ['decrypt'])
+        .then(unlock)
+        .catch(function () { try { sessionStorage.removeItem(KEY_NAME); } catch (x) {} });
+    }
+  }
   route();
 })();
 </script>
