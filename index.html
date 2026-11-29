@@ -5,29 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<title>AquaFunded search audit hub: SEM and SEO</title>
-<meta name="description" content="Entry point to the AquaFunded paid search (Google Ads) audit and the organic search (SEO) analysis, prepared 28 Nov 2026.">
+<title>AquaFunded search audit: SEM and SEO</title>
+<meta name="description" content="AquaFunded paid search (Google Ads) audit and organic search (SEO) analysis, prepared 28 Nov 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<style>
+:root{
+  --bg-page:#f4f6f9;
+  --bg-surface:#ffffff;
+  --bg-selected:#071324;
+  --accent-primary:#155eef;
+  --accent-primary-hover:#0f4ac7;
+  --accent-promo:#f59e0b;
+  --text-primary:#0f172a;
+  --text-secondary:#475569;
+  --text-inverse:#ffffff;
+  --text-inverse-muted:#cbd5e1;
+  --border-subtle:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --radius-card:20px;
+  --radius-inner:16px;
+  --radius-pill:9999px;
+  --shadow-card:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04);
+  --font:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-primary);text-underline-offset:3px}
+a:hover{color:var(--accent-primary-hover)}
+:focus-visible{outline:3px solid var(--accent-primary);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--bg-selected);color:var(--text-inverse);padding:10px 16px;border-radius:var(--radius-pill);z-index:100;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+/* top navigation */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(244,246,249,.92);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--border-subtle)}
+.topbar-in{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--text-primary)}
+.wordmark{font-size:14px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.topbar a.link{color:var(--text-secondary);font-size:14px;font-weight:500;text-decoration:none;padding:8px 10px;border-radius:var(--radius-pill)}
+.topbar a.link:hover{color:var(--text-primary);background:var(--border-subtle)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:var(--radius-pill);background:var(--accent-primary);color:var(--text-inverse);font-size:14px;font-weight:600;text-decoration:none;border:0}
+.btn:hover{background:var(--accent-primary-hover);color:var(--text-inverse)}
+
+/* layout */
+main{max-width:960px;margin:0 auto;padding:40px 20px 80px;display:flex;flex-direction:column;gap:28px}
+.hero{padding:24px 0 8px}
+.hero h1{margin:14px 0 12px;font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance;max-width:20ch}
+.hero p{margin:0;max-width:62ch;color:var(--text-secondary);text-wrap:pretty}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:28px;box-shadow:var(--shadow-card)}
+.card h2{margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.card h3{margin:26px 0 10px;font-size:17px;font-weight:600}
+.lead{margin:0 0 20px;max-width:70ch;text-wrap:pretty}
+.note{margin:18px 0 0;max-width:70ch;font-size:14px;line-height:1.55;color:var(--text-secondary)}
+.part{margin:16px 0 -12px;font-size:14px;font-weight:600;color:var(--text-secondary)}
+ul.b{margin:0;padding-left:22px;max-width:74ch}
+ul.b li{margin-bottom:12px;text-wrap:pretty}
+ul.b li:last-child{margin-bottom:0}
+
+/* pills */
+.pill{display:inline-block;border-radius:var(--radius-pill);padding:2px 11px;font-size:12px;font-weight:600;line-height:1.6;border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);white-space:nowrap}
+.pill.nav{background:var(--bg-selected);border-color:var(--bg-selected);color:var(--text-inverse)}
+.pill.warn{background:var(--accent-promo);border-color:var(--accent-promo);color:var(--bg-selected)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}
+.chips .t{font-size:13px;font-weight:600;color:var(--text-secondary);margin-right:4px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.stat{border:1px solid var(--border-subtle);border-radius:var(--radius-inner);padding:16px;background:var(--bg-surface)}
+.stat .l{font-size:13px;font-weight:600;color:var(--text-secondary)}
+.stat .v{margin-top:6px;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .s{margin-top:8px;font-size:13px;line-height:1.45;color:var(--text-secondary)}
+.stat.sel{background:var(--bg-selected);border-color:var(--bg-selected)}
+.stat.sel .l{color:var(--text-inverse-muted)}
+.stat.sel .v{color:var(--text-inverse)}
+.stat.sel .s{color:#e2e8f0}
+
+/* tables */
+.scroll{overflow-x:auto;margin:0 0 20px;-webkit-overflow-scrolling:touch}
+table.t{width:100%;min-width:620px;border-collapse:collapse;font-size:14px;line-height:1.5}
+table.t caption{text-align:left;font-size:13px;color:var(--text-secondary);padding:0 0 8px}
+table.t th{text-align:left;font-weight:600;font-size:13px;color:var(--text-secondary);padding:10px 10px;border-bottom:1px solid var(--border-strong);white-space:nowrap}
+table.t td{padding:12px 10px;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+table.t .n{text-align:right;font-variant-numeric:tabular-nums}
+table.wide{min-width:760px}
+
+/* roadmap diagram */
+ol.phases{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+ol.phases>li{position:relative;display:flex;flex-direction:column}
+ol.phases>li:not(:last-child)::after{content:"\203A";position:absolute;right:-16px;top:56px;width:12px;text-align:center;font-size:22px;line-height:1;color:var(--text-secondary)}
+.ph{flex:1;border:1px solid var(--border-subtle);border-radius:var(--radius-inner);padding:16px;background:var(--bg-surface);display:flex;flex-direction:column;gap:6px}
+.ph .n{font-size:17px;font-weight:600}
+.ph .w{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.ph .d{font-size:14px;line-height:1.5}
+.ph.sel{background:var(--bg-selected);border-color:var(--bg-selected);color:var(--text-inverse)}
+.ph.sel .w{color:var(--text-inverse-muted)}
+.ph.sel .d{color:#e2e8f0}
+.ph .pill{align-self:flex-start}
+.stem{width:1px;height:18px;background:#94a3b8;margin:0 auto}
+.dia{width:13px;height:13px;border:2px solid var(--bg-selected);background:var(--bg-surface);transform:rotate(45deg);margin:5px auto 12px}
+.gate{text-align:center;font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.gate b{display:block;color:var(--text-primary);font-size:14px;font-weight:600;margin-bottom:2px}
+
+/* phase detail */
+.pb{border:1px solid var(--border-subtle);border-radius:var(--radius-inner);padding:20px;margin-bottom:12px}
+.pb:last-child{margin-bottom:0}
+.pb .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pb .hd b{font-size:17px;font-weight:600}
+.pb .hd .wk{font-size:14px;color:var(--text-secondary)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--border-subtle);font-size:15px;line-height:1.6}
+.row .k{font-size:13px;font-weight:600;color:var(--text-secondary);padding-top:1px}
+
+/* checklist */
+.checks{list-style:none;margin:8px 0 0;padding:0}
+.checks li{border-top:1px solid var(--border-subtle)}
+.checks li:last-child{border-bottom:1px solid var(--border-subtle)}
+.checks label{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;cursor:pointer;min-height:44px}
+.checks input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent-primary)}
+.checks input:checked+span{color:var(--text-secondary);text-decoration:line-through}
+
+footer{max-width:960px;margin:0 auto;padding:0 20px 56px;font-size:13px;color:var(--text-secondary)}
+
+/* responsive */
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  ol.phases{grid-template-columns:1fr;gap:14px}
+  ol.phases>li:not(:last-child)::after{display:none}
+  ol.phases>li{flex-direction:row;gap:14px;align-items:stretch}
+  ol.phases>li>.ph{flex:1.2}
+  ol.phases>li>.g{flex:1;display:flex;flex-direction:row;align-items:center;gap:12px}
+  .g .stem{display:none}
+  .g .dia{margin:0 4px;flex:none}
+  .g .gate{text-align:left}
+}
+@media (max-width:620px){
+  main{padding-top:24px;gap:20px}
+  .card{padding:20px;border-radius:18px}
+  .stats{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+  .topbar a.link{display:none}
+  ol.phases>li{flex-direction:column}
+  .g{padding-left:4px}
+}
+
+/* print */
+@media print{
+  body{background:#fff}
+  .topbar,.skip,.btn{display:none}
+  main{padding-top:0}
+  .card{box-shadow:none;break-inside:auto}
+  .pb,.stat,.ph,table.t tr{break-inside:avoid}
+  .scroll{overflow:visible}
+  a{color:inherit}
+}
+
+/* hub and shared additions */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--text-secondary);margin:0 0 4px}
+.crumbs a{color:var(--text-secondary)}
+.crumbs a:hover{color:var(--accent-primary)}
+.topbar a.link[aria-current="page"]{color:var(--text-primary);background:var(--border-subtle)}
+.gateways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.gw{display:flex;flex-direction:column;gap:16px}
+.gw h2{margin:0;font-size:26px;letter-spacing:-.02em}
+.gw .meta{font-size:13px;color:var(--text-secondary);margin-top:-8px}
+.gw .sum{margin:0;text-wrap:pretty}
+.gw .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gw .mini .stat{padding:12px}
+.gw .mini .stat .v{font-size:22px}
+.gw .mini .stat .s{font-size:12px}
+.gw .inside{font-size:14px;font-weight:600;color:var(--text-secondary);margin:4px 0 -4px}
+.gw ul.b{font-size:15px}
+.gw ul.b li{margin-bottom:8px}
+.gw .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding-top:8px}
+.textlink{font-weight:600;font-size:14px}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini-card{border:1px solid var(--border-subtle);border-radius:var(--radius-inner);padding:18px;background:var(--bg-surface)}
+.mini-card h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.mini-card p{margin:0;font-size:15px;line-height:1.55;text-wrap:pretty}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols3 .mini-card ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.55}
+.cols3 .mini-card li{margin-bottom:8px}
+.cols3 .mini-card li:last-child{margin-bottom:0}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.ap{border:1px solid var(--border-subtle);border-radius:var(--radius-inner);padding:16px;background:var(--bg-surface);display:flex;flex-direction:column;gap:8px}
+.ap .g{font-size:16px;line-height:1.3;font-weight:600}
+.ap .w{font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.ap ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.ap li{margin-bottom:6px}
+.ap .t{margin-top:auto;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:13px;line-height:1.45;font-weight:600}
+.ap.sel{background:var(--bg-selected);border-color:var(--bg-selected);color:var(--text-inverse)}
+.ap.sel .w{color:var(--text-inverse-muted)}
+.ap.sel .t{border-top-color:#334155}
+.pager{max-width:960px;margin:0 auto;padding:0 20px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:820px){
+  .gateways,.cols3{grid-template-columns:1fr}
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .gw .mini,.twocol,.plans{grid-template-columns:1fr}
+}
+@media print{
+  .pager{display:none}
+  .ap,.mini-card{break-inside:avoid}
+}
+
+.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.stats.four{grid-template-columns:1fr}}
+
+
+/* single-file additions */
+.pane{display:flex;flex-direction:column;gap:28px;padding-top:40px;margin-top:12px;border-top:1px solid var(--border-strong)}
+#top-pane{display:flex;flex-direction:column;gap:28px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 0}
+.subnav a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--bg-surface);color:var(--text-primary);font-size:13px;font-weight:500;text-decoration:none}
+.subnav a:hover{border-color:var(--bg-selected);color:var(--text-primary)}
+.pane .pager{padding:0;margin:0;max-width:none}
+@media print{.subnav{display:none}.pane{border-top:0;break-before:page}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html" aria-label="AquaFunded audit hub">
+    <a class="brand" href="#top" aria-label="AquaFunded audit hub, top of page">
       <span class="wordmark">AquaFunded</span>
       <span class="pill nav">Audit hub</span>
     </a>
-    <a class="link" href="sem.html">SEM audit</a>
-    <a class="link" href="seo.html">SEO analysis</a>
+    <a class="link" href="#sem">SEM audit</a>
+    <a class="link" href="#seo">SEO analysis</a>
     <a class="btn" href="#audits">Open an audit</a>
   </div>
 </header>
 
 <main id="main">
+<div id="top-pane">
   <section class="hero" id="top" aria-labelledby="title">
     <span class="pill">Prepared 28 Nov 2026</span>
     <h1 id="title">Search audit: paid and organic</h1>
@@ -53,8 +269,8 @@
         <li>A 90-day roadmap in four phases, each locked behind a gate</li>
       </ul>
       <div class="actions">
-        <a class="btn" href="sem.html">Open the SEM audit</a>
-        <a class="textlink" href="sem.html#roadmap">Jump to the roadmap</a>
+        <a class="btn" href="#sem">Open the SEM audit</a>
+        <a class="textlink" href="#sem-roadmap">Jump to the roadmap</a>
       </div>
     </article>
 
@@ -75,8 +291,8 @@
         <li>YouTube, content and community plans, plus topic ideas</li>
       </ul>
       <div class="actions">
-        <a class="btn" href="seo.html">Open the SEO analysis</a>
-        <a class="textlink" href="seo.html#attack-plan">Jump to the attack plan</a>
+        <a class="btn" href="#seo">Open the SEO analysis</a>
+        <a class="textlink" href="#seo-attack-plan">Jump to the attack plan</a>
       </div>
     </article>
 
@@ -113,10 +329,528 @@
       <li>Recommendations are drafts. Each lists what to check before it is applied.</li>
     </ul>
   </section>
+</div>
+
+<div class="pane" id="sem">
+  <section class="hero" id="sem-top" aria-labelledby="sem-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Audit hub</a><span aria-hidden="true">/</span><span>SEM: Google Ads</span></nav>
+    <span class="pill">1 Jul to 30 Sep 2026</span>
+    <h1 id="sem-title">SEM audit: Google Ads and 90-day roadmap</h1>
+    <p>The account spent $221.5k at a reported $20.09 per conversion, but the conversion setup behind that number cannot be trusted yet. This report covers what the audit found and a four-phase plan to fix it. All items are drafts; nothing is changed in the account.</p>
+  </section>
+<nav class="subnav" aria-label="In this audit"><a href="#sem-snapshot">Snapshot</a><a href="#sem-findings">Findings</a><a href="#sem-recommendations">Recommendations</a><a href="#sem-open-items">Open items</a><a href="#sem-roadmap">Roadmap</a></nav>
+
+
+  <section class="card" id="sem-snapshot" aria-labelledby="sem-h-snapshot">
+    <h2 id="sem-h-snapshot">Snapshot: September broke and the data behind every figure is inconsistent</h2>
+    <p class="lead">Prepared 28 Nov 2026 from account overview exports and screenshots. All figures are account-level.</p>
+    <div class="stats">
+      <div class="stat"><div class="l">Spend</div><div class="v">$221.5k</div><div class="s">1 Jul to 30 Sep 2026</div></div>
+      <div class="stat"><div class="l">Clicks and impressions</div><div class="v">751k / 20.8M</div><div class="s">CTR 3.61%, CPM $10.65</div></div>
+      <div class="stat"><div class="l">Primary conversions</div><div class="v">11,025</div><div class="s">$20.09 per conversion</div></div>
+      <div class="stat sel"><div class="l">September CPA</div><div class="v">$29.47</div><div class="s">Up 94% on August ($15.22); July was $20.35 <span class="pill warn">Watch</span></div></div>
+      <div class="stat"><div class="l">Campaigns with spend</div><div class="v">50</div><div class="s">Of 252 in the account</div></div>
+      <div class="stat"><div class="l">Held by paused campaigns</div><div class="v">53%</div><div class="s">$118.0k across 33 campaigns now paused</div></div>
+    </div>
+    <div class="chips" role="list" aria-label="Spend by campaign type">
+      <span class="t">Spend by type</span>
+      <span class="pill" role="listitem">PMax 59% · $130.8k</span>
+      <span class="pill" role="listitem">Search 29% · $63.8k</span>
+      <span class="pill" role="listitem">Demand Gen 10% · $21.3k</span>
+      <span class="pill" role="listitem">Display 3% · $5.7k</span>
+    </div>
+    <ul class="b">
+      <li><strong>September broke.</strong> CPA rose 94% over August because conversions halved (4,516 to 2,229) while spend fell only 4%. 19 Sep shows zero spend and zero clicks, unexplained.</li>
+      <li><strong>Two active campaigns carry the inefficiency.</strong> UK PMax ($21.1k at $82.55 CPA) and UK/UAE Search Comp ($14.1k at $51.13) hold 34% of active spend at 4.1x and 2.5x the account CPA, against a $30 tCPA or 2.5x to 2.8x tROAS in their own names.</li>
+      <li><strong>A Display campaign shows a $3.84 CPA</strong> on 1,479 conversions at $0.02 CPC (paused now). That is a contamination signal, not a result.</li>
+      <li><strong>Mobile is cheap clicks, not cheap customers.</strong> Smartphones take 78% of spend at $0.24 CPC and a 1.3% conversion rate; desktop converts at 8.5% but at a $29.40 CPA. Neither comparison holds until the conversion data is clean.</li>
+      <li><strong>Search visibility is low.</strong> Impression share is 13.5% against FundedNext at 33.2%, GOAT Funded Trader at 21.7% and The5ers at 17.9%.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sem-findings" aria-labelledby="sem-h-f1">
+    <h2 id="sem-h-f1">Finding 1: ten purchase events compete, and none can be cross-checked</h2>
+    <p class="lead">Ten purchase-type actions log 66.8k "all conversions" against 11.6k on the single primary action, so any view built on All conversions overstates results about 5.8x, and the recorded values disagree by up to 5.8x.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Conversion actions table, scrollable">
+      <table class="t">
+        <caption>Conversion actions, 1 Jul to 30 Sep 2026</caption>
+        <thead><tr><th scope="col">Conversion action</th><th scope="col">Source</th><th scope="col">Role</th><th scope="col" class="n">All conv.</th><th scope="col" class="n">All conv. value</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary);white-space:normal">[V] Purchase + Value (Feb 2025)</th><td>Site</td><td><span class="pill nav">Primary</span></td><td class="n">11,557.76</td><td class="n">$752.1k</td><td><span class="pill">Active</span></td></tr>
+          <tr><td>New Customer Purchase (Triple Whale)</td><td>Click import</td><td>Secondary</td><td class="n">15,391.54</td><td class="n">$4.36M</td><td><span class="pill">Active</span></td></tr>
+          <tr><td>LDX Purchase</td><td>Site</td><td>Secondary</td><td class="n">10,734.43</td><td class="n">$251.3k</td><td><span class="pill">Pending</span></td></tr>
+          <tr><td>Purchase (Triple Whale)</td><td>Click import</td><td>Secondary</td><td class="n">10,663.57</td><td class="n">$3.63M</td><td><span class="pill">Active</span></td></tr>
+          <tr><td>[V] Enhanced Purchases</td><td>Site</td><td>Secondary</td><td class="n">7,494.11</td><td class="n">$212.8k</td><td><span class="pill">Active</span></td></tr>
+          <tr><td>Purchase (Thank You Page)</td><td>Site</td><td>Secondary</td><td class="n">4,914.00</td><td class="n">$3</td><td><span class="pill warn">Misconfigured</span></td></tr>
+          <tr><td>Purchase &lt;&gt; Vysta</td><td>Site</td><td>Secondary</td><td class="n">3,833.02</td><td class="n">$3</td><td><span class="pill">Active</span></td></tr>
+          <tr><td>AquaFunded (web) purchase</td><td>GA4 import</td><td>Secondary</td><td class="n">2,193.17</td><td class="n">$66.4k</td><td><span class="pill">Pending</span></td></tr>
+          <tr><td>Hyros Purchase</td><td>Click import</td><td>Secondary</td><td class="n">0</td><td class="n">$0</td><td><span class="pill warn">Misconfigured</span></td></tr>
+          <tr><td>Return Customer Purchase (Triple Whale)</td><td>Click import</td><td>Secondary</td><td class="n">0</td><td class="n">$0</td><td><span class="pill">Active</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="b">
+      <li><strong>One order can be counted several ways.</strong> Web tags, a thank-you-page tag, GA4, Vysta, LDX and three attribution tools all report purchases. Whether they share a transaction ID for deduplication is unverified.</li>
+      <li><strong>The numbers contradict each other.</strong> New Customer Purchase (15.4k) exceeds total Purchase (10.7k) from the same Triple Whale source; a subset cannot be larger than the whole.</li>
+      <li><strong>Values are unusable at face value.</strong> The Triple Whale actions carry 4.8x to 5.8x the primary's value on similar counts, while Thank You Page and Vysta log $3 across thousands of conversions. The primary's value drives every tROAS bid in the account, so it needs a source-of-truth check against orders.</li>
+      <li><strong>Reporting is exposed.</strong> The campaign column menu includes a Hyros Purchase column and a custom ROAS real column; Hyros is misconfigured at 0, so any ROAS built on it is unreliable.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sem-h-f2">
+    <h2 id="sem-h-f2">Finding 2: the Lead goal is empty and the search terms report shows no conversions</h2>
+    <p class="lead">The account runs two default goals, and only one of them works: Purchase has one primary action across all 252 campaigns, while Converted lead is attached to 217 campaigns with zero primary actions and a Misconfigured status.</p>
+    <ul class="b">
+      <li><strong>Intended design is not what is configured.</strong> The target is one primary (purchase) and one secondary (sign-up). Today the sign-up is not represented by any working action, and 217 campaigns point at a goal that optimises toward nothing.</li>
+      <li><strong>Four actions are flagged.</strong> Thank You Page and Hyros are Misconfigured; LDX and the GA4 purchase are stuck on Pending conversions. Each is a tag, import or verification fault to trace, not a setting to toggle.</li>
+      <li><strong>The search terms report shows 0 conversions on every row.</strong> The 100 queries listed cost $26.0k, including brand queries (aquafunded at $1.2k, aquafutures at $0.8k), against 11,025 conversions at campaign level. Both cannot be true, so this export is not yet a basis for judging waste.</li>
+      <li><strong>No negative keywords are proposed here.</strong> That needs a campaign-level search terms export with a corrected conversion column and a relevance review, so intentional competitor targeting is not blocked by mistake.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sem-h-f3">
+    <h2 id="sem-h-f3">Finding 3: ad approval is uneven and the copy sits on Google's claims line</h2>
+    <p class="lead">The account has at least one Demand Gen ad showing as disapproved and a Search campaign flagged for attention, while the top Search ad serves as eligible with profit-split wording in it. Which ads are blocked, and why, is not yet documented.</p>
+    <ul class="b">
+      <li><strong>Evidence conflicts with the working theory.</strong> The note that only the claim-free ad is approved does not match the top-ad card: the UK/UAE Search ad (22,256 impressions, 202 clicks, 0.91% CTR) is eligible and says "Keep 100% Off The Profit", "Earn Up To 100% Profit Split" and "Rated 9.4/10 From 5K+ Verified Reviews". Either that ad is under a limited status or approvals vary by ad and market.</li>
+      <li><strong>The policy exposure is real.</strong> <a href="https://support.google.com/adspolicy/answer/2464998" rel="noopener">Google's financial products policy</a> allows CFD and forex-type products only in select locations and with account approval. <a href="https://support.google.com/adspolicy/answer/10357241?hl=en-AU" rel="noopener">Its misrepresentation rules</a> prohibit guaranteed or unrealistic returns and downplaying risk. How Google classifies a prop firm per market is unconfirmed here.</li>
+      <li><strong>Copy risks to review.</strong> "100% profit", "Real Rewards", "Restriction Free" and the review score all need substantiation or softer wording, and "Keep 100% Off The Profit" reads as a typo.</li>
+      <li><strong>Relevance is weak.</strong> The same generic copy runs in the competitor ("Ftmo Comp") ad group, and the landing path is a promotional "/Prop-Firm/Sale" page.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sem-recommendations" aria-labelledby="sem-h-rec">
+    <h2 id="sem-h-rec">Recommendations: fix measurement first, then judge campaigns</h2>
+    <p class="lead">Every efficiency conclusion above depends on measurement. All items are drafts; nothing is changed in the account.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Recommendations table, scrollable">
+      <table class="t wide">
+        <thead><tr><th scope="col">When</th><th scope="col">Recommendation</th><th scope="col">Evidence</th><th scope="col">Check before applying</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill nav">Now</span></td><td>Switch the account to monthly invoicing before 15 Dec 2026, or it will be suspended</td><td>Payment banner on the account</td><td>Billing permissions; payment profile owner</td></tr>
+          <tr><td><span class="pill nav">Now</span></td><td>Make one code-based purchase event the only primary: dataLayer event with transaction ID, real order value, currency, and Enhanced Conversions</td><td>Ten purchase actions, up to 5.8x value gaps</td><td>Reconcile one week of primary conversions and value against the order system</td></tr>
+          <tr><td><span class="pill nav">Now</span></td><td>Keep every other purchase action out of bidding and out of reports. Retire duplicates only once confirmed removable</td><td>66.8k all conversions vs 11.6k primary</td><td>Whether each action is editable, who owns each import, and no campaign or custom column relies on it</td></tr>
+          <tr><td><span class="pill">Week 2</span></td><td>Give the Lead goal one working sign-up action as Secondary, or detach the goal from the 217 campaigns. Trace Thank You Page, Hyros, LDX and GA4 faults</td><td>0 primary actions; 4 flagged actions</td><td>Which sign-up event is real and fires once</td></tr>
+          <tr><td><span class="pill">Week 2</span></td><td>Restate Q3 CPA and ROAS on the clean primary, then review UK PMax ($82.55) and UK/UAE Search Comp ($51.13) first</td><td>34% of active spend at 2.5x to 4.1x account CPA</td><td>Conversion lag; whether targets still fit after the restatement</td></tr>
+          <tr><td><span class="pill">Week 2</span></td><td>Pull an all-ads policy status export, confirm financial-product certification per target country, and draft compliant copy against a claim-free control</td><td>Disapproved Demand Gen ad, flagged Search campaign, claims in live copy</td><td>Current Policy Manager wording; local rules for UK and UAE</td></tr>
+          <tr><td><span class="pill">Week 3</span></td><td>Explain September and 19 Sep from change history, billing events and tag health</td><td>CPA up 94%; one zero-spend day</td><td>Change history for bid-strategy switches; names show serial tROAS-to-tCPA moves</td></tr>
+          <tr><td><span class="pill">Week 3</span></td><td>Export search terms by campaign with the corrected conversion column, then review for waste</td><td>0 conversions on all rows</td><td>Intentional competitor targeting, so nothing is blocked in error</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:0">Unscored for now: Google's suggested new customer acquisition goal, which only makes sense after the primary event and customer data are clean.</p>
+  </section>
+
+  <section class="card" id="sem-open-items" aria-labelledby="sem-h-open">
+    <h2 id="sem-h-open">Open items and contradictions</h2>
+    <p class="lead">This audit rests on overview exports and screenshots for 1 Jul to 30 Sep 2026, all account-level, so campaign-level conclusions stay provisional.</p>
+    <h3 style="margin-top:0">Still needed</h3>
+    <ul class="b">
+      <li>All-ads status and policy export, plus Policy Manager screenshots</li>
+      <li>Change history for the quarter, billing events and the 19 Sep gap</li>
+      <li>GTM container or tag notes, and an order-system export to reconcile purchases and values</li>
+      <li>CPA and ROAS targets, and the target geography per campaign</li>
+      <li>Search terms by campaign, with the corrected conversion column</li>
+    </ul>
+    <h3>Contradictions to resolve</h3>
+    <ul class="b">
+      <li>Search terms report: 0 conversions on every row vs 11,025 at campaign level</li>
+      <li>New Customer Purchase (15.4k) above total Purchase (10.7k) from one source</li>
+      <li>An eligible top ad carrying profit-split claims vs the working theory that only claim-free ads are approved</li>
+      <li>Daily clicks in the time series sum to about 713.5k vs 751k in the headline and device totals</li>
+    </ul>
+    <h3>Sources</h3>
+    <ul class="b">
+      <li><a href="https://support.google.com/adspolicy/answer/2464998" rel="noopener">Google Ads: Financial products and services</a></li>
+      <li><a href="https://support.google.com/adspolicy/answer/10357241?hl=en-AU" rel="noopener">Google Ads: Misrepresentation update on financial claims</a></li>
+      <li><a href="https://www.which.co.uk/news/2021/07/google-tightens-rules-to-stamp-out-scam-ads" rel="noopener">Which?: Google tightens rules on financial ads (UK)</a></li>
+    </ul>
+    <p class="note">Policy pages were read as search excerpts, so confirm the current wording in Policy Manager.</p>
+  </section>
+
+  <section class="card" id="sem-roadmap" aria-labelledby="sem-h-road">
+    <h2 id="sem-h-road">Roadmap: four phases, each locked behind a gate</h2>
+    <p class="lead">A 90-day plan that fixes measurement first, rebuilds the account on clean data, then scales toward funded-trader value instead of the cheapest purchase. It assumes revenue comes from challenge and instant-funding purchases, with repeat purchases and funded-trader activity as the value layers; confirm that model before committing budget.</p>
+    <p class="lead" style="margin-bottom:8px">Start with phase 1 (highlighted). Each later phase opens only when the gate before it is met, so structure and scale are never built on unverified conversions.</p>
+    <ol class="phases">
+      <li>
+        <div class="ph sel"><span class="pill warn">Start here</span><div class="n">1 Stabilise</div><div class="w">Week 1</div><div class="d">One purchase event, billing fixed, changes frozen</div></div>
+        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 1</b>Primary matches order system (agreed tolerance)</div></div>
+      </li>
+      <li>
+        <div class="ph"><span class="pill">Phase 2</span><div class="n">2 Clean baseline</div><div class="w">Weeks 2 to 4</div><div class="d">Lead goal repaired, baseline restated, policy status mapped</div></div>
+        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 2</b>Clean data for a full lag window; every ad has a known status</div></div>
+      </li>
+      <li>
+        <div class="ph"><span class="pill">Phase 3</span><div class="n">3 Rebuild</div><div class="w">Weeks 5 to 8</div><div class="d">Brand defence back, lean structure, value bidding</div></div>
+        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 3</b>CPA and ROAS near plan across two stable cycles</div></div>
+      </li>
+      <li>
+        <div class="ph"><span class="pill">Phase 4</span><div class="n">4 Scale</div><div class="w">Weeks 9 to 12</div><div class="d">CRM value imported, audiences, tests, markets by tier</div></div>
+        <div class="g"><div class="stem"></div><div class="dia"></div><div class="gate"><b>Gate 4</b>Marginal CPA holds as spend steps up; payback acceptable</div></div>
+      </li>
+    </ol>
+
+    <h3 style="margin-top:34px">Phase detail</h3>
+    <p class="lead">Timing assumes a start on 30 Nov 2026 and is not tied to calendar dates beyond the billing deadline.</p>
+
+    <div class="pb">
+      <div class="hd"><span class="pill nav">1</span><b>Stabilise</b><span class="wk">Week 1</span></div>
+      <div class="row"><div class="k">Actions</div><div>Switch to monthly invoicing. Specify one code-based purchase event (dataLayer, transaction ID, real value, currency, Enhanced Conversions). Keep all other purchase actions secondary. Freeze new campaigns and bid-strategy switches.</div></div>
+      <div class="row"><div class="k">Output</div><div>Billing confirmed; event spec; change freeze.</div></div>
+      <div class="row"><div class="k">Exit gate</div><div>Invoicing switched; one week of primary conversions and value reconciled to the order system within an agreed tolerance.</div></div>
+    </div>
+    <div class="pb">
+      <div class="hd"><span class="pill">2</span><b>Clean baseline</b><span class="wk">Weeks 2 to 4</span></div>
+      <div class="row"><div class="k">Actions</div><div>Repair or detach the Lead goal; trace the four flagged actions. Restate Q3 CPA and ROAS on the primary. Explain September and 19 Sep. Find why three enabled Search campaigns, two of them brand, served nothing. Pull the all-ads policy export and confirm financial-product certification per market. Export search terms by campaign.</div></div>
+      <div class="row"><div class="k">Output</div><div>Restated baseline; policy status matrix; compliant copy library; term review.</div></div>
+      <div class="row"><div class="k">Exit gate</div><div>At least one full conversion-lag window of clean data; every live ad has a known status and a market-eligibility answer.</div></div>
+    </div>
+    <div class="pb">
+      <div class="hd"><span class="pill">3</span><b>Rebuild</b><span class="wk">Weeks 5 to 8</span></div>
+      <div class="row"><div class="k">Actions</div><div>Restore brand defence. Consolidate the 252-campaign sprawl into a lean structure by product (forex, futures), market tier and intent. Rework UK PMax and UK/UAE Search Comp on clean CPA. Move bidding to value on the clean primary, one strategy change at a time. Test compliant copy, with competitor ad groups getting specific wording.</div></div>
+      <div class="row"><div class="k">Output</div><div>New structure; live creative tests; applied term review.</div></div>
+      <div class="row"><div class="k">Exit gate</div><div>Clean CPA and ROAS at or near plan, or explained, across two stable cycles; no disapprovals in the core ad set.</div></div>
+    </div>
+    <div class="pb">
+      <div class="hd"><span class="pill">4</span><b>Scale</b><span class="wk">Weeks 9 to 12</span></div>
+      <div class="row"><div class="k">Actions</div><div>Import down-funnel value (repeat purchases, funded-trader activity) from the CRM. Build Customer Match lists and PMax audience signals from converters. Add the new customer acquisition goal. Re-test Demand Gen and YouTube with a ring-fenced budget and view-through reported apart. Test the purchase flow on mobile. Expand markets by tier.</div></div>
+      <div class="row"><div class="k">Output</div><div>Value-based bidding live; budget moved into proven segments.</div></div>
+      <div class="row"><div class="k">Exit gate</div><div>Marginal CPA and ROAS hold as spend steps up; payback is acceptable on a cohort basis.</div></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sem-h-kpi">
+    <h2 id="sem-h-kpi">Funnel and KPI framework: optimise for value per customer, not cheapest purchase</h2>
+    <p class="lead">A higher CPA that brings repeat buyers and funded traders beats cheap one-off purchases. Report in four groups: traffic, acquisition, financial and quality.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="KPI framework table, scrollable">
+      <table class="t">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Signal</th><th scope="col">KPI</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Demand</th><td>Impressions, brand searches</td><td>Search impression share (13.5% in Q3), branded search volume</td><td>Google Ads</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Consideration</th><td>Landing page views, checkout starts</td><td>Cost per engaged session, checkout start rate</td><td>GA4</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Purchase</th><td>The single primary event</td><td>CPA and ROAS on clean value</td><td>Google Ads, reconciled to orders</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Customer quality</th><td>New vs repeat buyer, challenge progression</td><td>New-customer CPA, repeat share</td><td>Order system, CRM</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Value</th><td>Funded-trader activity, repeat purchase value</td><td>Value per customer, payback by cohort</td><td>CRM import</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Hygiene</th><td>Primary vs order count, ad status</td><td>Reconciliation gap, share of ads eligible</td><td>Orders, Policy Manager</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sem-h-bud">
+    <h2 id="sem-h-bud">Budget direction: capture and defence first</h2>
+    <p class="lead">Spend should move away from broad, low-signal inventory, but each move below is a hypothesis to confirm on clean data, not a rule.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Budget direction table, scrollable">
+      <table class="t">
+        <thead><tr><th scope="col">Bucket</th><th scope="col">Q3 share of spend</th><th scope="col">Direction</th><th scope="col">Condition</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Search (brand, high-intent, competitor)</th><td>29%</td><td><span class="pill nav">Up, brand first</span></td><td>Brand campaigns serving again; competitor ad groups carry specific, compliant copy</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Performance Max</th><td>59%</td><td><span class="pill">Hold or down</span></td><td>Consolidate; only segments that beat plan on the clean primary; UK reworked first</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Demand Gen and YouTube</th><td>10%, all now paused</td><td><span class="pill warn">Off, then test</span></td><td>A quality signal beyond view-through and clicks; ring-fenced test budget</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Display</th><td>3%, paused</td><td><span class="pill warn">Off</span></td><td>Conversion data trusted; $3.84 CPA explained</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Test reserve</th><td>None</td><td><span class="pill nav">New, small</span></td><td>Copy, structure and landing page tests each have a named question</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:0">Three enabled Search campaigns, two of them brand, spent $0 in Q3. The worldwide brand campaign among them spent $3.1k in the prior quarter, while about $2.2k went on brand queries (aquafunded, aquafutures, aqua futures) in campaigns the export does not identify.</p>
+  </section>
+
+  <section class="card" aria-labelledby="sem-h-risk">
+    <h2 id="sem-h-risk">Risks and dependencies</h2>
+    <ul class="b">
+      <li><strong>Suspension.</strong> The payment change is due 15 Dec 2026; missing it stops all spend, so it comes before any optimisation.</li>
+      <li><strong>Policy.</strong> Forex and CFD-type products are restricted by market, and profit-split or guarantee-style wording can trigger disapprovals. Confirm classification and certification per country before scaling or rewriting copy.</li>
+      <li><strong>Wrong value signal.</strong> If the primary's value does not match real orders, every tROAS bid optimises toward the wrong number. Reconciliation is the first gate for that reason.</li>
+      <li><strong>Learning resets.</strong> Campaign names show repeated switches between tROAS and tCPA. Freeze changes and move one strategy at a time once Phase 3 opens.</li>
+      <li><strong>Dependencies.</strong> The dataLayer event needs developer time, the CRM import needs customer data access, and decisions need agreed CPA and ROAS targets. Any of them can delay a gate.</li>
+      <li><strong>Seasonality.</strong> Phases 2 and 3 run through the December holidays, so read results against a conversion-lag window rather than week to week.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sem-h-week">
+    <h2 id="sem-h-week">First seven days</h2>
+    <p class="lead" style="margin-bottom:0">Tick items off as they are done. Ticks are not saved when the page is closed.</p>
+    <ul class="checks">
+      <li><label><input type="checkbox"><span>Switch the account to monthly invoicing (deadline 15 Dec 2026)</span></label></li>
+      <li><label><input type="checkbox"><span>Confirm the business model and the CPA and ROAS targets</span></label></li>
+      <li><label><input type="checkbox"><span>Freeze new campaigns and bid-strategy switches until the Phase 2 gate</span></label></li>
+      <li><label><input type="checkbox"><span>Get GTM access and agree the dataLayer purchase event spec with the developer</span></label></li>
+      <li><label><input type="checkbox"><span>Export one week of orders to reconcile against the primary conversion</span></label></li>
+      <li><label><input type="checkbox"><span>Export all-ads status and policy details, plus Policy Manager screenshots</span></label></li>
+      <li><label><input type="checkbox"><span>Export the change history for July to September</span></label></li>
+    </ul>
+  </section>
+</div>
+
+<div class="pane" id="seo">
+  <section class="hero" id="seo-top" aria-labelledby="seo-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Audit hub</a><span aria-hidden="true">/</span><span>SEO: organic search</span></nav>
+    <span class="pill">3 months to 25 Nov 2026</span>
+    <h1 id="seo-title">SEO analysis: strong on brand, thin on reach, absent on video</h1>
+    <p>Organic search runs on the brand name. This analysis covers what Search Console, Semrush and PageSpeed Insights show, then an attack plan for each headline indicator, three plays that feed the search and AI engines, and topic ideas for community content.</p>
+  </section>
+<nav class="subnav" aria-label="In this analysis"><a href="#seo-snapshot">Snapshot</a><a href="#seo-findings">Findings</a><a href="#seo-ai">AI visibility</a><a href="#seo-speed">Site speed</a><a href="#seo-attack-plan">Attack plan</a><a href="#seo-plays">Plays</a><a href="#seo-topics">Topics</a></nav>
+
+
+  <section class="card" id="seo-snapshot" aria-labelledby="seo-h-snap">
+    <h2 id="seo-h-snap">Snapshot</h2>
+    <p class="lead">Four indicators frame the analysis. Windows differ across sources, so read them by theme.</p>
+    <div class="stats four">
+      <div class="stat"><div class="l">Organic clicks</div><div class="v">425K</div><div class="s">From 1.82M impressions, average position 11.4</div></div>
+      <div class="stat sel"><div class="l">Brand share</div><div class="v">57%</div><div class="s">Of clicks, from two brand spellings</div></div>
+      <div class="stat"><div class="l">AI search visibility</div><div class="v">25</div><div class="s">82 mentions in four engines</div></div>
+      <div class="stat"><div class="l">Mobile Core Web Vitals</div><div class="v">Failed</div><div class="s">INP 361 ms against 200 ms good</div></div>
+    </div>
+    <p class="note" style="margin-top:0">Also from Semrush (desktop, all countries, estimates): Authority Score 42 rated very good, 4.2K referring domains, 35.1K backlinks, 6.1K organic keywords (up 2%) and 74.9K organic traffic (up 13%).</p>
+  </section>
+
+  <section class="card" id="seo-findings" aria-labelledby="seo-h-find">
+    <h2 id="seo-h-find">Findings from Search Console</h2>
+    <p class="lead">Search demand is almost all brand, reach in the US and UK is thin, and rich results are close to absent.</p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Top queries table, scrollable">
+      <table class="t">
+        <caption>Top queries by clicks, 3 months to 25 Nov 2026</caption>
+        <thead><tr><th scope="col">Query</th><th scope="col" class="n">Clicks</th><th scope="col" class="n">Impressions</th><th scope="col" class="n">CTR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aqua funded</th><td class="n">153,559</td><td class="n">194,034</td><td class="n">79.1%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded</th><td class="n">90,456</td><td class="n">132,598</td><td class="n">68.2%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded login</th><td class="n">6,334</td><td class="n">7,409</td><td class="n">85.5%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aqua funded login</th><td class="n">5,411</td><td class="n">6,244</td><td class="n">86.7%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aqua funded 1 dollar account</th><td class="n">3,937</td><td class="n">4,618</td><td class="n">85.3%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">1 dollar funded account</th><td class="n">3,797</td><td class="n">9,938</td><td class="n">38.2%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded sign up</th><td class="n">3,612</td><td class="n">4,663</td><td class="n">77.5%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">aquafunded 1 dollar account rules</th><td class="n">3,377</td><td class="n">4,477</td><td class="n">75.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Clicks by country table, scrollable">
+      <table class="t">
+        <caption>Clicks by country</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col" class="n">Clicks</th><th scope="col" class="n">Impressions</th><th scope="col" class="n">CTR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">India</th><td class="n">193,004</td><td class="n">421,819</td><td class="n">45.8%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Nigeria</th><td class="n">37,746</td><td class="n">109,378</td><td class="n">34.5%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Pakistan</th><td class="n">35,453</td><td class="n">84,396</td><td class="n">42.0%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">South Africa</th><td class="n">16,817</td><td class="n">58,618</td><td class="n">28.7%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Indonesia</th><td class="n">12,690</td><td class="n">48,802</td><td class="n">26.0%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Somalia</th><td class="n">12,329</td><td class="n">18,489</td><td class="n">66.7%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">United States</th><td class="n">10,188</td><td class="n">371,013</td><td class="n"><span class="pill warn">2.7%</span></td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">United Kingdom</th><td class="n">9,961</td><td class="n">176,539</td><td class="n"><span class="pill warn">5.6%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Search appearance table, scrollable">
+      <table class="t">
+        <caption>Search appearance</caption>
+        <thead><tr><th scope="col">Appearance</th><th scope="col" class="n">Clicks</th><th scope="col" class="n">Impressions</th><th scope="col" class="n">CTR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Product snippets</th><td class="n">3,531</td><td class="n">17,635</td><td class="n">20.0%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Translated results</th><td class="n">793</td><td class="n">29,776</td><td class="n">2.7%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Review snippet</th><td class="n">1</td><td class="n">96</td><td class="n">1.0%</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Videos</th><td class="n">0</td><td class="n">19</td><td class="n">0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="b">
+      <li><strong>Demand is almost all brand.</strong> The top eight queries hold 64% of clicks, and seven of them carry the brand name, including login, sign-up and $1 account rules. "1 dollar funded account" is the only other term.</li>
+      <li><strong>The US and UK are barely visible.</strong> They show 547.6k impressions, 30% of the total, but only 20.1k clicks. India leads clicks with Nigeria and Pakistan.</li>
+      <li><strong>Rich results are close to absent.</strong> Review snippets drew 1 click on 96 impressions, and videos drew 0 on 19. Translated results show 29.8k impressions but only 793 clicks, which points to a localisation gap.</li>
+      <li><strong>Clicks have drifted lower</strong> since the late-August peak on the Search Console chart; confirm with a period comparison.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="seo-ai" aria-labelledby="seo-h-ai">
+    <h2 id="seo-h-ai">AI search visibility and authority (Semrush)</h2>
+    <p class="lead">Authority is there, breadth is not. Link authority is rated very good, but the footprint barely grew and the AI engines mention the brand rarely.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="AI engines table, scrollable">
+      <table class="t">
+        <caption>AI search by engine, desktop, all countries, 28 Nov 2026</caption>
+        <thead><tr><th scope="col">Engine</th><th scope="col" class="n">Mentions</th><th scope="col" class="n">Cited pages</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">ChatGPT</th><td class="n">23</td><td class="n">85</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Google AI Overviews</th><td class="n">25</td><td class="n">46</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Google AI Mode</th><td class="n">24</td><td class="n">30</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Gemini</th><td class="n"><span class="pill warn">10</span></td><td class="n">33</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Total</th><td class="n"><strong>82</strong></td><td class="n"><strong>168</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="b">
+      <li><strong>AI visibility is 25</strong> with 82 mentions. Cited pages total 168 unique pages, less than the sum across engines because engines cite some of the same pages.</li>
+      <li><strong>Organic keywords grew only 2%</strong> to 6.1K, while organic traffic is up 13%. Growth is coming from existing terms, not a wider footprint.</li>
+      <li><strong>Semrush shows desktop only</strong> here and its traffic figure is a model estimate, so use Search Console for actual clicks.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="seo-speed" aria-labelledby="seo-h-speed">
+    <h2 id="seo-h-speed">Site speed (PageSpeed Insights, real users)</h2>
+    <p class="lead">Mobile fails Core Web Vitals on interaction speed while desktop passes, and phones carry most of the paid traffic.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Site speed table, scrollable">
+      <table class="t">
+        <caption>Home page, field data, 28 days to 27 Nov 2026</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col" class="n">Mobile</th><th scope="col" class="n">Desktop</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Largest Contentful Paint (LCP)</th><td class="n">2.7 s</td><td class="n">1.8 s</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Interaction to Next Paint (INP)</th><td class="n"><span class="pill warn">361 ms</span></td><td class="n">136 ms</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Cumulative Layout Shift (CLS)</th><td class="n">0.01</td><td class="n">0.01</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">First Contentful Paint (FCP)</th><td class="n">2.2 s</td><td class="n">1.5 s</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Time to First Byte (TTFB)</th><td class="n">0.9 s</td><td class="n">0.5 s</td></tr>
+          <tr><th scope="row" style="font-weight:500;color:var(--text-primary)">Page loads with good INP</th><td class="n">47%</td><td class="n">86%</td></tr>
+          <tr><th scope="row" style="font-weight:600;color:var(--text-primary)">Core Web Vitals</th><td class="n"><span class="pill warn">Failed</span></td><td class="n"><span class="pill">Passed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="b">
+      <li><strong>INP is the failing metric.</strong> Google treats up to 200 ms as good; mobile sits at 361 ms. The whole site shows the same pattern: mobile fails (LCP 2.5 s, INP 347 ms) and desktop passes.</li>
+      <li><strong>It matters for paid traffic.</strong> 96% of Google Ads clicks in the audit were on smartphones.</li>
+      <li><strong>Not captured:</strong> the lab score and the list of suggested fixes. Add the Opportunities and Diagnostics section to turn the plan below into specific technical tasks.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="seo-attack-plan" aria-labelledby="seo-h-attack">
+    <h2 id="seo-h-attack">Attack plan, indicator by indicator</h2>
+    <p class="lead">One plan for each headline indicator, with the gap it closes and how to track it.</p>
+    <div class="plans">
+      <div class="ap">
+        <div class="g">Grow non-brand clicks</div>
+        <div class="w">Indicator: organic clicks. US and UK show 547.6k impressions but only 20.1k clicks.</div>
+        <ul>
+          <li>Export queries by country for the US and UK; target terms ranking 5 to 15.</li>
+          <li>Rewrite titles and descriptions on those pages.</li>
+          <li>Publish rules, payout and comparison pages.</li>
+        </ul>
+        <div class="t">Track: non-brand clicks, US and UK CTR</div>
+      </div>
+      <div class="ap sel">
+        <div class="g">Dilute brand dependence</div>
+        <div class="w">Indicator: brand share. The top eight queries hold 64% of clicks.</div>
+        <ul>
+          <li>Build a help hub for login, sign-up and $1 account queries.</li>
+          <li>Add content clusters on rules, models and trust.</li>
+          <li>Keep brand ads and the organic listing aligned.</li>
+        </ul>
+        <div class="t">Track: brand share falls as non-brand grows, not as brand clicks shrink</div>
+      </div>
+      <div class="ap">
+        <div class="g">Win mentions in AI engines</div>
+        <div class="w">Indicator: AI visibility. Gemini lags at 10 mentions; keywords grew 2%.</div>
+        <ul>
+          <li>Question-and-answer pages that engines can cite.</li>
+          <li>YouTube explainers and reviews.</li>
+          <li>Disclosed answers on Reddit and Quora; Medium syndication.</li>
+        </ul>
+        <div class="t">Track: mentions, cited pages, sentiment</div>
+      </div>
+      <div class="ap">
+        <div class="g">Pass mobile INP</div>
+        <div class="w">Indicator: Core Web Vitals. INP is 361 ms; 96% of Ads clicks are mobile.</div>
+        <ul>
+          <li>Cut duplicate tracking tags; the Ads audit found ten purchase events.</li>
+          <li>Defer heavy scripts and split long tasks.</li>
+          <li>Then improve server response (TTFB 0.9 s) and image loading.</li>
+        </ul>
+        <div class="t">Track: INP under 200 ms at the 75th percentile</div>
+      </div>
+    </div>
+    <p class="note">The INP moves are the usual causes, not confirmed ones. Confirm with the PageSpeed diagnostics and a tag audit.</p>
+  </section>
+
+  <section class="card" id="seo-plays" aria-labelledby="seo-h-plays">
+    <h2 id="seo-h-plays">Three plays that feed the engines</h2>
+    <p class="lead">Video is the biggest gap, community mentions are the cheapest signal, and content breadth is what ties both together.</p>
+    <div class="cols3">
+      <div class="mini-card">
+        <h3>1. YouTube channel</h3>
+        <ul>
+          <li>Explainers on what people already search: $1 account rules, how a challenge works, login help.</li>
+          <li>Keyword-led titles; each video links to its matching site page.</li>
+          <li>Invite funded traders to record honest reviews, with guidelines and consent.</li>
+          <li>Give affiliates and creators tracked links and a claims sheet, and collect UGC through one form.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h3>2. Content for more engines</h3>
+        <ul>
+          <li>Publish crawlable pages on rules, payouts and comparisons, in clear question-and-answer form.</li>
+          <li>Localise for India, Nigeria and Pakistan, where translated results get 29.8k impressions but 793 clicks.</li>
+          <li>Find non-brand US and UK queries first by exporting queries by country.</li>
+          <li>Add review and video markup only where the content is genuine.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h3>3. Reddit, Quora and Medium</h3>
+        <ul>
+          <li>The goal is brand mentions, not link equity: most links are nofollow, but AI engines cite these sites.</li>
+          <li>Use real team and trader accounts, disclosed. Answer questions on rules and payouts; never script reviews.</li>
+          <li>Syndicate Medium explainers with a canonical link back to the site.</li>
+          <li>Citation share swings, so spread across platforms rather than betting on one.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Why community platforms</h3>
+    <ul class="b">
+      <li>One 30-million-source study found <a href="https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138" rel="noopener">Reddit was the most-cited source across ChatGPT, Google AI Mode, Gemini, Perplexity and AI Overviews</a>.</li>
+      <li>The share is volatile. <a href="https://www.semrush.com/blog/most-cited-domains-ai/" rel="noopener">Semrush saw ChatGPT cite Reddit in close to 60% of prompt responses in early August 2025, then drop to around 10% by mid-September</a>.</li>
+      <li>Links from these sites rarely pass ranking value: <a href="https://www.hostinger.com/in/tutorials/reddit-seo-guide" rel="noopener">most Reddit backlinks are marked nofollow</a>. The value is traffic, mentions and ranking answers.</li>
+      <li>YouTube pairs well with this. In an <a href="https://contently.com/2026/04/29/top-sources-llms-cite/" rel="noopener">Ahrefs study of 75K brands</a>, YouTube mentions showed the strongest correlation with AI visibility.</li>
+    </ul>
+
+    <h3>First 90 days and guardrails</h3>
+    <ul class="b">
+      <li><strong>Weeks 1 to 2:</strong> set up the channel, publish the first explainers, and start the mobile INP fix.</li>
+      <li><strong>Weeks 3 to 6:</strong> record reviews, sign the first affiliates, and start community answers.</li>
+      <li><strong>Weeks 7 to 12:</strong> add UGC and Medium syndication, and put effort behind the winners.</li>
+      <li><strong>Track:</strong> video impressions in Search Console; AI mentions and cited pages in Semrush; brand sentiment; referral traffic; mobile INP.</li>
+      <li><strong>Guardrail:</strong> no guaranteed-profit, risk-free or income claims anywhere. Disclose paid and affiliate content, and check Google, YouTube and each platform's rules before boosting anything.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="seo-topics" aria-labelledby="seo-h-topics">
+    <h2 id="seo-h-topics">Content topics for the community</h2>
+    <p class="lead">Six clusters, each tied to something already visible in the data. Every piece can become a site page, a YouTube video and a community answer.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Content topics table, scrollable">
+      <table class="t wide">
+        <thead><tr><th scope="col">Cluster</th><th scope="col">Topic ideas</th><th scope="col">Why now</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="color:var(--text-primary)">1. Rules in plain language</th><td>How the $1 account works; drawdown and consistency rules explained; what ends an account; common rule breaches</td><td>"$1 account" and "rules" queries already bring thousands of clicks</td></tr>
+          <tr><th scope="row" style="color:var(--text-primary)">2. Choosing the right model</th><td>Instant vs One Step vs Two Step; Standard vs Pro vs Flex; picking an account size; what each add-on means</td><td>A buyer comparing models is close to purchase</td></tr>
+          <tr><th scope="row" style="color:var(--text-primary)">3. Account help</th><td>Sign-up and verification walkthrough; the payout process step by step; platform setup</td><td>Login and sign-up queries show existing-user demand, and a help hub strengthens the brand results</td></tr>
+          <tr><th scope="row" style="color:var(--text-primary)">4. Trader education</th><td>Position sizing on a funded account; managing drawdown; building a trading plan and journal; psychology after a loss</td><td>Useful whether or not they buy, and clear Q and A pages are citable by AI engines</td></tr>
+          <tr><th scope="row" style="color:var(--text-primary)">5. Trust content</th><td>What prop trading is and is not; how to spot a prop firm scam; what to check before buying any challenge; honest trader stories with risk disclosure</td><td>Prop-firm communities are sceptical, and community answers shape who gets recommended</td></tr>
+          <tr><th scope="row" style="color:var(--text-primary)">6. Markets and futures</th><td>Localised guides for India, Nigeria, Pakistan and South Africa (sessions, payments, language); how a futures prop firm works</td><td>India is 45% of clicks, and translated results get few clicks</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Start with five pieces</h3>
+    <ul class="b">
+      <li>The $1 account rules, explained</li>
+      <li>Instant vs One Step vs Two Step</li>
+      <li>The payout process, step by step</li>
+      <li>Drawdown and risk management for funded accounts</li>
+      <li>How to spot a prop firm scam</li>
+    </ul>
+    <p class="note">Keep content educational with a risk disclosure, check every rule and payout detail against AquaFunded's current terms before publishing, and keep competitor comparisons factual and sourced.</p>
+  </section>
+
+  <section class="card" id="seo-open-items" aria-labelledby="seo-h-open">
+    <h2 id="seo-h-open">Open items</h2>
+    <ul class="b">
+      <li>PageSpeed lab score and the Opportunities and Diagnostics list, to make the speed work specific</li>
+      <li>Search Console queries by country for the US and UK, to find non-brand terms to target</li>
+      <li>A period comparison in Search Console to confirm the trend since the late-August peak</li>
+      <li>Semrush figures for mobile and for specific countries, since this view was desktop and all countries</li>
+    </ul>
+  </section>
+</div>
 </main>
 
 <footer>
-  Prepared 28 Nov 2026 from account exports and screenshots. Sources are listed at the end of each audit.
+  Prepared 28 Nov 2026 from account exports and screenshots. Google Ads window: 1 Jul to 30 Sep 2026. Search Console: 3 months to 25 Nov 2026. Semrush figures are estimates; PageSpeed figures are real-user data for the 28 days to 27 Nov 2026. All items are drafts.
 </footer>
 </body>
 </html>
